@@ -1,91 +1,65 @@
 {
-  "generated_utc": "2026-12-03T01:55:20Z",
-  "generated_aest": "2026-12-03T11:55:20+10:00",
+  "generated_utc": "2026-12-03T02:25:51Z",
+  "generated_aest": "2026-12-03T12:25:51+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 18,
+  "current_outage_records": 17,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 73,
+  "current_records_before_outage_type_filter": 69,
   "current_records_after_outage_type_filter": 24,
-  "current_records_dropped_planned_or_unknown": 49,
-  "provider_fetch_errors": {},
-  "provider_fetch_error_count": 0,
+  "current_records_dropped_planned_or_unknown": 45,
+  "provider_fetch_errors": {
+    "Energex": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+  },
+  "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {},
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-03T01:50:00Z",
-      "fetched_utc": "2026-12-03T01:55:21Z",
-      "feature_count": 5
+      "source_updated_utc": "2026-12-03T02:20:00Z",
+      "fetched_utc": "2026-12-03T02:25:53Z",
+      "feature_count": 4
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-03T01:45:00Z",
-      "fetched_utc": "2026-12-03T01:55:23Z",
-      "feature_count": 14
+      "source_updated_utc": "2026-12-03T02:15:00Z",
+      "fetched_utc": "2026-12-03T02:25:54Z",
+      "feature_count": 13
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "provider",
-      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "3 December 2026 11:45 AM",
-      "source_updated_utc": "2026-12-03T01:45:02Z",
-      "published_customers": 191,
-      "event_count": 5,
-      "fetched_utc": "2026-12-03T01:55:26Z"
+      "status": "geometry_fallback",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
       "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-03T01:50:01Z",
-      "published_customers": 2474,
+      "source_updated_utc": "2026-12-03T02:20:06Z",
+      "published_customers": 2457,
       "event_count": 13,
-      "fetched_utc": "2026-12-03T01:55:28Z"
+      "fetched_utc": "2026-12-03T02:26:30Z"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-03T01:55:20Z",
+    "snapshot_utc": "2026-12-03T02:25:51Z",
     "energex": {
-      "status": "ok",
-      "fetched_utc": "2026-12-03T01:55:26Z",
-      "scope": "all_councils",
-      "outage_type": "unplanned",
-      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-03T01:45:02Z",
-      "retained": false,
-      "total_customers": 191,
-      "rows": [
-        {
-          "lga_name": "Brisbane City",
-          "affected_customers": 105
-        },
-        {
-          "lga_name": "Scenic Rim Regional",
-          "affected_customers": 7
-        },
-        {
-          "lga_name": "Somerset Regional",
-          "affected_customers": 2
-        },
-        {
-          "lga_name": "Sunshine Coast Regional",
-          "affected_customers": 77
-        }
-      ]
+      "status": "error",
+      "fetched_utc": "2026-12-03T02:26:31Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-03T01:55:28Z",
+      "fetched_utc": "2026-12-03T02:26:30Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-03T01:50:01Z",
+      "source_updated_utc": "2026-12-03T02:20:06Z",
       "retained": false,
-      "total_customers": 2474,
+      "total_customers": 2457,
       "rows": [
         {
           "lga_name": "Barcoo Shire",
@@ -105,7 +79,7 @@
         },
         {
           "lga_name": "Isaac Regional",
-          "affected_customers": 289
+          "affected_customers": 272
         },
         {
           "lga_name": "Longreach Regional",
@@ -139,18 +113,18 @@
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 5,
+  "current_energex_records": 4,
   "current_ergon_records": 13,
-  "current_essential_records_fetched": 55,
-  "current_energex_records_fetched": 5,
-  "current_ergon_records_fetched": 14,
+  "current_essential_records_fetched": 52,
+  "current_energex_records_fetched": 4,
+  "current_ergon_records_fetched": 13,
   "current_essential_records_after_qld_polygon_prefilter": 0,
-  "current_essential_records_dropped_by_qld_polygon_prefilter": 6,
+  "current_essential_records_dropped_by_qld_polygon_prefilter": 7,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 115,
-  "lga_totals_rows_48h": 190,
-  "lga_totals_latest_rows": 31,
+  "snapshot_rows_48h": 132,
+  "lga_totals_rows_48h": 220,
+  "lga_totals_latest_rows": 30,
   "lga_cumulative_rows": 35,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
