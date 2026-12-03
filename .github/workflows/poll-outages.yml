@@ -73,10 +73,11 @@ jobs:
 
       - name: Commit updated data
         id: publish
+        if: github.ref == 'refs/heads/main'
         run: python -u publish_outage_data.py
 
-      - name: Preserve snapshot if publication fails
-        if: failure() && steps.publish.outcome == 'failure'
+      - name: Preserve validation snapshots and failed publications
+        if: always() && (github.ref != 'refs/heads/main' || steps.publish.outcome == 'failure')
         uses: actions/upload-artifact@v7
         with:
           name: outage-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
