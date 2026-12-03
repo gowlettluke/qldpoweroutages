@@ -1,29 +1,31 @@
 {
-  "generated_utc": "2026-12-03T20:31:13Z",
-  "generated_aest": "2026-12-04T06:31:13+10:00",
+  "generated_utc": "2026-12-03T20:33:18Z",
+  "generated_aest": "2026-12-04T06:33:18+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 11,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 20,
+  "current_records_before_outage_type_filter": 21,
   "current_records_after_outage_type_filter": 19,
-  "current_records_dropped_planned_or_unknown": 1,
+  "current_records_dropped_planned_or_unknown": 2,
   "provider_fetch_errors": {},
   "provider_fetch_error_count": 0,
-  "provider_fetch_warnings": {},
+  "provider_fetch_warnings": {
+    "Ergon": "Update delayed; using verified provider data from 2026-12-03T20:10:00Z. Provider returned an older publisher snapshot"
+  },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
       "source_updated_utc": "2026-12-03T20:30:01Z",
-      "fetched_utc": "2026-12-03T20:31:14Z",
+      "fetched_utc": "2026-12-03T20:33:19Z",
       "feature_count": 2
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
       "source_updated_utc": "2026-12-03T20:25:01Z",
-      "fetched_utc": "2026-12-03T20:31:16Z",
+      "fetched_utc": "2026-12-03T20:33:20Z",
       "feature_count": 9
     }
   },
@@ -31,33 +33,34 @@
     "Energex": {
       "status": "provider",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "4 December 2026 6:00 AM",
-      "source_updated_utc": "2026-12-03T20:00:02Z",
+      "source_updated": "4 December 2026 6:30 AM",
+      "source_updated_utc": "2026-12-03T20:30:02Z",
       "published_customers": 61,
       "event_count": 2,
       "collection_runner": "Windows",
-      "fetched_utc": "2026-12-03T20:15:43Z"
+      "fetched_utc": "2026-12-03T20:32:33Z"
     },
     "Ergon": {
-      "status": "provider",
+      "status": "provider_cache",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-03T20:10:00Z",
       "published_customers": 50,
       "event_count": 9,
       "collection_runner": "Windows",
-      "fetched_utc": "2026-12-03T20:15:41Z"
+      "fetched_utc": "2026-12-03T20:15:41Z",
+      "collection_error": "Provider returned an older publisher snapshot"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-03T20:31:13Z",
+    "snapshot_utc": "2026-12-03T20:33:18Z",
     "energex": {
       "status": "ok",
-      "fetched_utc": "2026-12-03T20:15:43Z",
+      "fetched_utc": "2026-12-03T20:32:33Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-03T20:00:02Z",
+      "source_updated_utc": "2026-12-03T20:30:02Z",
       "retained": false,
       "total_customers": 61,
       "rows": [
@@ -78,7 +81,7 @@
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-03T20:10:00Z",
-      "retained": false,
+      "retained": true,
       "total_customers": 50,
       "rows": [
         {
@@ -119,15 +122,15 @@
   "legacy_council_snapshot_rows": 0,
   "current_energex_records": 2,
   "current_ergon_records": 9,
-  "current_essential_records_fetched": 9,
+  "current_essential_records_fetched": 10,
   "current_energex_records_fetched": 2,
   "current_ergon_records_fetched": 9,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 8,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 1020,
-  "lga_totals_rows_48h": 1780,
+  "snapshot_rows_48h": 1031,
+  "lga_totals_rows_48h": 1800,
   "lga_totals_latest_rows": 20,
   "lga_cumulative_rows": 49,
   "outputs": {
