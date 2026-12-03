@@ -5,9 +5,11 @@ and publishes the GeoJSON, historical CSVs and `provider_council_counts` in the
 manifest for the Mapping report. `write_provider_council_counts.py` reuses the
 pipeline's verified snapshot; it also supports older manifests independently.
 
-Polling currently supports manual dispatch and collector-code pushes. Recurring
-polling remains off until the complete source path passes repeated hosted checks.
-Runs have a ten-minute limit and share one concurrency group.
+Polling runs on GitHub's built-in 15-minute schedule, at minutes 7, 22, 37 and 52
+of each UTC hour. No external cron service is required. Manual dispatch and
+collector-code pushes also run the poll. Runs have a ten-minute limit and share
+one concurrency group. GitHub can delay scheduled starts; freshness limits stay
+enforced.
 
 ## Current map geometry
 
@@ -20,11 +22,16 @@ published extracts:
 Each extract must identify the correct provider and `Current` state, have a fresh
 `extracted` publisher timestamp, unique event IDs, valid geometry and known
 nonnegative customer counts. This validation applies to empty collections too.
-Stale, blocked or malformed extracts fail explicitly. The manifest records each
+Stale or malformed extracts fail explicitly. If access to a static extract fails,
+the collector can use the provider's official public ArcGIS layer only after
+checking a fresh layer heartbeat, every expected event ID, complete query pages,
+and an unchanged publisher revision and event list throughout collection.
+Blocked, stale or partial fallback data never becomes a successful empty result.
+The manifest records that fallback and its primary error, along with each
 map source's publisher/retrieval times and feature count in `provider_map_status`.
 The adapters keep polygons from GeometryCollections and interpret start/restore
-times in Brisbane time. ArcGIS is used only for explicitly requested planned
-outages or custom Ergon queries, rather than the default current map collection.
+times in Brisbane time. The legacy ArcGIS adapters remain available for explicitly
+requested planned outages and custom Ergon queries.
 
 ## Provider council counts
 
@@ -46,8 +53,9 @@ A site's CDN cache is accepted only while the embedded publisher
 timestamp is fresh; a new fetch does not make old data current.
 
 Both sources require a publisher timestamp within 45 minutes (at most five
-minutes ahead). Energex retries the whole collection three times with short
-backoffs when its summary and details disagree. Counts are never rescaled.
+minutes ahead). Energex retries the whole collection up to five times, with
+2/4/8/16-second backoffs for temporary refusals or inconsistent snapshots.
+Counts are never rescaled.
 
 The pipeline saves each fully verified event/council snapshot in
 `data/provider_council_cache.json`. If a later collection fails, it may retain

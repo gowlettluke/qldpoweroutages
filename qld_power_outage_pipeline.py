@@ -30,6 +30,7 @@ Design notes
 - Energex/Ergon council customer counts come from their published text views.
   Centroid assignment is a flagged fallback, and is still used for Essential.
 - Current Energex/Ergon map geometry comes from their timestamped public static extracts.
+- A blocked static extract can use the official ArcGIS layer after heartbeat, identity and completeness checks.
 - ArcGIS remains available for explicitly requested planned outages or custom Ergon queries.
 - Essential Energy is fetched from its KML current-outages feed, then filtered
   to records whose centroid resolves to a Queensland LGA.
@@ -1540,6 +1541,7 @@ def fetch_energex_arcgis(timeout: int, debug: bool, user_agent: str) -> List[Out
 
 def fetch_current_map(provider: str, debug: bool, map_metadata: Optional[Dict[str, Any]] = None) -> List[OutageRecord]:
     payload, updated = load_map_feed(provider)
+    source_url = payload.get("_source_url", MAP_URLS[provider])
     code = "au.qld." + provider.lower()
     records = []
     for feature in payload["features"]:
@@ -1559,13 +1561,15 @@ def fetch_current_map(provider: str, debug: bool, map_metadata: Optional[Dict[st
             street_name=as_str(props.get("STREETS")),
             start_utc=parse_au_local_datetime_to_utc_iso(props.get("START"), "Australia/Brisbane"),
             etr_utc=parse_au_local_datetime_to_utc_iso(props.get("EST_FIX_TIME"), "Australia/Brisbane"),
-            centroid_lon=lon, centroid_lat=lat, source_url=MAP_URLS[provider],
+            centroid_lon=lon, centroid_lat=lat, source_url=source_url,
             geometry=geometry, raw=props, provider_data_as_of_utc=updated,
         ))
     if map_metadata is not None:
-        map_metadata.update(status="ok", source_url=MAP_URLS[provider],
+        map_metadata.update(status="ok", source_url=source_url,
                             source_updated_utc=updated, fetched_utc=to_utc_iso(utc_now()),
                             feature_count=len(records))
+        if payload.get("_fallback_error"):
+            map_metadata.update(fallback=True, primary_error=payload["_fallback_error"])
     if debug:
         print(f"[DEBUG] {provider} current static map: {len(records)} events; publisher {updated}", file=sys.stderr)
     return records

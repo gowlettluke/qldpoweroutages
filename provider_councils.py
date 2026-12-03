@@ -79,7 +79,7 @@ def fetch_energex_councils(get_json: Callable[[str], Any]) -> tuple[list[dict[st
     totals. A moving/incomplete response is retried as a whole, never rescaled.
     """
     last_error: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(5):
         def fetch(path: str, **params: str) -> Any:
             query = urlencode(params)
             payload = get_json(ENERGEX_TEXT_API + path + ("?" + query if query else ""))
@@ -137,7 +137,7 @@ def fetch_energex_councils(get_json: Callable[[str], Any]) -> tuple[list[dict[st
             }
         except Exception as exc:
             last_error = exc
-            if attempt < 2:
+            if attempt < 4:
                 time.sleep(2 ** (attempt + 1))
     raise ValueError(f"Energex council allocations unavailable: {last_error}") from last_error
 

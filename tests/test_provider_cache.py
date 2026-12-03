@@ -22,8 +22,7 @@ class ProviderTransportTests(unittest.TestCase):
                 ENERGEX_API + "search?council=Scenic+Rim+Regional",
                 MAP_URLS["Energex"], MAP_URLS["Ergon"],
                 "https://example.com/unrelated?_=keep&SQ_SESSION_MODE=keep"]
-        with patch("write_provider_council_counts.urlopen", side_effect=open_url), \
-                patch.dict("os.environ", {"OUTAGE_RELAY_URL": ""}):
+        with patch("write_provider_council_counts.urlopen", side_effect=open_url):
             for url in urls + urls:
                 self.assertEqual(fetch_text(url), "public outage data")
         self.assertEqual([r.full_url for r in requests[:6]], [r.full_url for r in requests[6:]])
