@@ -4,7 +4,7 @@ from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlsplit
 
 from provider_map_feeds import MAP_URLS
-from write_provider_council_counts import ENERGEX_API, ERGON_TEXT, fetch_text, request_url
+from write_provider_council_counts import ENERGEX_API, ERGON_TEXT, fetch_text
 
 
 class ProviderTransportTests(unittest.TestCase):
@@ -39,28 +39,28 @@ class ProviderTransportTests(unittest.TestCase):
 
     def test_explicit_access_refusal_stays_an_error(self):
         error = HTTPError(ERGON_TEXT, 403, "Forbidden", {}, None)
-        with patch("write_provider_council_counts.urlopen", side_effect=error) as opener:
+        with patch("write_provider_council_counts.urlopen", side_effect=error) as opener, \
+                patch("write_provider_council_counts.browser_text", side_effect=error):
             with self.assertRaises(HTTPError):
                 fetch_text(ERGON_TEXT)
         self.assertEqual(opener.call_count, 1)
 
-    def test_relay_routes_only_known_sources_and_keeps_search_filters(self):
-        with patch.dict("os.environ", {"OUTAGE_RELAY_URL": "https://relay.example"}):
-            self.assertEqual(request_url(MAP_URLS["Energex"]), "https://relay.example/v1/energex/map")
-            self.assertEqual(request_url(MAP_URLS["Ergon"]), "https://relay.example/v1/ergon/map")
-            self.assertEqual(request_url(ENERGEX_API + "summary"), "https://relay.example/v1/energex/summary")
-            self.assertEqual(request_url(ENERGEX_API + "council?council="), "https://relay.example/v1/energex/councils")
-            self.assertEqual(request_url(ERGON_TEXT), "https://relay.example/v1/ergon/councils")
-            self.assertEqual(request_url(ENERGEX_API + "search?council=Scenic+Rim+Regional"),
-                             "https://relay.example/v1/energex/search?council=Scenic+Rim+Regional")
-            self.assertEqual(request_url("https://example.com/private"), "https://example.com/private")
-            with self.assertRaises(ValueError):
-                request_url(ENERGEX_API + "summary?unexpected=parameter")
+    def test_browser_transport_retries_the_same_public_url_without_cache_keys(self):
+        error = HTTPError(ERGON_TEXT, 403, "Forbidden", {}, None)
+        with patch("write_provider_council_counts.urlopen", side_effect=error), \
+                patch("write_provider_council_counts.browser_text", return_value="public data") as retry:
+            self.assertEqual(fetch_text(ERGON_TEXT + "?SQ_SESSION_MODE=read_only_async&_=old"), "public data")
+        self.assertEqual(retry.call_args.args[0], ERGON_TEXT)
 
-    def test_relay_base_rejects_insecure_or_credential_urls(self):
-        for relay in ("http://relay.example", "https://user:secret@relay.example", "https://relay.example?key=secret"):
-            with patch.dict("os.environ", {"OUTAGE_RELAY_URL": relay}), self.assertRaises(ValueError):
-                request_url(MAP_URLS["Energex"])
+    def test_unrelated_urls_and_rate_limits_do_not_use_the_fallback(self):
+        for url, code in (("https://example.com/private", 403), (ERGON_TEXT, 429)):
+            error = HTTPError(url, code, "Unavailable", {}, None)
+            with patch("write_provider_council_counts.urlopen", side_effect=error), \
+                    patch("write_provider_council_counts.browser_text") as retry:
+                with self.assertRaises(HTTPError):
+                    fetch_text(url)
+            retry.assert_not_called()
+
 
 
 if __name__ == "__main__":

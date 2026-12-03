@@ -1,0 +1,26 @@
+name: Verify public outage feeds across GitHub runners
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-outage-runners.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    name: Public source check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install HTTP transport dependencies
+        run: pip install -r requirements.txt
+      - name: Check repeated public map and council collections
+        run: python -u check_provider_collection.py --rounds 3 --pause-seconds 15

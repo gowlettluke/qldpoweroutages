@@ -9,9 +9,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 import json
-import os
 from pathlib import Path
 import re
+from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
@@ -23,35 +23,6 @@ ERGON_TEXT = (
 )
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 MAX_AGE_SECONDS = 45 * 60
-DEFAULT_RELAY_URL = ""
-
-
-def request_url(source):
-    """Optionally fetch the same allowlisted public data via our own relay."""
-    parts = urlsplit(source)
-    routes = {
-        ("www.energex.com.au", "/static/PRD/ex_map_current_unplanned.geojson"): "/v1/energex/map",
-        ("www.ergon.com.au", "/static/PRD/ee_map_current_unplanned.geojson"): "/v1/ergon/map",
-        ("www.energex.com.au", "/api/outages-text/v1.0.ex/summary"): "/v1/energex/summary",
-        ("www.energex.com.au", "/api/outages-text/v1.0.ex/council"): "/v1/energex/councils",
-        ("www.energex.com.au", "/api/outages-text/v1.0.ex/search"): "/v1/energex/search",
-        ("www.ergon.com.au", "/network/outages/outage-finder/outage-finder-text-view"): "/v1/ergon/councils",
-    }
-    relay = os.environ.get("OUTAGE_RELAY_URL", DEFAULT_RELAY_URL).rstrip("/")
-    route = routes.get((parts.hostname, parts.path)) if parts.scheme == "https" else None
-    if not relay or not route:
-        return source
-    target = urlsplit(relay)
-    if target.scheme != "https" or not target.hostname or target.username or target.password or target.query or target.fragment:
-        raise ValueError("Outage relay must be an HTTPS base URL")
-    if route == "/v1/energex/search":
-        query = parse_qsl(parts.query, keep_blank_values=True)
-        if len(query) != 1 or query[0][0] != "council" or not query[0][1]:
-            raise ValueError("Outage search requires one council filter")
-        route += "?" + urlencode(query)
-    elif parts.query and not (route == "/v1/energex/councils" and parts.query == "council="):
-        raise ValueError("Unexpected public outage source query")
-    return relay + route
 
 
 def iso(dt):
@@ -85,6 +56,16 @@ def council_name(value):
     return re.sub(r"\s+Council$", "", " ".join(value.split()), flags=re.I)
 
 
+def browser_text(url, headers):
+    """Retry the identical public URL with the installed browser HTTP client."""
+    from curl_cffi import requests
+    with requests.Session() as session:
+        response = session.get(url, headers=headers, timeout=20, impersonate="chrome")
+        if response.status_code >= 400:
+            raise RuntimeError(f"Public provider returned HTTP {response.status_code}")
+        return response.text
+
+
 def fetch_text(url):
     parts = urlsplit(url)
     is_ergon = (parts.hostname == "www.ergon.com.au"
@@ -109,8 +90,14 @@ def fetch_text(url):
     }
     if parts.scheme == "https" and (is_ergon or is_energex or is_map):
         headers["Origin"] = f"{parts.scheme}://{parts.netloc}"
-    with urlopen(Request(request_url(url), headers=headers), timeout=20) as response:
-        return response.read().decode("utf-8")
+    try:
+        with urlopen(Request(url, headers=headers), timeout=20) as response:
+            return response.read().decode("utf-8")
+    except HTTPError as error:
+        if error.code != 403 or not (is_ergon or is_energex or is_map):
+            raise
+        error.close()
+        return browser_text(url, headers)
 
 
 def energex_counts(fetch, now):

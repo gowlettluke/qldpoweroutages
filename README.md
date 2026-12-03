@@ -9,20 +9,6 @@ Polling currently supports manual dispatch and collector-code pushes. Recurring
 polling remains off until the complete source path passes repeated hosted checks.
 Runs have a ten-minute limit and share one concurrency group.
 
-## Hosted source transport
-
-Some GitHub runner addresses receive intermittent HTTP 403 refusals even for
-the canonical public feeds. `outage_relay/worker.mjs` is a small read-only
-Cloudflare Worker prepared to fetch the six fixed public map/council routes.
-It cannot fetch arbitrary URLs, forward caller credentials, follow redirects,
-or modify a provider. It streams source bodies and leaves all timestamp and
-allocation checks in the Python collector. Source metadata keeps the original
-provider URLs. Worker code and upload metadata are versioned in this repository.
-
-Once deployed, set `OUTAGE_RELAY_URL` to its HTTPS base URL to use that path.
-An empty value explicitly selects direct collection. The relay is not deployed
-or enabled by this change; hosted verification must pass before restoring cron.
-
 ## Current map geometry
 
 Current unplanned Energex and Ergon geometry comes directly from the providers'
@@ -53,7 +39,10 @@ Requests use the canonical public URLs with their actual council filters, withou
 random cache-busting values or the obsolete Squiz session override. Those URL
 variants received repeated access refusals from hosted polling. The event
 allocation pipeline, static maps and standalone collector share ordinary public
-HTTP transport. A site's CDN cache is accepted only while the embedded publisher
+HTTP transport, with the installed browser HTTP client retrying the identical
+canonical URL if its ordinary HTTP client receives a 403. Continued refusals
+stay explicit failures; no challenge solver or external proxy is used.
+A site's CDN cache is accepted only while the embedded publisher
 timestamp is fresh; a new fetch does not make old data current.
 
 Both sources require a publisher timestamp within 45 minutes (at most five
@@ -129,4 +118,7 @@ access can differ from a local environment. Each provider must have at least one
 direct successful collection, and every round must either collect verified data
 or recover a valid recent snapshot. Run it locally with
 `python check_provider_collection.py --rounds 3`.
+
+The manual `probe-outage-runners.yml` diagnostic checks the same public sources
+on Ubuntu, Windows and macOS GitHub runners, spacing rounds by 15 seconds.
 

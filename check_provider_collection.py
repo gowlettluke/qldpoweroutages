@@ -13,9 +13,12 @@ from write_provider_council_counts import fetch_text
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--pause-seconds", type=int, default=15)
     args = parser.parse_args()
     if not 1 <= args.rounds <= 5:
         raise ValueError("Use one to five verification rounds")
+    if not 0 <= args.pause_seconds <= 60:
+        raise ValueError("Use a pause from zero to sixty seconds")
     cache, direct = {}, {"Energex": 0, "Ergon": 0}
     failures = []
     for number in range(args.rounds):
@@ -35,7 +38,7 @@ def main():
                 failures.append(f"Round {number + 1}: {provider}: {error}")
                 print(failures[-1], flush=True)
         if number + 1 < args.rounds:
-            time.sleep(2)
+            time.sleep(args.pause_seconds)
     if failures or not all(direct.values()):
         raise SystemExit("Hosted collection verification failed: " + "; ".join(failures or ["No direct successful collection for every provider"]))
     print("Hosted verification passed. Direct successful collections: " + json.dumps(direct), flush=True)
