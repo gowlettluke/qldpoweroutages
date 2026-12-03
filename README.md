@@ -5,27 +5,57 @@ and publishes the GeoJSON, historical CSVs and `provider_council_counts` in the
 manifest for the Mapping report. `write_provider_council_counts.py` reuses the
 pipeline's verified snapshot; it also supports older manifests independently.
 
+Polling runs on GitHub's built-in 15-minute schedule, at minutes 7, 22, 37 and 52
+of each UTC hour. No external cron service is required. Manual dispatch and
+collector-code pushes also run the poll. Runs have a ten-minute limit and share
+one concurrency group. GitHub can delay scheduled starts; freshness limits stay
+enforced.
+
+## Current map geometry
+
+Current unplanned Energex and Ergon geometry comes directly from the providers'
+published extracts:
+
+- https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson
+- https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson
+
+Each extract must identify the correct provider and `Current` state, have a fresh
+`extracted` publisher timestamp, unique event IDs, valid geometry and known
+nonnegative customer counts. This validation applies to empty collections too.
+Stale or malformed extracts fail explicitly. If access to a static extract fails,
+the collector can use the provider's official public ArcGIS layer only after
+checking a fresh layer heartbeat, every expected event ID, complete query pages,
+and an unchanged publisher revision and event list throughout collection.
+Blocked, stale or partial fallback data never becomes a successful empty result.
+The manifest records that fallback and its primary error, along with each
+map source's publisher/retrieval times and feature count in `provider_map_status`.
+The adapters keep polygons from GeometryCollections and interpret start/restore
+times in Brisbane time. The legacy ArcGIS adapters remain available for explicitly
+requested planned outages and custom Ergon queries.
+
 ## Provider council counts
 
 - Energex: the official emergency text view's `v1.0.ex/council` and `summary`
   endpoints. Council counts must sum to the provider total, and the update time
-  must stay consistent during collection. Requests explicitly select the public
-  read-only Squiz session mode.
+  must stay consistent during collection.
 - Ergon: current text-view council/event rows, including `UNPLN` and `FORCD`,
   excluding `PLN`. Its `hiddenDate` supplies the publisher update time. Events
   split across councils retain the provider's individual council counts.
 
-Both provider websites can return old CDN-cached responses despite
-`Cache-Control: no-cache`. Every Energex API and Ergon text-page request includes
-a distinct query value and the read-only session mode to avoid reusing those
-responses. The event
-allocation pipeline and standalone collector share this transport. The original
-publisher timestamp still determines freshness; a new fetch does not make old
-data current.
+Requests use the canonical public URLs with their actual council filters, without
+random cache-busting values or the obsolete Squiz session override. Those URL
+variants received repeated access refusals from hosted polling. The event
+allocation pipeline, static maps and standalone collector share ordinary public
+HTTP transport, with the installed browser HTTP client retrying the identical
+canonical URL if its ordinary HTTP client receives a 403. Continued refusals
+stay explicit failures; no challenge solver or external proxy is used.
+A site's CDN cache is accepted only while the embedded publisher
+timestamp is fresh; a new fetch does not make old data current.
 
 Both sources require a publisher timestamp within 45 minutes (at most five
-minutes ahead). Energex retries the whole collection three times with short
-backoffs when its summary and details disagree. Counts are never rescaled.
+minutes ahead). Energex retries the whole collection up to five times, with
+2/4/8/16-second backoffs for temporary refusals or inconsistent snapshots.
+Counts are never rescaled.
 
 The pipeline saves each fully verified event/council snapshot in
 `data/provider_council_cache.json`. If a later collection fails, it may retain
@@ -91,9 +121,12 @@ dashboard labels that historical limitation until those rows leave the window.
 
 Install `requirements.txt`, then run offline checks with
 `python -m unittest discover -s tests -v` and `node tests/dashboard.test.cjs`.
-CI also runs three live collection rounds from the hosted runner, where website
+CI also runs three live map and council collection rounds from the hosted runner, where website
 access can differ from a local environment. Each provider must have at least one
 direct successful collection, and every round must either collect verified data
 or recover a valid recent snapshot. Run it locally with
 `python check_provider_collection.py --rounds 3`.
+
+The manual `probe-outage-runners.yml` diagnostic checks the same public sources
+on Ubuntu, Windows and macOS GitHub runners, spacing rounds by 15 seconds.
 

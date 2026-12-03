@@ -11,7 +11,6 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
-from time import time_ns
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
@@ -20,7 +19,7 @@ from urllib.request import Request, urlopen
 ENERGEX_API = "https://www.energex.com.au/api/outages-text/v1.0.ex/"
 ERGON_TEXT = (
     "https://www.ergon.com.au/network/outages/outage-finder/"
-    "outage-finder-text-view?SQ_SESSION_MODE=read_only_async"
+    "outage-finder-text-view"
 )
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 MAX_AGE_SECONDS = 45 * 60
@@ -57,19 +56,31 @@ def council_name(value):
     return re.sub(r"\s+Council$", "", " ".join(value.split()), flags=re.I)
 
 
+def browser_text(url, headers):
+    """Retry the identical public URL with the installed browser HTTP client."""
+    from curl_cffi import requests
+    with requests.Session() as session:
+        response = session.get(url, headers=headers, timeout=20, impersonate="chrome")
+        if response.status_code >= 400:
+            raise RuntimeError(f"Public provider returned HTTP {response.status_code}")
+        return response.text
+
+
 def fetch_text(url):
     parts = urlsplit(url)
     is_ergon = (parts.hostname == "www.ergon.com.au"
                 and parts.path.rstrip("/") == "/network/outages/outage-finder/outage-finder-text-view")
     is_energex = (parts.hostname == "www.energex.com.au"
                   and parts.path.startswith("/api/outages-text/v1.0.ex/"))
+    is_map = (parts.hostname in ("www.energex.com.au", "www.ergon.com.au")
+              and parts.path.startswith("/static/PRD/"))
     if parts.scheme == "https" and (is_ergon or is_energex):
-        # Both providers' CDNs can serve responses hours apart despite no-cache.
-        # A distinct public read-only request avoids reusing that cached page.
-        query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True) if key != "_"]
-        if not any(key == "SQ_SESSION_MODE" for key, _value in query):
-            query.append(("SQ_SESSION_MODE", "read_only_async"))
-        query.append(("_", str(time_ns())))
+        # Use the public URLs the sites publish. Random cache keys and the old
+        # Squiz session override can trigger access refusals on hosted runners.
+        # The parsers still reject stale publisher timestamps; a fresh HTTP
+        # response alone is never evidence that the outage data is current.
+        query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True)
+                 if key not in ("_", "SQ_SESSION_MODE")]
         url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
     headers = {
         "User-Agent": USER_AGENT,
@@ -77,37 +88,21 @@ def fetch_text(url):
         "Cache-Control": "no-cache",
         "Accept-Language": "en-AU,en;q=0.9",
     }
-    if url.startswith(ENERGEX_API):
-        headers["Referer"] = "https://www.energex.com.au/outages/outage-finder/emergency-outages-text-view"
-        headers["Content-Type"] = "application/json; charset=utf-8"
+    if parts.scheme == "https" and (is_ergon or is_energex or is_map):
+        headers["Origin"] = f"{parts.scheme}://{parts.netloc}"
     try:
         with urlopen(Request(url, headers=headers), timeout=20) as response:
             return response.read().decode("utf-8")
     except HTTPError as error:
-        if error.code not in (403, 429, 503):
+        if error.code != 403 or not (is_ergon or is_energex or is_map):
             raise
-        # Establish the ordinary public website session before retrying its API.
-        # Some hosted runners need the public session cookies as well as TLS.
-        from curl_cffi import requests
-        landing = ("https://www.energex.com.au/outages/outage-finder/emergency-outages-text-view"
-                   if url.startswith(ENERGEX_API) else
-                   "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view")
-        with requests.Session() as session:
-            session.get(landing, headers={"User-Agent": USER_AGENT, "Accept": "text/html"},
-                        timeout=20, impersonate="chrome")
-            response = session.get(url, headers=headers, timeout=20, impersonate="chrome")
-            if response.status_code >= 400:
-                detail = re.sub(r"\s+", " ", response.text)[:240]
-                raise RuntimeError(f"Provider returned HTTP {response.status_code}: {detail}")
-            return response.text
+        error.close()
+        return browser_text(url, headers)
 
 
 def energex_counts(fetch, now):
     def data(path):
-        # Squiz can deny its default session mode to hosted pollers. This is the
-        # public read-only mode also used by the providers' other outage feeds.
-        separator = "&" if "?" in path else "?"
-        return json.loads(fetch(ENERGEX_API + path + separator + "SQ_SESSION_MODE=read_only_async"))["data"]
+        return json.loads(fetch(ENERGEX_API + path))["data"]
 
     before = data("summary")
     councils = data("council?council=")

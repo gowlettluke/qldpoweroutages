@@ -1,12 +1,15 @@
 name: Poll QLD power outages
 
 on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     paths:
       - 'qld_power_outage_pipeline.py'
       - 'provider_councils.py'
       - 'provider_snapshot_cache.py'
+      - 'provider_map_feeds.py'
       - 'write_provider_health.py'
       - 'write_provider_council_counts.py'
       - 'publish_outage_data.py'
@@ -46,7 +49,7 @@ jobs:
 
       - name: Run outage pipeline
         run: |
-          python qld_power_outage_pipeline.py --output-dir data --debug
+          python qld_power_outage_pipeline.py --output-dir data --timeout 20 --debug
 
       - name: Write provider council counts
         run: python write_provider_council_counts.py

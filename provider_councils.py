@@ -79,11 +79,10 @@ def fetch_energex_councils(get_json: Callable[[str], Any]) -> tuple[list[dict[st
     totals. A moving/incomplete response is retried as a whole, never rescaled.
     """
     last_error: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(5):
         def fetch(path: str, **params: str) -> Any:
-            payload = get_json(ENERGEX_TEXT_API + path + "?" + urlencode({
-                **params, "SQ_SESSION_MODE": "read_only_async",
-            }))
+            query = urlencode(params)
+            payload = get_json(ENERGEX_TEXT_API + path + ("?" + query if query else ""))
             if not isinstance(payload, dict) or "data" not in payload:
                 raise ValueError("Invalid Energex text API response")
             return payload["data"]
@@ -138,7 +137,7 @@ def fetch_energex_councils(get_json: Callable[[str], Any]) -> tuple[list[dict[st
             }
         except Exception as exc:
             last_error = exc
-            if attempt < 2:
+            if attempt < 4:
                 time.sleep(2 ** (attempt + 1))
     raise ValueError(f"Energex council allocations unavailable: {last_error}") from last_error
 
@@ -238,8 +237,8 @@ def parse_ergon_councils(page: str) -> list[dict[str, Any]]:
 
 
 def fetch_ergon_councils(get_text: Callable[[str], str]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    # Use the provider's public read-only mode and verify its publisher time.
-    url = ERGON_TEXT_URL + "?" + urlencode({"SQ_SESSION_MODE": "read_only_async"})
+    # Use the public page and verify its publisher time.
+    url = ERGON_TEXT_URL
     try:
         page = get_text(url)
     except Exception:

@@ -46,6 +46,24 @@ def fixture_fetch(url, fixture=None):
 
 
 class CouncilAllocationTests(unittest.TestCase):
+    def setUp(self):
+        sleeper = patch("provider_councils.time.sleep")
+        self.sleep = sleeper.start()
+        self.addCleanup(sleeper.stop)
+
+    def test_cold_start_recovers_from_temporary_refusals_with_bounded_backoff(self):
+        refused = 0
+        def fetch(url):
+            nonlocal refused
+            if refused < 4:
+                refused += 1
+                raise RuntimeError("Temporary public source refusal")
+            return fixture_fetch(url)
+        events, metadata = fetch_energex_councils(fetch)
+        self.assertEqual(metadata["published_customers"], 76)
+        self.assertEqual(len(events), 3)
+        self.assertEqual([call.args[0] for call in self.sleep.call_args_list], [2, 4, 8, 16])
+
     def test_ergon_cross_council_event_is_one_outage(self):
         page = '<ul class="results">' + "".join([
             ergon_item("26WB10530", "Cherbourg Aboriginal Shire", "380"),
