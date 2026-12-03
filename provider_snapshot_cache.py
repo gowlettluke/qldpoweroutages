@@ -73,7 +73,10 @@ def remember(cache, provider, events, metadata, now):
         prior = None
     if prior and timestamp(metadata["source_updated_utc"]) < prior:
         raise ValueError("Provider returned an older publisher snapshot")
-    cache[provider] = {"fetched_utc": iso(now), "metadata": deepcopy(metadata), "events": deepcopy(events)}
+    fetched = timestamp(metadata["fetched_utc"]) if metadata.get("fetched_utc") else now
+    if not -300 <= (now - fetched).total_seconds() <= MAX_BACKUP_AGE_SECONDS:
+        raise ValueError("Provider collection time is expired or future-dated")
+    cache[provider] = {"fetched_utc": iso(fetched), "metadata": deepcopy(metadata), "events": deepcopy(events)}
 
 
 def restore(cache, provider, now, error):
@@ -99,7 +102,7 @@ def collect_verified_snapshot(cache, provider, loader, now_fn, allow_backup=True
         events, metadata = loader()
         collected = now_fn()
         remember(cache, provider, events, metadata, collected)
-        return events, {**metadata, "fetched_utc": iso(collected)}
+        return events, {**metadata, "fetched_utc": cache[provider]["fetched_utc"]}
     except Exception as error:
         if not allow_backup:
             raise

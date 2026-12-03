@@ -239,17 +239,20 @@ def parse_ergon_councils(page: str) -> list[dict[str, Any]]:
 def fetch_ergon_councils(get_text: Callable[[str], str]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     # Use the public page and verify its publisher time.
     url = ERGON_TEXT_URL
-    try:
-        page = get_text(url)
-    except Exception:
-        # One ordinary retry for a transient fetch failure; keep the same URL,
-        # transport and validation. Persistent failures remain explicit errors.
-        time.sleep(2)
-        page = get_text(url)
-    verified = ergon_counts(lambda _: page, datetime.now(timezone.utc))
-    events = parse_ergon_councils(page)
-    if sum(e["affected_customers"] for e in events) != verified["total_customers"]:
-        raise ValueError("Ergon event allocations do not reconcile with its published counts")
+    for attempt in range(3):
+        try:
+            page = get_text(url)
+            verified = ergon_counts(lambda _: page, datetime.now(timezone.utc))
+            events = parse_ergon_councils(page)
+            if sum(e["affected_customers"] for e in events) != verified["total_customers"]:
+                raise ValueError("Ergon event allocations do not reconcile with its published counts")
+            break
+        except Exception:
+            if attempt == 2:
+                raise
+            # A successful HTTP response can still be a stale CDN page. Retry
+            # the whole read/validation, preserving all freshness requirements.
+            time.sleep(2 ** (attempt + 1))
     return events, {
         "status": "provider", "source_url": ERGON_TEXT_URL,
         "source_updated_utc": verified["source_updated_utc"],

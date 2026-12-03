@@ -108,6 +108,18 @@ class CouncilAllocationTests(unittest.TestCase):
             "Ipswich City": 37, "Scenic Rim Regional": 26,
         })
 
+    def test_ergon_retries_stale_successful_http_responses_without_accepting_old_data(self):
+        from unittest.mock import Mock
+        body = '<ul class="results">' + ergon_item("26E1", "Gympie Regional", "5")
+        stale = body + f'<div id="hiddenDate">{int(time.time()) - 3600}</div>'
+        fresh = body + f'<div id="hiddenDate">{int(time.time())}</div>'
+        fetch = Mock(side_effect=[stale, fresh])
+        with patch("provider_councils.time.sleep"):
+            events, meta = fetch_ergon_councils(fetch)
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(events[0]["affected_customers"], 5)
+        self.assertEqual(meta["published_customers"], 5)
+
     def test_incomplete_energex_details_are_rejected_not_rescaled(self):
         def incomplete(url):
             result = fixture_fetch(url)

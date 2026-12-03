@@ -1507,7 +1507,7 @@
       const snapshotTimes = [...new Set([...snapshots.map((r) => r.snapshotUtcMs), latestMs])].sort((a, b) => a - b);
       const previousMs = snapshotTimes.slice().reverse().find((ms) => ms < latestMs) || null;
       const latestRows = snapshots.filter((r) => r.snapshotUtcMs === latestMs);
-      if (Number(manifest.current_outage_records) > 0 && !latestRows.length) {
+      if (Number.isInteger(manifest.current_outage_records) && latestRows.length !== manifest.current_outage_records) {
         throw new Error("The current snapshot is still updating. Please refresh shortly.");
       }
       const previousRows = previousMs ? snapshots.filter((r) => r.snapshotUtcMs === previousMs) : [];

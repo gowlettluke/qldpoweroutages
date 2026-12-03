@@ -10,10 +10,12 @@ on:
       - 'provider_councils.py'
       - 'provider_snapshot_cache.py'
       - 'provider_map_feeds.py'
+      - 'collect_provider_snapshots.py'
       - 'write_provider_health.py'
       - 'write_provider_council_counts.py'
       - 'publish_outage_data.py'
       - '.github/workflows/poll-outages.yml'
+      - '.github/workflows/collect-provider-snapshots.yml'
 
 permissions:
   contents: write
@@ -23,7 +25,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  sources:
+    uses: ./.github/workflows/collect-provider-snapshots.yml
   poll:
+    needs: sources
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -47,9 +53,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Download independent provider snapshots from this run
+        uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: provider-snapshot-*
+          path: provider-candidates
+
       - name: Run outage pipeline
         run: |
-          python qld_power_outage_pipeline.py --output-dir data --timeout 20 --debug
+          python qld_power_outage_pipeline.py --output-dir data --provider-snapshot-dir provider-candidates --timeout 20 --debug
 
       - name: Write provider council counts
         run: python write_provider_council_counts.py
@@ -60,10 +73,11 @@ jobs:
 
       - name: Commit updated data
         id: publish
+        if: github.ref == 'refs/heads/main'
         run: python -u publish_outage_data.py
 
-      - name: Preserve snapshot if publication fails
-        if: failure() && steps.publish.outcome == 'failure'
+      - name: Preserve validation snapshots and failed publications
+        if: always() && (github.ref != 'refs/heads/main' || steps.publish.outcome == 'failure')
         uses: actions/upload-artifact@v7
         with:
           name: outage-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
