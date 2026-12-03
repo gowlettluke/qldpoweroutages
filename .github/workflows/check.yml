@@ -13,12 +13,14 @@ on:
       - 'index.html'
       - 'fail_if_provider_failed.py'
       - 'tests/**'
+      - 'outage_relay/**'
       - '.github/workflows/*.yml'
   pull_request:
   workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,5 +34,7 @@ jobs:
           node-version: '22'
       - name: Check dashboard aggregation
         run: node tests/dashboard.test.cjs
+      - name: Check public source relay
+        run: node --test tests/outage-relay.test.mjs
       - name: Verify live map and council sources from the hosted runner
         run: python -u check_provider_collection.py --rounds 3

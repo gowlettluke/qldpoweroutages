@@ -83,9 +83,8 @@ ENERGEX_URLS = [MAP_URLS["Energex"]]
 
 ENERGEX_OUTAGE_MAP_URL = "https://www.energex.com.au/outages/outage-finder/outage-finder-map/"
 
-# Public ArcGIS FeatureServer backing the Energex outage map.
-# Prefer this over the energex.com.au filestore-proxy feeds because GitHub-hosted
-# Actions runners can receive 403 responses from the website API.
+# Optional ArcGIS source for explicitly requested planned outages. The default
+# current unplanned run uses the timestamped public static extract above.
 ENERGEX_ARCGIS_LAYER_URL = (
     "https://services.arcgis.com/bfVzktoY0OhzQCDj/"
     "ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0"
