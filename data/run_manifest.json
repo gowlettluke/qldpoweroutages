@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-03T12:46:56Z",
-  "generated_aest": "2026-12-03T22:46:56+10:00",
+  "generated_utc": "2026-12-03T13:03:15Z",
+  "generated_aest": "2026-12-03T23:03:15+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 11,
@@ -8,53 +8,60 @@
   "current_records_before_outage_type_filter": 19,
   "current_records_after_outage_type_filter": 17,
   "current_records_dropped_planned_or_unknown": 2,
-  "provider_fetch_errors": {
-    "Ergon": "Council allocation fallback to map estimates: ValueError: Council snapshot disagrees with the newer current outage map; keeping current map counts"
-  },
-  "provider_fetch_error_count": 1,
+  "provider_fetch_errors": {},
+  "provider_fetch_error_count": 0,
   "provider_fetch_warnings": {},
   "provider_map_status": {
     "Energex": {
       "status": "ok",
-      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-03T12:45:00Z",
-      "fetched_utc": "2026-12-03T12:46:58Z",
-      "feature_count": 2
+      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-03T12:55:33Z",
+      "fetched_utc": "2026-12-03T13:03:16Z",
+      "feature_count": 2,
+      "fallback": true,
+      "primary_error": "RuntimeError: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-03T12:40:00Z",
-      "fetched_utc": "2026-12-03T12:46:59Z",
-      "feature_count": 9
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-03T12:31:35Z",
+      "fetched_utc": "2026-12-03T13:03:17Z",
+      "feature_count": 9,
+      "fallback": true,
+      "primary_error": "RuntimeError: Public provider returned HTTP 403"
     }
   },
   "council_allocation_status": {
     "Energex": {
       "status": "provider",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "3 December 2026 10:30 PM",
-      "source_updated_utc": "2026-12-03T12:30:02Z",
+      "source_updated": "3 December 2026 10:45 PM",
+      "source_updated_utc": "2026-12-03T12:45:02Z",
       "published_customers": 131,
       "event_count": 2,
-      "collection_runner": "Windows",
-      "fetched_utc": "2026-12-03T12:45:54Z"
+      "collection_runner": "macOS",
+      "fetched_utc": "2026-12-03T13:01:19Z"
     },
     "Ergon": {
-      "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: ValueError: Council snapshot disagrees with the newer current outage map; keeping current map counts"
+      "status": "provider",
+      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+      "source_updated_utc": "2026-12-03T12:55:00Z",
+      "published_customers": 180,
+      "event_count": 9,
+      "collection_runner": "macOS",
+      "fetched_utc": "2026-12-03T13:00:58Z"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-03T12:46:56Z",
+    "snapshot_utc": "2026-12-03T13:03:15Z",
     "energex": {
       "status": "ok",
-      "fetched_utc": "2026-12-03T12:45:54Z",
+      "fetched_utc": "2026-12-03T13:01:19Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-03T12:30:02Z",
+      "source_updated_utc": "2026-12-03T12:45:02Z",
       "retained": false,
       "total_customers": 131,
       "rows": [
@@ -69,9 +76,44 @@
       ]
     },
     "ergon": {
-      "status": "error",
-      "fetched_utc": "2026-12-03T12:47:01Z",
-      "error": "Council allocation fallback to map estimates: ValueError: Council snapshot disagrees with the newer current outage map; keeping current map counts"
+      "status": "ok",
+      "fetched_utc": "2026-12-03T13:00:58Z",
+      "scope": "all_councils",
+      "outage_type": "unplanned",
+      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+      "source_updated_utc": "2026-12-03T12:55:00Z",
+      "retained": false,
+      "total_customers": 180,
+      "rows": [
+        {
+          "lga_name": "Bulloo Shire",
+          "affected_customers": 4
+        },
+        {
+          "lga_name": "Cassowary Coast Regional",
+          "affected_customers": 135
+        },
+        {
+          "lga_name": "Fraser Coast Regional",
+          "affected_customers": 3
+        },
+        {
+          "lga_name": "Murweh Shire",
+          "affected_customers": 20
+        },
+        {
+          "lga_name": "Paroo Shire",
+          "affected_customers": 15
+        },
+        {
+          "lga_name": "Somerset Regional",
+          "affected_customers": 1
+        },
+        {
+          "lga_name": "South Burnett Regional",
+          "affected_customers": 2
+        }
+      ]
     }
   },
   "legacy_council_snapshot_rows": 0,
@@ -84,9 +126,9 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 6,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 690,
-  "lga_totals_rows_48h": 1220,
-  "lga_totals_latest_rows": 16,
+  "snapshot_rows_48h": 701,
+  "lga_totals_rows_48h": 1238,
+  "lga_totals_latest_rows": 18,
   "lga_cumulative_rows": 45,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
