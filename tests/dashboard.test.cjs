@@ -52,6 +52,7 @@ assert.equal(cleared.trendSince.at(-1).customers, 0);
 const empty = context.prepareDashboardData({ generated_utc: "2026-11-03T09:46:00Z", current_outage_records: 0 }, [], []);
 assert.equal(empty.currentSummary.incidents, 0);
 assert.throws(() => context.prepareDashboardData({ generated_utc: "2026-11-03T09:46:00Z", current_outage_records: 1 }, current, []), /still updating/);
+assert.throws(() => context.prepareDashboardData({ generated_utc: "2026-11-03T09:31:09Z", current_outage_records: 2 }, current, []), /still updating/);
 assert.throws(() => row({ affected_customers: "999" }), /do not match/);
 const delayed = { council_allocation_status: { Ergon: { status: "provider_cache", source_updated_utc: "2026-11-03T09:15:00Z" } } };
 assert.match(context.providerDelayMessages(delayed)[0], /Ergon update delayed; verified data from.*19:15/);

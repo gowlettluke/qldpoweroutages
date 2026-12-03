@@ -11,6 +11,30 @@ collector-code pushes also run the poll. Runs have a ten-minute limit and share
 one concurrency group. GitHub can delay scheduled starts; freshness limits stay
 enforced.
 
+## Collection reliability
+
+Each poll first collects the two providers independently on Windows and macOS
+GitHub runners. These use the same public URLs and validation as direct
+collection, without an external relay. The publishing job downloads candidates
+from that workflow run only, rejects invalid/expired batches, and chooses the
+newest publisher snapshot for each provider. Event rows from separate batches
+are never combined. Conflicting counts for the same publisher update are
+rejected rather than picked arbitrarily. Original publisher and collection
+times survive transfer and backup storage; download time never refreshes them.
+The selected runner is recorded in `council_allocation_status`.
+
+If no valid runner batch exists for a provider, the publishing job attempts its
+ordinary direct collection and existing short-lived verified backup. It still
+reports an explicit failure if neither is valid. Ergon now retries both HTTP
+failures and stale/inconsistent successful responses, without relaxing the
+45-minute publisher limit. A newer current map cannot have cleared outages
+reintroduced, new outages removed or customer counts overwritten by an older
+council snapshot: disagreements retain current map counts with a council-source
+error. Council location estimates remain explicitly identified.
+
+The dashboard also rejects a CSV containing only part of the current manifest's
+expected outage set, so a partially published response cannot appear complete.
+
 ## Current map geometry
 
 Current unplanned Energex and Ergon geometry comes directly from the providers'
@@ -121,10 +145,10 @@ dashboard labels that historical limitation until those rows leave the window.
 
 Install `requirements.txt`, then run offline checks with
 `python -m unittest discover -s tests -v` and `node tests/dashboard.test.cjs`.
-CI also runs three live map and council collection rounds from the hosted runner, where website
-access can differ from a local environment. Each provider must have at least one
-direct successful collection, and every round must either collect verified data
-or recover a valid recent snapshot. Run it locally with
+CI also runs three live council collection rounds on each independent GitHub
+runner, then requires a complete verified candidate for each provider through
+the same selection used by production. A blocked runner cannot mask failure
+of both sources. Run it locally with
 `python check_provider_collection.py --rounds 3`.
 
 The manual `probe-outage-runners.yml` diagnostic checks the same public sources

@@ -1778,6 +1778,21 @@ def apply_council_events(
     return result
 
 
+def validate_councils_against_newer_map(records, provider_code, events, metadata, map_status):
+    """Do not revive cleared outages or hide new ones using an older website."""
+    if map_status.get("status") != "ok":
+        return
+    map_time = parse_utc_iso(map_status.get("source_updated_utc"))
+    council_time = parse_utc_iso(metadata.get("source_updated_utc"))
+    if not map_time or not council_time or map_time <= council_time:
+        return
+    mapped = {(as_str(row.raw.get("EVENT_ID")) or row.outage_id): row.affected_customers
+              for row in records if row.provider_code == provider_code and is_unplanned_record(row)}
+    published = {event["event_id"]: event["affected_customers"] for event in events}
+    if mapped != published:
+        raise ValueError("Council snapshot disagrees with the newer current outage map; keeping current map counts")
+
+
 def migrate_snapshot_event_ids(rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
     """Repair retained Ergon keys using the original provider data, not row IDs.
 
@@ -2704,11 +2719,24 @@ def run_pipeline(args: argparse.Namespace) -> int:
     ):
         if skipped:
             continue
+        directory = getattr(args, "provider_snapshot_dir", "")
+        if directory:
+            def runner_loader(name=name, direct_loader=loader):
+                from collect_provider_snapshots import select_snapshot
+                try:
+                    return select_snapshot(directory, name, utc_now())
+                except ValueError as error:
+                    if args.debug:
+                        print(f"[WARN] {name} runner snapshots unavailable: {error}; trying direct collection", file=sys.stderr)
+                    return direct_loader()
+            loader = runner_loader
         try:
             events, allocation_meta = collect_verified_snapshot(
                 provider_cache, name, loader, utc_now,
                 allow_backup=not args.strict_provider_failures,
             )
+            validate_councils_against_newer_map(all_current, code, events, allocation_meta,
+                                               provider_map_status.get(name, {}))
         except Exception as exc:
             message = f"Council allocation fallback to map estimates: {type(exc).__name__}: {exc}"
             provider_fetch_errors[name] = "; ".join(filter(None, [provider_fetch_errors.get(name), message]))
@@ -2912,6 +2940,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
 def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description="Fetch QLD power outages, including QLD Essential Energy records, and build rolling 48-hour LGA datasets for Power BI.")
     ap.add_argument("--output-dir", default="data", help="Output folder. Default: data")
+    ap.add_argument("--provider-snapshot-dir", default="", help="Verified provider artifacts from this workflow run; otherwise collect directly.")
     ap.add_argument("--window-hours", type=int, default=48, help="Rolling history window. Default: 48")
     ap.add_argument("--poll-interval-minutes", type=int, default=15, help="Expected schedule interval. Default: 15")
     ap.add_argument("--max-interval-minutes", type=int, default=30, help="Cap used for customer-hour calculation if scheduled runs are missed. Default: 30")
