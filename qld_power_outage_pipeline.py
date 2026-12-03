@@ -29,7 +29,8 @@ Design notes
 - "lga_cumulative_48h.csv" estimates customer-hours over the rolling window.
 - Energex/Ergon council customer counts come from their published text views.
   Centroid assignment is a flagged fallback, and is still used for Essential.
-- Energex is fetched from its public ArcGIS FeatureServer first, with the older website GeoJSON feeds kept only as fallback.
+- Current Energex/Ergon map geometry comes from their timestamped public static extracts.
+- ArcGIS remains available for explicitly requested planned outages or custom Ergon queries.
 - Essential Energy is fetched from its KML current-outages feed, then filtered
   to records whose centroid resolves to a Queensland LGA.
 - If an outage has no affected customer count, aggregation treats it as 0 but
@@ -71,20 +72,14 @@ from provider_councils import (
 )
 from write_provider_council_counts import fetch_text as fetch_council_text
 from provider_snapshot_cache import collect_verified_snapshot, read_cache, write_cache
+from provider_map_feeds import MAP_URLS, load_map_feed
 
 
 # --------------------------------------------------------------------------------------
 # Source endpoints
 # --------------------------------------------------------------------------------------
 
-ENERGEX_URLS = [
-    # Current unplanned
-    "https://www.energex.com.au/api/outages-map/filestore-404/"
-    "ex-map-current-unplanned/filestore-proxy?SQ_SESSION_MODE=read_only_async",
-    # Current planned
-    "https://www.energex.com.au/api/outages-map/filestore-404/"
-    "ex-map-current-planned/filestore-proxy?SQ_SESSION_MODE=read_only_async",
-]
+ENERGEX_URLS = [MAP_URLS["Energex"]]
 
 ENERGEX_OUTAGE_MAP_URL = "https://www.energex.com.au/outages/outage-finder/outage-finder-map/"
 
@@ -1544,95 +1539,54 @@ def fetch_energex_arcgis(timeout: int, debug: bool, user_agent: str) -> List[Out
     return dedupe_current_records(records)
 
 
-def fetch_energex(timeout: int, debug: bool, user_agent: str) -> List[OutageRecord]:
-    try:
-        return fetch_energex_arcgis(timeout=timeout, debug=debug, user_agent=user_agent)
-    except Exception as e:
-        if debug:
-            print(
-                f"[WARN] Energex ArcGIS fetch failed; falling back to website GeoJSON feeds: {type(e).__name__}: {e}",
-                file=sys.stderr,
-            )
-
-    records: List[OutageRecord] = []
-
-    for url in ENERGEX_URLS:
-        payload = http_get_json(url, timeout=timeout, user_agent=user_agent)
-
-        feats_in: List[Any] = []
-        if isinstance(payload, dict):
-            feats_in = payload.get("features") or []
-        if not isinstance(feats_in, list):
-            feats_in = []
-
-        for f in feats_in:
-            if not isinstance(f, dict):
-                continue
-
-            props = f.get("properties") or {}
-            if not isinstance(props, dict):
-                props = {}
-
-            pt, best_geom = extract_point_and_best_geom(f.get("geometry"))
-            centroid_lon, centroid_lat = geometry_centroid(best_geom)
-
-            # Preserve point if polygon centroid could not be calculated.
-            if (centroid_lon is None or centroid_lat is None) and pt:
-                centroid_lon, centroid_lat = pt
-
-            outage_type = infer_outage_type(props, source_hint=url)
-            outage_id = as_str(first_present(props, [
-                "EVENT_ID", "INCIDENT_ID", "incidentId", "ID", "id", "OUTAGE_ID", "outageId"
-            ]))
-            start_utc = parse_epoch_any_to_utc_iso(first_present(props, [
-                "START_TIME", "startTime", "START", "startDateTime", "STARTDATE", "outageStart"
-            ]))
-            etr_utc = parse_epoch_any_to_utc_iso(first_present(props, [
-                "ETR", "etr", "EST_FIX_TIME", "ESTIMATED_RESTORE", "END_TIME", "endTime", "estimatedRestoration"
-            ]))
-            suburb = as_str(first_present(props, ["SUBURB", "SUBURBS", "suburb", "suburbs"]))
-            affected = extract_customers_affected(props)
-
-            outage_key = make_outage_key(
-                "au.qld.energex",
-                outage_id,
-                outage_type,
-                centroid_lon,
-                centroid_lat,
-                start_utc,
-                suburb,
-                props,
-            )
-
-            records.append(
-                OutageRecord(
-                    provider_code="au.qld.energex",
-                    provider_name="Energex",
-                    outage_key=outage_key,
-                    outage_id=outage_id,
-                    outage_type=outage_type,
-                    status=as_str(first_present(props, ["STATUS", "status"])),
-                    reason=as_str(first_present(props, ["CAUSE", "cause", "REASON", "reason"])),
-                    affected_customers=affected,
-                    suburb=suburb,
-                    street_name=as_str(first_present(props, ["STREET", "STREETS", "street", "streets", "streetName"])),
-                    start_utc=start_utc,
-                    etr_utc=etr_utc,
-                    centroid_lon=centroid_lon,
-                    centroid_lat=centroid_lat,
-                    source_url=url,
-                    geometry=best_geom,
-                    raw=props,
-                )
-            )
-
-        if debug:
-            print(f"[DEBUG] Energex fetched {len(feats_in)} features from {url}", file=sys.stderr)
-
-    return dedupe_current_records(records)
+def fetch_current_map(provider: str, debug: bool, map_metadata: Optional[Dict[str, Any]] = None) -> List[OutageRecord]:
+    payload, updated = load_map_feed(provider)
+    code = "au.qld." + provider.lower()
+    records = []
+    for feature in payload["features"]:
+        props = feature["properties"]
+        point, geometry = extract_point_and_best_geom(feature["geometry"])
+        lon, lat = geometry_centroid(geometry)
+        if (lon is None or lat is None) and point:
+            lon, lat = point
+        if geometry is None or lon is None or lat is None:
+            raise ValueError(f"{provider} outage has no usable map geometry")
+        event = props["EVENT_ID"]
+        records.append(OutageRecord(
+            provider_code=code, provider_name="Ergon Energy" if provider == "Ergon" else provider,
+            outage_key=f"{code}|unplanned|{event}", outage_id=event, outage_type="unplanned",
+            status=as_str(props.get("STATUS")), reason=as_str(props.get("REASON")),
+            affected_customers=extract_customers_affected(props), suburb=as_str(props.get("SUBURBS")),
+            street_name=as_str(props.get("STREETS")),
+            start_utc=parse_au_local_datetime_to_utc_iso(props.get("START"), "Australia/Brisbane"),
+            etr_utc=parse_au_local_datetime_to_utc_iso(props.get("EST_FIX_TIME"), "Australia/Brisbane"),
+            centroid_lon=lon, centroid_lat=lat, source_url=MAP_URLS[provider],
+            geometry=geometry, raw=props, provider_data_as_of_utc=updated,
+        ))
+    if map_metadata is not None:
+        map_metadata.update(status="ok", source_url=MAP_URLS[provider],
+                            source_updated_utc=updated, fetched_utc=to_utc_iso(utc_now()),
+                            feature_count=len(records))
+    if debug:
+        print(f"[DEBUG] {provider} current static map: {len(records)} events; publisher {updated}", file=sys.stderr)
+    return records
 
 
-def fetch_ergon(timeout: int, chunk_size: int, where: str, debug: bool, user_agent: str) -> List[OutageRecord]:
+def fetch_energex(timeout: int, debug: bool, user_agent: str, include_planned: bool = False,
+                  map_metadata: Optional[Dict[str, Any]] = None) -> List[OutageRecord]:
+    if include_planned:
+        return fetch_energex_arcgis(timeout, debug, user_agent)
+    return fetch_current_map("Energex", debug, map_metadata)
+
+
+def fetch_ergon(timeout: int, chunk_size: int, where: str, debug: bool, user_agent: str,
+                include_planned: bool = False, map_metadata: Optional[Dict[str, Any]] = None) -> List[OutageRecord]:
+    if include_planned or where != "1=1":
+        return fetch_ergon_arcgis(timeout, chunk_size, where, debug, user_agent)
+    return fetch_current_map("Ergon", debug, map_metadata)
+
+
+def fetch_ergon_arcgis(timeout: int, chunk_size: int, where: str, debug: bool, user_agent: str) -> List[OutageRecord]:
     oids, oid_field = arcgis_get_object_ids(ERGON_LAYER_URL, where=where, timeout=timeout, user_agent=user_agent)
     rows = arcgis_fetch_features_by_object_ids(
         ERGON_LAYER_URL,
@@ -2678,6 +2632,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
     all_current: List[OutageRecord] = []
     provider_fetch_errors: Dict[str, str] = {}
     provider_fetch_warnings: Dict[str, str] = {}
+    provider_map_status: Dict[str, Any] = {}
     provider_cache_path = output_dir / "provider_council_cache.json"
     provider_cache = read_cache(provider_cache_path)
 
@@ -2688,6 +2643,9 @@ def run_pipeline(args: argparse.Namespace) -> int:
             return records
         except Exception as e:
             provider_fetch_errors[provider_name] = f"{type(e).__name__}: {e}"
+            if provider_name in MAP_URLS:
+                provider_map_status[provider_name] = {"status": "error", "source_url": MAP_URLS[provider_name],
+                                                      "error": provider_fetch_errors[provider_name]}
             if args.debug:
                 print(f"[WARN] {provider_name} fetch failed: {type(e).__name__}: {e}", file=sys.stderr)
             if args.strict_provider_failures:
@@ -2697,7 +2655,9 @@ def run_pipeline(args: argparse.Namespace) -> int:
     if not args.skip_energex:
         energex = fetch_provider(
             "Energex",
-            lambda: fetch_energex(timeout=args.timeout, debug=args.debug, user_agent=user_agent),
+            lambda: fetch_energex(timeout=args.timeout, debug=args.debug, user_agent=user_agent,
+                                  include_planned=args.include_planned,
+                                  map_metadata=provider_map_status.setdefault("Energex", {})),
         )
     else:
         energex = []
@@ -2709,6 +2669,8 @@ def run_pipeline(args: argparse.Namespace) -> int:
                 timeout=args.timeout,
                 chunk_size=args.ergon_chunk_size,
                 where=args.ergon_where,
+                include_planned=args.include_planned,
+                map_metadata=provider_map_status.setdefault("Ergon", {}),
                 debug=args.debug,
                 user_agent=user_agent,
             ),
@@ -2895,6 +2857,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         "provider_fetch_errors": provider_fetch_errors,
         "provider_fetch_error_count": len(provider_fetch_errors),
         "provider_fetch_warnings": provider_fetch_warnings,
+        "provider_map_status": provider_map_status,
         "council_allocation_status": council_allocation_status,
         "provider_council_counts": published_councils,
         "legacy_council_snapshot_rows": sum(r.get("lga_assignment_source") == "geometry_legacy" for r in combined_rows),
@@ -2920,6 +2883,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
             "lga_lookup_cache_json": str(lga_cache_path),
         },
         "sources": {
+            "current_unplanned_map_urls": MAP_URLS,
             "energex_arcgis_layer_url": ENERGEX_ARCGIS_LAYER_URL,
             "energex_website_fallback_urls": ENERGEX_URLS,
             "ergon_layer_url": ERGON_LAYER_URL,

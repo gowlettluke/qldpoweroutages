@@ -5,6 +5,7 @@ on:
       - 'write_provider_council_counts.py'
       - 'provider_councils.py'
       - 'provider_snapshot_cache.py'
+      - 'provider_map_feeds.py'
       - 'check_provider_collection.py'
       - 'write_provider_health.py'
       - 'publish_outage_data.py'
@@ -31,5 +32,5 @@ jobs:
           node-version: '22'
       - name: Check dashboard aggregation
         run: node tests/dashboard.test.cjs
-      - name: Verify live council sources from the hosted runner
+      - name: Verify live map and council sources from the hosted runner
         run: python -u check_provider_collection.py --rounds 3

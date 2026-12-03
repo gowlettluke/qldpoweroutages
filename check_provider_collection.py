@@ -6,6 +6,7 @@ import time
 
 from provider_councils import fetch_energex_councils, fetch_ergon_councils
 from provider_snapshot_cache import collect_verified_snapshot
+from provider_map_feeds import load_map_feed
 from write_provider_council_counts import fetch_text
 
 
@@ -23,11 +24,13 @@ def main():
             ("Ergon", lambda: fetch_ergon_councils(fetch_text)),
         ):
             try:
+                feed, map_updated = load_map_feed(provider)
                 events, meta = collect_verified_snapshot(cache, provider, loader, lambda: datetime.now(timezone.utc))
                 assert sum(e["affected_customers"] for e in events) == meta["published_customers"]
                 direct[provider] += meta["status"] == "provider"
                 print(f"Round {number + 1}: {provider} {meta['status']}; {len(events)} events; "
-                      f"{meta['published_customers']} customers; publisher {meta['source_updated_utc']}", flush=True)
+                      f"{meta['published_customers']} customers; publisher {meta['source_updated_utc']}; "
+                      f"map {len(feed['features'])} events, publisher {map_updated}", flush=True)
             except Exception as error:
                 failures.append(f"Round {number + 1}: {provider}: {error}")
                 print(failures[-1], flush=True)

@@ -5,23 +5,38 @@ and publishes the GeoJSON, historical CSVs and `provider_council_counts` in the
 manifest for the Mapping report. `write_provider_council_counts.py` reuses the
 pipeline's verified snapshot; it also supports older manifests independently.
 
+## Current map geometry
+
+Current unplanned Energex and Ergon geometry comes directly from the providers'
+published extracts:
+
+- https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson
+- https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson
+
+Each extract must identify the correct provider and `Current` state, have a fresh
+`extracted` publisher timestamp, unique event IDs, valid geometry and known
+nonnegative customer counts. This validation applies to empty collections too.
+Stale, blocked or malformed extracts fail explicitly. The manifest records each
+map source's publisher/retrieval times and feature count in `provider_map_status`.
+The adapters keep polygons from GeometryCollections and interpret start/restore
+times in Brisbane time. ArcGIS is used only for explicitly requested planned
+outages or custom Ergon queries, rather than the default current map collection.
+
 ## Provider council counts
 
 - Energex: the official emergency text view's `v1.0.ex/council` and `summary`
   endpoints. Council counts must sum to the provider total, and the update time
-  must stay consistent during collection. Requests explicitly select the public
-  read-only Squiz session mode.
+  must stay consistent during collection.
 - Ergon: current text-view council/event rows, including `UNPLN` and `FORCD`,
   excluding `PLN`. Its `hiddenDate` supplies the publisher update time. Events
   split across councils retain the provider's individual council counts.
 
-Both provider websites can return old CDN-cached responses despite
-`Cache-Control: no-cache`. Every Energex API and Ergon text-page request includes
-a distinct query value and the read-only session mode to avoid reusing those
-responses. The event
-allocation pipeline and standalone collector share this transport. The original
-publisher timestamp still determines freshness; a new fetch does not make old
-data current.
+Requests use the canonical public URLs with their actual council filters, without
+random cache-busting values or the obsolete Squiz session override. Those URL
+variants received repeated access refusals from hosted polling. The event
+allocation pipeline, static maps and standalone collector share ordinary public
+HTTP transport. A site's CDN cache is accepted only while the embedded publisher
+timestamp is fresh; a new fetch does not make old data current.
 
 Both sources require a publisher timestamp within 45 minutes (at most five
 minutes ahead). Energex retries the whole collection three times with short
@@ -91,7 +106,7 @@ dashboard labels that historical limitation until those rows leave the window.
 
 Install `requirements.txt`, then run offline checks with
 `python -m unittest discover -s tests -v` and `node tests/dashboard.test.cjs`.
-CI also runs three live collection rounds from the hosted runner, where website
+CI also runs three live map and council collection rounds from the hosted runner, where website
 access can differ from a local environment. Each provider must have at least one
 direct successful collection, and every round must either collect verified data
 or recover a valid recent snapshot. Run it locally with
