@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -135,6 +136,101 @@ class RunnerSnapshotTests(unittest.TestCase):
             self.assertEqual(manifest["provider_fetch_errors"], {})
             self.assertEqual(manifest["provider_council_counts"]["ergon"]["total_customers"], 5)
             self.assertEqual(manifest["council_allocation_status"]["Ergon"]["collection_runner"], "test")
+
+
+class CollectionRecoveryTests(unittest.TestCase):
+    def result(self, provider):
+        saved = batch(provider=provider)[provider]
+        return saved["events"], saved["metadata"]
+
+    def test_recovery_retries_only_the_missing_provider_without_nested_retries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "provider-candidates.json"
+            with patch.object(runners, "fetch_energex_councils", side_effect=[RuntimeError("HTTP 403"), self.result("Energex")]) as energex, \
+                 patch.object(runners, "fetch_ergon_councils", return_value=self.result("Ergon")) as ergon, \
+                 patch.object(runners.time, "sleep") as sleep, redirect_stdout(io.StringIO()):
+                data = runners.collect(rounds=3, output=output, retry_failed_only=True)
+            self.assertEqual(energex.call_count, 2)
+            self.assertEqual(ergon.call_count, 1)
+            self.assertEqual(energex.call_args.kwargs, {"attempts": 1})
+            self.assertEqual(ergon.call_args.kwargs, {"attempts": 1})
+            sleep.assert_called_once_with(15)
+            self.assertEqual(data["collection_attempts"], {"Energex": 2, "Ergon": 1})
+            self.assertEqual(data["collection_errors"], {})
+            self.assertEqual(json.loads(output.read_text()), data)
+            self.assertTrue(data["collection_complete"])
+
+    def test_success_is_on_disk_while_the_other_provider_is_still_waiting(self):
+        saved_success = threading.Event()
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "provider-candidates.json"
+            write = runners.write_checkpoint
+
+            def checkpoint(path, data):
+                write(path, data)
+                if "Ergon" in data["providers"]:
+                    saved_success.set()
+
+            def slow_provider(*_args, **_kwargs):
+                if not saved_success.wait(timeout=2):
+                    raise RuntimeError("Successful provider was held behind the slow request")
+                document = json.loads(output.read_text())
+                self.assertFalse(document["collection_complete"])
+                self.assertIn("Energex", document["collection_pending"])
+                self.assertIn("Ergon", snapshots.read_cache(output))
+                raise TimeoutError("simulated slow request")
+
+            with patch.object(runners, "fetch_energex_councils", side_effect=slow_provider), \
+                 patch.object(runners, "fetch_ergon_councils", return_value=self.result("Ergon")), \
+                 patch.object(runners, "write_checkpoint", side_effect=checkpoint), redirect_stdout(io.StringIO()):
+                data = runners.collect(output=output)
+                events, meta = runners.select_snapshot(directory, "Ergon", NOW)
+            self.assertTrue(saved_success.is_set())
+            self.assertIn("simulated slow request", data["collection_errors"]["Energex"])
+            self.assertEqual(meta["published_customers"], 5)
+            self.assertEqual(len(events), 1)
+
+    def test_exhausted_retries_preserve_refusal_reason_and_never_publish_a_zero(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "provider-candidates.json"
+            with patch.object(runners, "fetch_energex_councils", side_effect=RuntimeError("HTTP 403")), \
+                 patch.object(runners, "fetch_ergon_councils", return_value=self.result("Ergon")), \
+                 patch.object(runners.time, "sleep") as sleep, redirect_stdout(io.StringIO()):
+                data = runners.collect(rounds=3, output=output, retry_failed_only=True)
+            self.assertEqual([call.args[0] for call in sleep.call_args_list], [15, 30])
+            self.assertEqual(data["collection_attempts"]["Energex"], 3)
+            self.assertNotIn("Energex", data["providers"])
+            with self.assertRaisesRegex(ValueError, "HTTP 403"):
+                runners.select_snapshot(directory, "Energex", NOW)
+
+    def test_incomplete_checkpoint_retains_verified_provider_and_reports_interruption(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "provider-candidates.json"
+            runners.write_checkpoint(output, {"schema_version": 1, "providers": batch(),
+                "collection_pending": ["Energex"], "collection_complete": False})
+            with redirect_stdout(io.StringIO()):
+                events, _meta = runners.select_snapshot(directory, "Ergon", NOW)
+            self.assertEqual(len(events), 1)
+            with self.assertRaisesRegex(ValueError, "interrupted"):
+                runners.select_snapshot(directory, "Energex", NOW)
+            with redirect_stdout(io.StringIO()) as report:
+                runners.report_collection(output)
+            self.assertIn("Collection interrupted", report.getvalue())
+            self.assertIn("Verified: 5 customers", report.getvalue())
+
+    def test_consistency_probes_keep_an_earlier_verified_batch_after_later_failures(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "provider-candidates.json"
+            with patch.object(runners, "fetch_energex_councils", side_effect=[self.result("Energex"), RuntimeError("HTTP 403"), RuntimeError("HTTP 403")]) as energex, \
+                 patch.object(runners, "fetch_ergon_councils", return_value=self.result("Ergon")), \
+                 patch.object(runners.time, "sleep"), redirect_stdout(io.StringIO()):
+                data = runners.collect(rounds=3, output=output)
+                _events, metadata = runners.select_snapshot(directory, "Energex", NOW)
+            self.assertEqual(energex.call_count, 3)
+            self.assertEqual(metadata["collection_attempts"], 1)
+            self.assertEqual(data["providers"]["Energex"]["metadata"]["source_updated_utc"],
+                             self.result("Energex")[1]["source_updated_utc"])
+            self.assertIn("HTTP 403", data["collection_errors"]["Energex"])
 
 
 if __name__ == "__main__":

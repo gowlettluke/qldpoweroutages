@@ -72,14 +72,16 @@ def group_council_events(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(result, key=lambda e: e["event_id"])
 
 
-def fetch_energex_councils(get_json: Callable[[str], Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def fetch_energex_councils(get_json: Callable[[str], Any], attempts: int = 5) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Use the same council/search API as Energex's emergency-outages text view.
 
     Fetch councils concurrently and check their details against the published
     totals. A moving/incomplete response is retried as a whole, never rescaled.
     """
+    if not 1 <= attempts <= 5:
+        raise ValueError("Use one to five Energex collection attempts")
     last_error: Exception | None = None
-    for attempt in range(5):
+    for attempt in range(attempts):
         def fetch(path: str, **params: str) -> Any:
             query = urlencode(params)
             payload = get_json(ENERGEX_TEXT_API + path + ("?" + query if query else ""))
@@ -137,7 +139,7 @@ def fetch_energex_councils(get_json: Callable[[str], Any]) -> tuple[list[dict[st
             }
         except Exception as exc:
             last_error = exc
-            if attempt < 4:
+            if attempt + 1 < attempts:
                 time.sleep(2 ** (attempt + 1))
     raise ValueError(f"Energex council allocations unavailable: {last_error}") from last_error
 
@@ -236,10 +238,12 @@ def parse_ergon_councils(page: str) -> list[dict[str, Any]]:
     return group_council_events(unique)
 
 
-def fetch_ergon_councils(get_text: Callable[[str], str]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def fetch_ergon_councils(get_text: Callable[[str], str], attempts: int = 3) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     # Use the public page and verify its publisher time.
     url = ERGON_TEXT_URL
-    for attempt in range(3):
+    if not 1 <= attempts <= 3:
+        raise ValueError("Use one to three Ergon collection attempts")
+    for attempt in range(attempts):
         try:
             page = get_text(url)
             verified = ergon_counts(lambda _: page, datetime.now(timezone.utc))
@@ -248,7 +252,7 @@ def fetch_ergon_councils(get_text: Callable[[str], str]) -> tuple[list[dict[str,
                 raise ValueError("Ergon event allocations do not reconcile with its published counts")
             break
         except Exception:
-            if attempt == 2:
+            if attempt + 1 == attempts:
                 raise
             # A successful HTTP response can still be a stale CDN page. Retry
             # the whole read/validation, preserving all freshness requirements.

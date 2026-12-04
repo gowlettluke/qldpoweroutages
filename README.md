@@ -102,6 +102,19 @@ minutes ahead). Energex retries the whole collection up to five times, with
 2/4/8/16-second backoffs for temporary refusals or inconsistent snapshots.
 Counts are never rescaled.
 
+Production's Windows and macOS collectors each make up to three collection
+rounds, retrying only the provider that has not produced a verified batch.
+Recovery waits 15 then 30 seconds between rounds. Each round makes one complete
+provider attempt, rather than multiplying the adapter's own retries. Providers
+run independently: a complete batch is saved atomically as soon as it finishes,
+even while the other provider is still waiting. Successful batches keep their
+original publisher and collection times and are not fetched again during recovery.
+The collection step has a three-minute limit within a six-minute job; an
+always-run artifact upload preserves its checkpoint after a step failure or
+timeout. A job summary shows each provider's attempts, verified publisher time
+or failure. Runner loss or cancellation can still prevent artifact delivery;
+the other runner and the existing recent verified backup remain available.
+
 The pipeline saves each fully verified event/council snapshot in
 `data/provider_council_cache.json`. If a later collection fails, it may retain
 that exact snapshot for at most 30 minutes after its original collection, while
@@ -172,6 +185,8 @@ runner, then verifies current source availability and reports council-detail cov
 through the same selection used by production. If every current source fails,
 verification fails; missing enrichment remains an explicit warning. Run it locally with
 `python check_provider_collection.py --rounds 3`.
+CI deliberately repeats successful reads too, to check consistency; production
+stops retrying a provider once its batch has passed validation.
 
 The manual `probe-outage-runners.yml` diagnostic checks the same public sources
 on Ubuntu, Windows and macOS GitHub runners, spacing rounds by 15 seconds.

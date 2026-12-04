@@ -4,7 +4,10 @@ on:
     inputs:
       rounds:
         type: number
-        default: 1
+        default: 3
+      retry-failed-only:
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
@@ -17,7 +20,7 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,10 +28,17 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - name: Collect complete fresh provider batches
-        run: python -u collect_provider_snapshots.py --rounds ${{ inputs.rounds }}
+        # Leave time to upload checkpoints after a slow provider hits this cap.
+        timeout-minutes: 3
+        run: python -u collect_provider_snapshots.py --rounds ${{ inputs.rounds }} ${{ inputs.retry-failed-only && '--retry-failed-only' || '' }}
       - uses: actions/upload-artifact@v7
+        if: always()
+        timeout-minutes: 1
         with:
           name: provider-snapshot-${{ matrix.os }}
           path: provider-candidates.json
           retention-days: 1
           if-no-files-found: error
+      - name: Report council collection and retry outcomes
+        if: always()
+        run: python -u collect_provider_snapshots.py --report

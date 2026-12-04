@@ -23,6 +23,7 @@ jobs:
     uses: ./.github/workflows/collect-provider-snapshots.yml
     with:
       rounds: 3
+      retry-failed-only: false
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 8
