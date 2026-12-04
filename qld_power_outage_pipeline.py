@@ -2742,9 +2742,10 @@ def run_pipeline(args: argparse.Namespace) -> int:
     council_allocation_status = {}
     for code, name, skipped, loader in (
         ("au.qld.energex", "Energex", args.skip_energex, lambda: fetch_energex_councils(
-            lambda url: json.loads(fetch_council_text(url)))),
+            lambda url: json.loads(fetch_council_text(url)),
+            attempts=1 if getattr(args, "provider_snapshot_dir", "") else 5)),
         ("au.qld.ergon", "Ergon", args.skip_ergon, lambda: fetch_ergon_councils(
-            fetch_council_text)),
+            fetch_council_text, attempts=1 if getattr(args, "provider_snapshot_dir", "") else 3)),
     ):
         if skipped:
             continue
