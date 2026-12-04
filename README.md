@@ -55,6 +55,21 @@ CSV and GeoJSON records retain the council publisher time separately in
 Branch validation preserves artifacts without changing production history.
 Polling checks out only the latest branch snapshot, and branch-specific
 concurrency keeps development checks from holding up production polling.
+Only the publishing job is serialised. Optional Windows/macOS collectors run in
+parallel with it; a queued collector cannot hold the next publication or poll.
+The publisher waits up to 90 seconds for this workflow run's available artifacts,
+then proceeds with direct collection and recent verified backups as needed.
+After independent-runner recovery, the publisher makes at most one direct
+council collection attempt per missing provider before using a valid backup or
+reporting estimated/unavailable council detail. Standalone direct collection
+retains its normal bounded adapter retries.
+When one runner has both valid provider batches, it allows ten seconds for a
+newer second-runner update before proceeding. If both artifacts arrive earlier,
+it proceeds immediately. Artifacts never bypass normal source/freshness checks,
+and missing artifacts never mean zero outages. A two-minute step cap also bounds
+GitHub artifact transport delays. GitHub can still delay the publisher's own
+runner or an entire scheduled workflow; this removes the extra dependency on
+every optional runner being available.
 
 ## Current map geometry
 

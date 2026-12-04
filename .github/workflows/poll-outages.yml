@@ -13,6 +13,7 @@ on:
       - 'provider_current_health.py'
       - 'fail_if_provider_failed.py'
       - 'collect_provider_snapshots.py'
+      - 'wait_provider_snapshots.py'
       - 'write_provider_health.py'
       - 'write_provider_council_counts.py'
       - 'publish_outage_data.py'
@@ -21,17 +22,16 @@ on:
 
 permissions:
   contents: write
-
-concurrency:
-  group: qld-power-outage-poll-${{ github.ref }}
-  cancel-in-progress: false
+  actions: read
 
 jobs:
   sources:
     uses: ./.github/workflows/collect-provider-snapshots.yml
   poll:
-    needs: sources
-    if: ${{ always() && !cancelled() }}
+    # Publication must not wait for every optional runner to start or finish.
+    concurrency:
+      group: qld-power-outage-publish-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -56,12 +56,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Download independent provider snapshots from this run
-        uses: actions/download-artifact@v8
+      - name: Wait briefly for available council snapshots from this run
+        timeout-minutes: 2
         continue-on-error: true
-        with:
-          pattern: provider-snapshot-*
-          path: provider-candidates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u wait_provider_snapshots.py --wait-seconds 90
 
       - name: Run outage pipeline
         run: |
