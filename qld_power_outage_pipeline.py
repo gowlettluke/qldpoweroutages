@@ -141,6 +141,7 @@ SNAPSHOT_COLUMNS = [
     "lga_assignment_source",
     "council_source_url",
     "provider_data_as_of_utc",
+    "council_data_as_of_utc",
 ]
 
 LGA_TOTAL_COLUMNS = [
@@ -911,6 +912,7 @@ class OutageRecord:
     lga_assignment_source: str = "geometry"
     council_source_url: Optional[str] = None
     provider_data_as_of_utc: Optional[str] = None
+    council_data_as_of_utc: Optional[str] = None
 
     @property
     def affected_customers_known(self) -> bool:
@@ -1769,6 +1771,7 @@ def apply_council_events(
             lga_allocations=[dict(a) for a in event["allocations"]],
             lga_assignment_source=assignment_source, council_source_url=source_url,
             provider_data_as_of_utc=data_as_of_utc,
+            council_data_as_of_utc=data_as_of_utc,
             suburb=event.get("suburb") or base.suburb,
             street_name=base.street_name or event.get("street_name"),
             status=details.get("status") or base.status,
@@ -1799,10 +1802,11 @@ def attach_current_councils(records, provider_code, events, metadata):
             customers += row.affected_customers
             result.append(replace(row, lga_allocations=[dict(a) for a in event["allocations"]],
                                   lga_assignment_source=metadata["status"],
-                                  council_source_url=metadata["source_url"]))
+                                  council_source_url=metadata["source_url"],
+                                  council_data_as_of_utc=metadata["source_updated_utc"]))
         else:
             result.append(replace(row, lga_allocations=None, lga_assignment_source="geometry_fallback",
-                                  council_source_url=None))
+                                  council_source_url=None, council_data_as_of_utc=None))
     current_ids = {as_str(row.raw.get("EVENT_ID")) or row.outage_id for row in current}
     complete = matched == current_ids == set(by_id)
     coverage = {"current_event_count": len(current), "matched_event_count": len(matched),
@@ -2375,6 +2379,7 @@ def snapshot_row(record: OutageRecord, snapshot_dt: datetime) -> Dict[str, str]:
         "lga_assignment_source": record.lga_assignment_source,
         "council_source_url": record.council_source_url or "",
         "provider_data_as_of_utc": record.provider_data_as_of_utc or "",
+        "council_data_as_of_utc": record.council_data_as_of_utc or "",
     }
 
 
@@ -2639,6 +2644,7 @@ def current_geojson(records: List[OutageRecord], snapshot_dt: datetime) -> Dict[
             "lga_assignment_source": r.lga_assignment_source,
             "council_source_url": r.council_source_url,
             "provider_data_as_of_utc": r.provider_data_as_of_utc,
+            "council_data_as_of_utc": r.council_data_as_of_utc,
         }
         features.append({"type": "Feature", "geometry": r.geometry, "properties": props})
     return {"type": "FeatureCollection", "features": features}

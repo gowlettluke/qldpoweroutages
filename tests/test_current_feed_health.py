@@ -82,6 +82,8 @@ class CurrentOutageAvailabilityTests(unittest.TestCase):
         self.assertEqual(counts["unallocated_customers"], 9)
         self.assertTrue(all(row["properties"]["reason"] == "Current map description" for row in features))
         self.assertTrue(all(row["properties"]["provider_data_as_of_utc"] == iso(NOW) for row in features))
+        matched = next(row["properties"] for row in features if row["properties"]["outage_id"] == "INCD-1004269-g")
+        self.assertEqual(matched["council_data_as_of_utc"], older[1]["source_updated_utc"])
         self.assertEqual(current_errors(manifest, NOW, features), {})
 
     def test_all_council_requests_blocked_still_publish_verified_current_outages_with_warning(self):

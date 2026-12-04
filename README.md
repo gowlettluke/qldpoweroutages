@@ -49,6 +49,8 @@ location warnings remain visible, and coverage shows how many customers have
 provider-supplied council allocations. Exact council breakdowns can remain
 unavailable when the providers refuse GitHub requests; the app reports that
 limitation without discarding verified current outages.
+CSV and GeoJSON records retain the council publisher time separately in
+`council_data_as_of_utc`; `provider_data_as_of_utc` describes their current source.
 
 Branch validation preserves artifacts without changing production history.
 Polling checks out only the latest branch snapshot, and branch-specific
