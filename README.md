@@ -5,11 +5,14 @@ and publishes the GeoJSON, historical CSVs and `provider_council_counts` in the
 manifest for the Mapping report. `write_provider_council_counts.py` reuses the
 pipeline's verified snapshot; it also supports older manifests independently.
 
-Polling runs on GitHub's built-in 15-minute schedule, at minutes 7, 22, 37 and 52
-of each UTC hour. No external cron service is required. Manual dispatch and
-collector-code pushes also run the poll. Runs have a ten-minute limit and share
-one concurrency group. GitHub can delay scheduled starts; freshness limits stay
-enforced.
+Production polling is triggered every 15 minutes by cron-job.net, using GitHub's
+`workflow_dispatch` entry point for `poll-outages.yml` on `main`. GitHub's native
+scheduler has been unreliable for this account, so live polling relies on the
+external trigger. The existing native schedule (minutes 7, 22, 37 and 52), manual
+runs and collector-code pushes are additional triggers. The repairs preserve the
+same workflow filename, branch and dispatch entry point; cron-job.net does not
+need a different request. The publishing job has a ten-minute limit, and only
+publishing jobs share a concurrency group. Freshness limits apply to every trigger.
 
 ## Current outages and council detail availability
 
