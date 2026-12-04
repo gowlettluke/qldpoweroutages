@@ -11,33 +11,52 @@ collector-code pushes also run the poll. Runs have a ten-minute limit and share
 one concurrency group. GitHub can delay scheduled starts; freshness limits stay
 enforced.
 
-## Collection reliability
+## Current outages and council detail availability
 
-Each poll first collects the two providers independently on Windows and macOS
-GitHub runners. These use the same public URLs and validation as direct
-collection, without an external relay. The publishing job downloads candidates
-from that workflow run only, rejects invalid/expired batches, and chooses the
-newest publisher snapshot for each provider. Event rows from separate batches
-are never combined. Conflicting counts for the same publisher update are
-rejected rather than picked arbitrarily. Original publisher and collection
-times survive transfer and backup storage; download time never refreshes them.
-The selected runner is recorded in `council_allocation_status`.
+Current Energex and Ergon event IDs, customer counts and timestamps come from
+complete, fresh official map extracts, with the verified public ArcGIS layers
+as fallback. Static responses that are stale or invalid also try that verified
+fallback. If both map sources fail, a validated text snapshot can supply customer
+counts, with missing map locations explicitly reported. If no source is valid,
+the provider remains a failure; access errors never become successful zeroes.
 
-If no valid runner batch exists for a provider, the publishing job attempts its
-ordinary direct collection and existing short-lived verified backup. It still
-reports an explicit failure if neither is valid. Ergon now retries both HTTP
-failures and stale/inconsistent successful responses, without relaxing the
-45-minute publisher limit. A newer current map cannot have cleared outages
-reintroduced, new outages removed or customer counts overwritten by an older
-council snapshot: disagreements retain current map counts with a council-source
-error. Council location estimates remain explicitly identified.
+Council allocations are a separate enrichment. Windows and macOS GitHub runners
+collect complete provider text snapshots. The publisher revalidates candidates
+from its own workflow run and chooses the newest provider update. Original
+publisher and collection times survive transfer and backup storage. The 45-minute
+publisher limit and 30-minute backup limit remain enforced.
 
-The dashboard also rejects a CSV containing only part of the current manifest's
-expected outage set, so a partially published response cannot appear complete.
+The map and text feeds publish independently. A council allocation attaches only
+to a current event with the identical event ID and customer total. It cannot
+remove a newer outage, resurrect a cleared event, change customer totals, or
+replace newer map details. Matching allocations survive even when another event
+is out of sync. Other council figures retain the existing location-estimate
+label. Partial provider council results have `status: partial` and
+`scope: matched_current_events`; their rows include only matched allocations,
+with explicit current totals and unallocated customer counts. They do not claim
+to be a complete published council breakdown. Consumers requiring exact whole
+provider council totals must continue to accept only `status: ok`.
+
+`provider_current_status` records each provider's current source, publisher and
+retrieval times, event count and customer total. The production guard validates
+those source identities, freshness, complete map counts, and the published
+GeoJSON's unique events and customer totals. Missing council detail is a visible
+warning when the current outage feed is valid. Failed/expired current sources
+and inconsistent published counts still fail the workflow.
+
+The dashboard's age indicator describes the current outage source. Council and
+location warnings remain visible, and coverage shows how many customers have
+provider-supplied council allocations. Exact council breakdowns can remain
+unavailable when the providers refuse GitHub requests; the app reports that
+limitation without discarding verified current outages.
+
+Branch validation preserves artifacts without changing production history.
+Polling checks out only the latest branch snapshot, and branch-specific
+concurrency keeps development checks from holding up production polling.
 
 ## Current map geometry
 
-Current unplanned Energex and Ergon geometry comes directly from the providers'
+Current unplanned Energex and Ergon events, customer counts and geometry come directly from the providers'
 published extracts:
 
 - https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson
@@ -93,8 +112,8 @@ update as delayed and labels the original publisher time. Health history records
 `WARNING` instead of `OK`. `--strict-provider-failures` disables this recovery.
 
 Without a valid recent backup, an invalid or incomplete response produces an
-explicit provider error, never an empty successful result. The workflow commits
-failure metadata before reporting the run as failed. The final check also
+explicit provider error, never an empty successful result. The workflow publishes current-data failures and council-detail warnings explicitly.
+It reports failure when no verified current source is available. The final check also
 revalidates retained snapshot age and council totals. Collection, backups and
 publishing run entirely in this repository and GitHub Actions; the site remains
 on GitHub Pages.
@@ -126,7 +145,8 @@ contains `lga_name`, `lga_code` when available, and `affected_customers`.
 compatibility; use the allocations array or LGA totals CSV for council totals.
 The dashboard uses all allocations for council counts, map shading and shares,
 while statewide/provider totals and active-outage counts count the event once.
-Website-only events are counted even if a map polygon has not arrived yet.
+A verified text snapshot supplies counts when the map is unavailable. With a
+valid map snapshot, council detail never changes its current event population.
 The Mapping manifest, event counts and CSV totals share this same collection;
 they are not fetched again after the snapshot is written.
 
@@ -146,9 +166,9 @@ dashboard labels that historical limitation until those rows leave the window.
 Install `requirements.txt`, then run offline checks with
 `python -m unittest discover -s tests -v` and `node tests/dashboard.test.cjs`.
 CI also runs three live council collection rounds on each independent GitHub
-runner, then requires a complete verified candidate for each provider through
-the same selection used by production. A blocked runner cannot mask failure
-of both sources. Run it locally with
+runner, then verifies current source availability and reports council-detail coverage
+through the same selection used by production. If every current source fails,
+verification fails; missing enrichment remains an explicit warning. Run it locally with
 `python check_provider_collection.py --rounds 3`.
 
 The manual `probe-outage-runners.yml` diagnostic checks the same public sources

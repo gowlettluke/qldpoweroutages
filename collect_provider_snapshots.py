@@ -89,13 +89,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("provider-candidates.json"))
     parser.add_argument("--verify-directory", type=Path)
+    parser.add_argument("--current-feeds", action="store_true", help="Verify production outage availability; report council failures separately")
     parser.add_argument("--rounds", type=int, default=1)
     args = parser.parse_args()
     if not 1 <= args.rounds <= 3:
         raise ValueError("Use one to three collection rounds")
     if args.verify_directory:
         for name in ("Energex", "Ergon"):
-            select_snapshot(args.verify_directory, name, datetime.now(timezone.utc))
+            available = False
+            if args.current_feeds:
+                from provider_map_feeds import load_map_feed
+                try:
+                    payload, updated = load_map_feed(name)
+                    print(f"Verified current {name} feed: {len(payload['features'])} events; publisher {updated}", flush=True)
+                    available = True
+                except Exception as error:
+                    print(f"Current {name} map unavailable: {error}", flush=True)
+            try:
+                select_snapshot(args.verify_directory, name, datetime.now(timezone.utc))
+                available = True
+            except ValueError as error:
+                if not available:
+                    raise
+                print(f"::warning::{name} current outages available; council details unavailable: {error}", flush=True)
+            if not available:
+                raise ValueError(f"No verified current {name} outage source")
         return
     data = collect(args.rounds)
     args.output.parent.mkdir(parents=True, exist_ok=True)

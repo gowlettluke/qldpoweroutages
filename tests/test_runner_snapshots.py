@@ -99,22 +99,24 @@ class RunnerSnapshotTests(unittest.TestCase):
 
     def test_newer_empty_map_cannot_have_cleared_outages_reintroduced_from_a_cache(self):
         cached = batch()["Ergon"]
-        status = {"status": "ok", "source_updated_utc": snapshots.iso(NOW)}
-        with self.assertRaisesRegex(ValueError, "newer current outage map"):
-            pipeline.validate_councils_against_newer_map([], "au.qld.ergon", cached["events"], cached["metadata"], status)
+        records, meta = pipeline.attach_current_councils([], "au.qld.ergon", cached["events"], cached["metadata"])
+        self.assertEqual(records, [])
+        self.assertEqual(meta["status"], "partial")
+        self.assertEqual(meta["obsolete_council_event_ids"], ["CURRENT"])
 
     def test_newer_map_keeps_new_outages_and_customer_changes(self):
         cached = batch()["Ergon"]
         records = pipeline.apply_council_events([], "au.qld.ergon", "Ergon Energy", cached["events"], snapshots.ERGON_TEXT)
-        status = {"status": "ok", "source_updated_utc": snapshots.iso(NOW)}
-        pipeline.validate_councils_against_newer_map(records, "au.qld.ergon", cached["events"], cached["metadata"], status)
         records[0].affected_customers = 12
-        with self.assertRaises(ValueError):
-            pipeline.validate_councils_against_newer_map(records, "au.qld.ergon", cached["events"], cached["metadata"], status)
+        current, meta = pipeline.attach_current_councils(records, "au.qld.ergon", cached["events"], cached["metadata"])
+        self.assertEqual(current[0].affected_customers, 12)
+        self.assertIsNone(current[0].lga_allocations)
+        self.assertEqual(meta["status"], "partial")
         records[0].outage_id = "NEW"
         records[0].raw = {"EVENT_ID": "NEW"}
-        with self.assertRaises(ValueError):
-            pipeline.validate_councils_against_newer_map(records, "au.qld.ergon", cached["events"], cached["metadata"], status)
+        current, meta = pipeline.attach_current_councils(records, "au.qld.ergon", cached["events"], cached["metadata"])
+        self.assertEqual([row.outage_id for row in current], ["NEW"])
+        self.assertEqual(current[0].affected_customers, 12)
 
     def test_pipeline_uses_runner_data_without_repeating_blocked_website_calls(self):
         with tempfile.TemporaryDirectory() as directory:

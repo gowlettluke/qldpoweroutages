@@ -1908,23 +1908,32 @@
     }
 
     function providerDelayMessages(manifest) {
-      return Object.entries(manifest.council_allocation_status || {})
-        .filter(([, value]) => value.status === "provider_cache")
-        .map(([name, value]) => `${name} update delayed; verified data from ${formatUtcAsAest(value.source_updated_utc, true)}.`);
+      const councils = Object.entries(manifest.council_allocation_status || {})
+        .filter(([, value]) => ["provider_cache", "partial", "geometry_fallback"].includes(value.status))
+        .map(([name, value]) => value.status === "provider_cache"
+          ? `${name} council update delayed; verified data from ${formatUtcAsAest(value.source_updated_utc, true)}.`
+          : value.status === "partial"
+            ? `${name} council breakdown incomplete: ${value.matched_event_count} of ${value.current_event_count} current outages matched. Other council figures use location estimates.`
+            : `${name} council breakdown unavailable. Council figures use location estimates.`);
+      const locations = Object.entries(manifest.provider_current_status || {})
+        .filter(([name, value]) => value.status === "ok" && value.basis === "council" && manifest.provider_map_status?.[name]?.status === "error")
+        .map(([name]) => `${name} outage locations unavailable; current customer counts are from its text feed.`);
+      return [...councils, ...locations];
     }
 
     function renderStatusStrip() {
       const d = state.data;
-      const sourceTimes = Object.values(d.manifest.provider_council_counts || {})
+      const sources = d.manifest.provider_current_status || d.manifest.provider_map_status || d.manifest.provider_council_counts || {};
+      const sourceTimes = Object.values(sources)
         .filter((value) => value && value.status === "ok")
         .map((value) => parseUtcMs(value.source_updated_utc)).filter(Boolean);
-      const ageMs = Date.now() - (sourceTimes.length ? Math.min(...sourceTimes) : d.latestMs);
+      const ageMs = Date.now() - Math.min(d.latestMs, ...(sourceTimes.length ? sourceTimes : [d.latestMs]));
       const stale = ageMs > 35 * 60 * 1000;
       const providerErrors = Number(d.manifest.provider_fetch_error_count || 0);
       const freshnessClass = stale ? "danger" : ageMs > 22 * 60 * 1000 ? "warn" : "ok";
       const delayed = providerDelayMessages(d.manifest).length;
       const healthClass = providerErrors ? "danger" : delayed ? "warn" : "ok";
-      const healthText = providerErrors ? `${providerErrors} provider issue${providerErrors === 1 ? "" : "s"}` : delayed ? `${delayed} provider update${delayed === 1 ? "" : "s"} delayed` : "All providers OK";
+      const healthText = providerErrors ? `${providerErrors} outage feed issue${providerErrors === 1 ? "" : "s"}` : delayed ? `Current outages available; ${delayed} detail update${delayed === 1 ? "" : "s"} delayed` : "All providers OK";
       $("statusStrip").innerHTML = `
         <span class="pill ${freshnessClass}">Updated <strong>${escapeHtml(formatAest(d.latestMs, true))}</strong></span>
         <span class="pill ${freshnessClass}">Data age <strong>${escapeHtml(formatDuration(ageMs, true))}</strong></span>
@@ -2163,8 +2172,10 @@
 
     function renderConfidencePanel() {
       const d = state.data;
+      const allocatedCustomers = d.latestRows.filter((r) => ["provider", "provider_cache"].includes(r.lgaAssignmentSource)).reduce((sum, r) => sum + r.affectedCustomers, 0);
       return `
         <div class="kpi-line"><span>Active outages in latest snapshot</span><strong>${fmtInt.format(d.currentSummary.incidents)}</strong></div>
+        <div class="kpi-line"><span>Customers with provider council allocations</span><strong>${fmtInt.format(allocatedCustomers)} of ${fmtInt.format(d.currentSummary.latestCustomerSum)}</strong></div>
         <div class="kpi-line"><span>Active outages matched to an LGA</span><strong>${fmtPct1.format(d.lgaMatchRate)}</strong></div>
         <div class="kpi-line"><span>Active outages without an LGA</span><strong>${fmtInt.format(d.currentSummary.unmatchedIncidents)}</strong></div>
         <div class="kpi-line"><span>Active outages with unknown customer count</span><strong>${fmtInt.format(d.unknownCustomerIncidents)}</strong></div>
@@ -2178,14 +2189,15 @@
       const providers = d.topProviders;
       const names = [...new Set([...PROVIDER_NAMES, ...d.providerHealthLatest.keys()])];
       const latestChecks = names.map((name) => d.providerHealthLatest.get(name)).filter(Boolean);
-      const okChecks = latestChecks.filter((item) => item.status === "OK").length;
-      const failedChecks = latestChecks.filter((item) => item.status !== "OK").length;
+      const okChecks = latestChecks.filter((item) => ["OK", "WARNING"].includes(item.status)).length;
+      const failedChecks = latestChecks.filter((item) => !["OK", "WARNING"].includes(item.status)).length;
+      const detailWarnings = latestChecks.filter((item) => item.status === "WARNING").length;
       const latestCheckMs = latestChecks.reduce((max, item) => Math.max(max, item.generatedUtcMs || 0), 0);
       $("healthMetrics").innerHTML = [
         metricCard("Provider feeds checked", fmtInt.format(latestChecks.length), `${fmtInt.format(names.length)} expected provider feed${plural(names.length)}`),
-        metricCard("Successful latest checks", fmtInt.format(okChecks), "Provider feeds read successfully in their latest recorded check"),
-        metricCard("Latest feed issues", fmtInt.format(failedChecks), failedChecks ? "Review the provider table below" : "No provider feed failures in the latest recorded checks"),
-        metricCard("Most recent feed check", latestCheckMs ? formatAest(latestCheckMs, false) : "—", latestCheckMs ? formatAest(latestCheckMs, true) : "No provider health history loaded")
+        metricCard("Available outage feeds", fmtInt.format(okChecks), "Current outages available, including checks with council detail warnings"),
+        metricCard("Outage feed failures", fmtInt.format(failedChecks), failedChecks ? "Review the provider table below" : "Current outage feeds are available"),
+        metricCard("Council or location warnings", fmtInt.format(detailWarnings), latestCheckMs ? `Last checked ${formatAest(latestCheckMs, true)}` : "No provider health history loaded")
       ].join("");
       $("providerHealthTable").innerHTML = renderProviderHealthRows(providers);
       $("providerHealthChart").innerHTML = renderProviderHealthChart();
