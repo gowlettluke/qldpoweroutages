@@ -1,14 +1,17 @@
-from contextlib import redirect_stdout
+from contextlib import chdir, redirect_stdout
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import io
 import json
+import runpy
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import qld_power_outage_pipeline as pipeline
+import write_provider_council_counts as writer
+import write_provider_health as health
 from provider_current_health import current_errors
 from provider_map_feeds import MAP_URLS
 from provider_snapshot_cache import iso
@@ -93,6 +96,27 @@ class CurrentOutageAvailabilityTests(unittest.TestCase):
         self.assertEqual(manifest["provider_council_counts"]["energex"]["status"], "error")
         self.assertEqual(features[0]["properties"]["lga_assignment_source"], "geometry_fallback")
         self.assertEqual(current_errors(manifest, NOW, features), {})
+
+    def test_full_workflow_stages_accept_partial_councils_and_preserve_the_warning(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / "data"
+            older = council("Energex", [("UNCHANGED", 32), ("CLEARED", 5)])
+            manifest, features = self.run_poll(str(data), [("UNCHANGED", 32)], older)
+            self.assertEqual(manifest["provider_council_counts"]["energex"]["status"], "partial")
+            self.assertEqual(manifest["provider_council_counts"]["energex"]["unallocated_customers"], 0)
+            with patch("sys.argv", ["write_provider_council_counts.py", "--manifest", str(data / "run_manifest.json")]), \
+                 patch.object(writer, "collect_counts", side_effect=AssertionError("must keep the pipeline snapshot")), \
+                 redirect_stdout(io.StringIO()):
+                writer.main()
+            with patch.object(health, "DATA_DIR", data), patch.object(health, "MANIFEST_PATH", data / "run_manifest.json"), \
+                 patch.object(health, "HEALTH_PATH", data / "provider_health_48h.csv"), redirect_stdout(io.StringIO()):
+                health.main()
+            rows = pipeline.read_csv_rows(data / "provider_health_48h.csv")
+            self.assertEqual(next(row["status"] for row in rows if row["provider_name"] == "Energex"), "WARNING")
+            self.assertEqual(json.loads((data / "run_manifest.json").read_text()), manifest)
+            with chdir(root), redirect_stdout(io.StringIO()):
+                runpy.run_path(str(Path(pipeline.__file__).with_name("fail_if_provider_failed.py")))
 
     def test_blocked_primary_and_fallback_cannot_be_reported_as_zero_or_success(self):
         with tempfile.TemporaryDirectory() as directory:

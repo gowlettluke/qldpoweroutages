@@ -252,8 +252,13 @@ def main():
     args.manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     for code in ("energex", "ergon"):
         data = counts[code]
-        print(f"{code} council counts: {data['status']}" +
-              (f" ({data['total_customers']} customers)" if data["status"] == "ok" else f" ({data['error']})"))
+        if data["status"] == "ok":
+            detail = f"{data['total_customers']} customers"
+        elif data["status"] == "partial":
+            detail = f"{data['total_customers']} matched customers; {data['unallocated_customers']} without provider council allocations"
+        else:
+            detail = data.get("error") or "Council details unavailable"
+        print(f"{code} council counts: {data['status']} ({detail})")
 
 
 if __name__ == "__main__":

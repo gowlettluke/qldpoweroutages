@@ -2790,7 +2790,9 @@ def run_pipeline(args: argparse.Namespace) -> int:
             if allocation_meta["status"] == "partial":
                 provider_fetch_warnings[name] = ("Current outages available; council breakdown incomplete: "
                     f"{allocation_meta['matched_event_count']} of {allocation_meta['current_event_count']} current outages matched. "
-                    "Remaining council figures use location estimates.")
+                    + ("The council page also contains cleared outages."
+                       if allocation_meta['matched_event_count'] == allocation_meta['current_event_count']
+                       else "Remaining council figures use location estimates."))
         else:
             all_current = apply_council_events(
                 all_current, code, display_name, events, allocation_meta["source_url"],
