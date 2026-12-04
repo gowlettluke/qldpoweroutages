@@ -62,6 +62,10 @@ def main():
         error_message = next((errors.get(key, "") for key in error_keys if errors.get(key)), "")
         warning_message = next((warnings.get(key, "") for key in error_keys if warnings.get(key)), "")
         record_count = manifest.get(fetched_count_field, manifest.get(fallback_count_field, 0))
+        current = manifest.get("provider_current_status") or {}
+        available = next((current.get(key) for key in error_keys if (current.get(key) or {}).get("status") == "ok"), None)
+        if available:
+            record_count = available["event_count"]
         current_keys.add((generated_utc, provider_name))
         new_rows.append({
             "generated_utc": generated_utc,

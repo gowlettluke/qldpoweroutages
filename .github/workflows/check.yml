@@ -6,6 +6,7 @@ on:
       - 'provider_councils.py'
       - 'provider_snapshot_cache.py'
       - 'provider_map_feeds.py'
+      - 'provider_current_health.py'
       - 'check_provider_collection.py'
       - 'collect_provider_snapshots.py'
       - 'write_provider_health.py'
@@ -48,9 +49,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v8
         with:
           pattern: provider-snapshot-*
           path: provider-candidates
-      - name: Require a complete verified snapshot for each provider
-        run: python -u collect_provider_snapshots.py --verify-directory provider-candidates
+      - name: Verify current outage feeds and report council detail availability
+        run: python -u collect_provider_snapshots.py --verify-directory provider-candidates --current-feeds

@@ -10,6 +10,8 @@ on:
       - 'provider_councils.py'
       - 'provider_snapshot_cache.py'
       - 'provider_map_feeds.py'
+      - 'provider_current_health.py'
+      - 'fail_if_provider_failed.py'
       - 'collect_provider_snapshots.py'
       - 'write_provider_health.py'
       - 'write_provider_council_counts.py'
@@ -21,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: qld-power-outage-poll
+  group: qld-power-outage-poll-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -37,11 +39,12 @@ jobs:
       - name: Check out repo
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
 
       - name: Update branch before generating data
         run: |
-          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git pull --ff-only origin "${GITHUB_REF_NAME}"
 
       - name: Set up Python
         uses: actions/setup-python@v5

@@ -99,13 +99,7 @@ def validate_geometry(geometry):
     coordinates(geometry.get("coordinates"), depths[kind])
 
 
-def load_map_feed(provider, fetch=fetch_text, now=None):
-    now = now or datetime.now(timezone.utc)
-    try:
-        payload = json.loads(fetch(MAP_URLS[provider]))
-    except Exception as error:
-        payload, _ = arcgis_extract(provider, fetch, now)
-        payload["_fallback_error"] = f"{type(error).__name__}: {error}"
+def validate_extract(provider, payload, now):
     if (not isinstance(payload, dict) or payload.get("type") != "FeatureCollection"
             or payload.get("company") != provider or payload.get("state") != "Current"
             or not isinstance(payload.get("features"), list)):
@@ -127,3 +121,17 @@ def load_map_feed(provider, fetch=fetch_text, now=None):
         count(properties.get("CUSTOMERS_AFFECTED"))
         validate_geometry(feature.get("geometry"))
     return payload, updated
+
+
+def load_map_feed(provider, fetch=fetch_text, now=None):
+    now = now or datetime.now(timezone.utc)
+    try:
+        return validate_extract(provider, json.loads(fetch(MAP_URLS[provider])), now)
+    except Exception as primary:
+        try:
+            payload, _ = arcgis_extract(provider, fetch, now)
+            payload, updated = validate_extract(provider, payload, now)
+        except Exception as fallback:
+            raise ValueError(f"{provider} static extract: {primary}; verified official fallback: {fallback}") from fallback
+        payload["_fallback_error"] = f"{type(primary).__name__}: {primary}"
+        return payload, updated

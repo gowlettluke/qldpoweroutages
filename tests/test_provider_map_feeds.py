@@ -125,6 +125,17 @@ class CurrentMapTests(unittest.TestCase):
         self.assertIn("temporarily unavailable", payload["_fallback_error"])
         self.assertEqual(len(payload["features"]), 1)
 
+    def test_stale_successful_static_response_can_use_a_fresh_verified_official_layer(self):
+        stale = extract()
+        stale["extracted"] = str(NOW.timestamp() - 3600)
+        official = self.arcgis_fetch()
+        def fetch(url):
+            return json.dumps(stale) if url == MAP_URLS["Energex"] else official(url)
+        payload, updated = load_map_feed("Energex", fetch, NOW)
+        self.assertEqual(updated, STAMP)
+        self.assertEqual(payload["_source_url"], ARCGIS_URLS["Energex"])
+        self.assertIn("stale", payload["_fallback_error"])
+
     def test_official_fallback_validates_empty_feeds_and_rejects_stale_partial_or_moving_data(self):
         payload, updated = arcgis_extract("Energex", self.arcgis_fetch(empty=True), NOW)
         self.assertEqual(payload["features"], [])

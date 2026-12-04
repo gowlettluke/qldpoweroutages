@@ -142,7 +142,8 @@ class VerifiedSnapshotTests(unittest.TestCase):
                 health.main()
             rows = pipeline.read_csv_rows(data / "provider_health_48h.csv")
             self.assertEqual(next(r["status"] for r in rows if r["provider_name"] == "Ergon Energy"), "WARNING")
-            with chdir(root), redirect_stdout(io.StringIO()):
+            with chdir(root), redirect_stdout(io.StringIO()), patch("datetime.datetime") as clock:
+                clock.now.return_value = NOW + timedelta(minutes=15)
                 runpy.run_path(str(Path(pipeline.__file__).with_name("fail_if_provider_failed.py")))
 
     def test_an_expired_backup_still_fails_the_production_guard(self):
@@ -151,7 +152,8 @@ class VerifiedSnapshotTests(unittest.TestCase):
             _data, manifest = self.run_poll(root, cached_age=31)
             self.assertEqual(manifest["provider_fetch_error_count"], 1)
             self.assertEqual(manifest["provider_council_counts"]["ergon"]["status"], "error")
-            with chdir(root), redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            with chdir(root), redirect_stdout(io.StringIO()), self.assertRaises(SystemExit), patch("datetime.datetime") as clock:
+                clock.now.return_value = NOW + timedelta(minutes=31)
                 runpy.run_path(str(Path(pipeline.__file__).with_name("fail_if_provider_failed.py")))
 
     def test_final_guard_rejects_expired_or_inconsistent_retained_manifest(self):
@@ -167,7 +169,8 @@ class VerifiedSnapshotTests(unittest.TestCase):
                     changed = deepcopy(manifest)
                     changed["provider_council_counts"]["ergon"][field] = invalid
                     (data / "run_manifest.json").write_text(json.dumps(changed))
-                    with chdir(root), redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+                    with chdir(root), redirect_stdout(io.StringIO()), self.assertRaises(SystemExit), patch("datetime.datetime") as clock:
+                        clock.now.return_value = NOW + timedelta(minutes=15)
                         runpy.run_path(str(Path(pipeline.__file__).with_name("fail_if_provider_failed.py")))
 
 

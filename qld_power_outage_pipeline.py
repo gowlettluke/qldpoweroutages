@@ -141,6 +141,7 @@ SNAPSHOT_COLUMNS = [
     "lga_assignment_source",
     "council_source_url",
     "provider_data_as_of_utc",
+    "council_data_as_of_utc",
 ]
 
 LGA_TOTAL_COLUMNS = [
@@ -911,6 +912,7 @@ class OutageRecord:
     lga_assignment_source: str = "geometry"
     council_source_url: Optional[str] = None
     provider_data_as_of_utc: Optional[str] = None
+    council_data_as_of_utc: Optional[str] = None
 
     @property
     def affected_customers_known(self) -> bool:
@@ -1769,6 +1771,7 @@ def apply_council_events(
             lga_allocations=[dict(a) for a in event["allocations"]],
             lga_assignment_source=assignment_source, council_source_url=source_url,
             provider_data_as_of_utc=data_as_of_utc,
+            council_data_as_of_utc=data_as_of_utc,
             suburb=event.get("suburb") or base.suburb,
             street_name=base.street_name or event.get("street_name"),
             status=details.get("status") or base.status,
@@ -1778,19 +1781,43 @@ def apply_council_events(
     return result
 
 
-def validate_councils_against_newer_map(records, provider_code, events, metadata, map_status):
-    """Do not revive cleared outages or hide new ones using an older website."""
-    if map_status.get("status") != "ok":
-        return
-    map_time = parse_utc_iso(map_status.get("source_updated_utc"))
-    council_time = parse_utc_iso(metadata.get("source_updated_utc"))
-    if not map_time or not council_time or map_time <= council_time:
-        return
-    mapped = {(as_str(row.raw.get("EVENT_ID")) or row.outage_id): row.affected_customers
-              for row in records if row.provider_code == provider_code and is_unplanned_record(row)}
-    published = {event["event_id"]: event["affected_customers"] for event in events}
-    if mapped != published:
-        raise ValueError("Council snapshot disagrees with the newer current outage map; keeping current map counts")
+def attach_current_councils(records, provider_code, events, metadata):
+    """Enrich matching current events without changing the verified map snapshot.
+
+    The text and map feeds publish independently. Keep current IDs, customers,
+    times and geometry from the map; attach only whole, matching allocations.
+    """
+    by_id = {event["event_id"]: event for event in events}
+    current = [row for row in records if row.provider_code == provider_code and is_unplanned_record(row)]
+    matched, customers = set(), 0
+    result = []
+    for row in records:
+        if row.provider_code != provider_code or not is_unplanned_record(row):
+            result.append(row)
+            continue
+        event_id = as_str(row.raw.get("EVENT_ID")) or row.outage_id
+        event = by_id.get(event_id)
+        if event and event["affected_customers"] == row.affected_customers:
+            matched.add(event_id)
+            customers += row.affected_customers
+            result.append(replace(row, lga_allocations=[dict(a) for a in event["allocations"]],
+                                  lga_assignment_source=metadata["status"],
+                                  council_source_url=metadata["source_url"],
+                                  council_data_as_of_utc=metadata["source_updated_utc"]))
+        else:
+            result.append(replace(row, lga_allocations=None, lga_assignment_source="geometry_fallback",
+                                  council_source_url=None, council_data_as_of_utc=None))
+    current_ids = {as_str(row.raw.get("EVENT_ID")) or row.outage_id for row in current}
+    complete = matched == current_ids == set(by_id)
+    coverage = {"current_event_count": len(current), "matched_event_count": len(matched),
+                "current_customers": sum(row.affected_customers or 0 for row in current),
+                "matched_customers": customers}
+    meta = {**metadata, **coverage}
+    if not complete:
+        meta.update(status="partial", allocation_source=metadata["status"],
+                    unmatched_current_event_ids=sorted(current_ids - matched),
+                    obsolete_council_event_ids=sorted(set(by_id) - current_ids))
+    return result, meta
 
 
 def migrate_snapshot_event_ids(rows: List[Dict[str, str]]) -> List[Dict[str, str]]:
@@ -2352,6 +2379,7 @@ def snapshot_row(record: OutageRecord, snapshot_dt: datetime) -> Dict[str, str]:
         "lga_assignment_source": record.lga_assignment_source,
         "council_source_url": record.council_source_url or "",
         "provider_data_as_of_utc": record.provider_data_as_of_utc or "",
+        "council_data_as_of_utc": record.council_data_as_of_utc or "",
     }
 
 
@@ -2616,6 +2644,7 @@ def current_geojson(records: List[OutageRecord], snapshot_dt: datetime) -> Dict[
             "lga_assignment_source": r.lga_assignment_source,
             "council_source_url": r.council_source_url,
             "provider_data_as_of_utc": r.provider_data_as_of_utc,
+            "council_data_as_of_utc": r.council_data_as_of_utc,
         }
         features.append({"type": "Feature", "geometry": r.geometry, "properties": props})
     return {"type": "FeatureCollection", "features": features}
@@ -2735,11 +2764,12 @@ def run_pipeline(args: argparse.Namespace) -> int:
                 provider_cache, name, loader, utc_now,
                 allow_backup=not args.strict_provider_failures,
             )
-            validate_councils_against_newer_map(all_current, code, events, allocation_meta,
-                                               provider_map_status.get(name, {}))
         except Exception as exc:
             message = f"Council allocation fallback to map estimates: {type(exc).__name__}: {exc}"
-            provider_fetch_errors[name] = "; ".join(filter(None, [provider_fetch_errors.get(name), message]))
+            if provider_map_status.get(name, {}).get("status") == "ok":
+                provider_fetch_warnings[name] = "Current outages available; council breakdown unavailable. " + str(exc)
+            else:
+                provider_fetch_errors[name] = "; ".join(filter(None, [provider_fetch_errors.get(name), message]))
             council_allocation_status[name] = {"status": "geometry_fallback", "error": message}
             for record in all_current:
                 if record.provider_code == code:
@@ -2755,10 +2785,21 @@ def run_pipeline(args: argparse.Namespace) -> int:
             if args.debug:
                 print(f"[WARN] {name}: {message}", file=sys.stderr)
         display_name = "Ergon Energy" if name == "Ergon" else name
-        all_current = apply_council_events(
-            all_current, code, display_name, events, allocation_meta["source_url"],
-            allocation_meta["status"], allocation_meta["source_updated_utc"],
-        )
+        if provider_map_status.get(name, {}).get("status") == "ok":
+            all_current, allocation_meta = attach_current_councils(all_current, code, events, allocation_meta)
+            if allocation_meta["status"] == "partial":
+                provider_fetch_warnings[name] = ("Current outages available; council breakdown incomplete: "
+                    f"{allocation_meta['matched_event_count']} of {allocation_meta['current_event_count']} current outages matched. "
+                    + ("The council page also contains cleared outages."
+                       if allocation_meta['matched_event_count'] == allocation_meta['current_event_count']
+                       else "Remaining council figures use location estimates."))
+        else:
+            all_current = apply_council_events(
+                all_current, code, display_name, events, allocation_meta["source_url"],
+                allocation_meta["status"], allocation_meta["source_updated_utc"],
+            )
+            if name in provider_fetch_errors:
+                provider_fetch_warnings[name] = "Current counts available from text feed; map locations unavailable. " + provider_fetch_errors.pop(name)
         council_allocation_status[name] = allocation_meta
 
     write_cache(provider_cache_path, provider_cache)
@@ -2856,24 +2897,47 @@ def run_pipeline(args: argparse.Namespace) -> int:
     published_councils = {"schema_version": 1, "snapshot_utc": to_utc_iso(snapshot_dt)}
     for code, name, key in (("au.qld.energex", "Energex", "energex"), ("au.qld.ergon", "Ergon", "ergon")):
         meta = council_allocation_status.get(name) or {}
-        if meta.get("status") in ("provider", "provider_cache"):
+        if meta.get("status") in ("provider", "provider_cache", "partial"):
             totals = {}
             for record in all_current:
-                if record.provider_code == code and is_unplanned_record(record):
+                if (record.provider_code == code and is_unplanned_record(record)
+                        and record.lga_assignment_source in ("provider", "provider_cache")):
                     for allocation in record.lga_allocations or []:
                         lga = allocation["lga_name"]
                         totals[lga] = totals.get(lga, 0) + allocation["affected_customers"]
             published_councils[key] = {
-                "status": "ok", "fetched_utc": meta["fetched_utc"], "scope": "all_councils",
+                "status": "partial" if meta["status"] == "partial" else "ok",
+                "fetched_utc": meta["fetched_utc"],
+                "scope": "matched_current_events" if meta["status"] == "partial" else "all_councils",
                 "outage_type": "unplanned", "source_url": meta["source_url"],
                 "source_updated_utc": meta["source_updated_utc"],
-                "retained": meta["status"] == "provider_cache",
+                "retained": meta.get("allocation_source", meta["status"]) == "provider_cache",
                 "total_customers": sum(totals.values()),
                 "rows": [{"lga_name": lga, "affected_customers": total} for lga, total in sorted(totals.items())],
             }
+            if meta["status"] == "partial":
+                published_councils[key].update(current_total_customers=meta["current_customers"],
+                    unallocated_customers=meta["current_customers"] - sum(totals.values()),
+                    matched_event_count=meta["matched_event_count"], current_event_count=meta["current_event_count"])
         else:
             published_councils[key] = {"status": "error", "fetched_utc": to_utc_iso(utc_now()),
                                        "error": meta.get("error") or "Provider council collection skipped"}
+
+    current_status = {}
+    for code, name in (("au.qld.energex", "Energex"), ("au.qld.ergon", "Ergon")):
+        mapped = provider_map_status.get(name) or {}
+        council = council_allocation_status.get(name) or {}
+        if mapped.get("status") == "ok":
+            source, basis = mapped, "map"
+        elif council.get("status") in ("provider", "provider_cache"):
+            source, basis = council, "council"
+        else:
+            current_status[name] = {"status": "error", "error": provider_fetch_errors.get(name) or "Provider collection skipped"}
+            continue
+        rows = [row for row in all_current if row.provider_code == code and is_unplanned_record(row)]
+        current_status[name] = {"status": "ok", "basis": basis, "source_url": source["source_url"],
+            "source_updated_utc": source["source_updated_utc"], "fetched_utc": source["fetched_utc"],
+            "event_count": len(rows), "total_customers": sum(row.affected_customers or 0 for row in rows)}
 
     manifest = {
         "generated_utc": to_utc_iso(snapshot_dt),
@@ -2889,6 +2953,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         "provider_fetch_error_count": len(provider_fetch_errors),
         "provider_fetch_warnings": provider_fetch_warnings,
         "provider_map_status": provider_map_status,
+        "provider_current_status": current_status,
         "council_allocation_status": council_allocation_status,
         "provider_council_counts": published_councils,
         "legacy_council_snapshot_rows": sum(r.get("lga_assignment_source") == "geometry_legacy" for r in combined_rows),
