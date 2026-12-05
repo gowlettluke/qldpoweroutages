@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-05T09:46:31Z",
-  "generated_aest": "2026-12-05T19:46:31+10:00",
+  "generated_utc": "2026-12-05T10:01:52Z",
+  "generated_aest": "2026-12-05T20:01:52+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 15,
@@ -11,15 +11,14 @@
   "provider_fetch_errors": {},
   "provider_fetch_error_count": 0,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 8 of 9 current outages matched. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-05T09:35:29Z",
-      "fetched_utc": "2026-12-05T09:46:33Z",
+      "source_updated_utc": "2026-12-05T10:00:46Z",
+      "fetched_utc": "2026-12-05T10:01:53Z",
       "feature_count": 6,
       "fallback": true,
       "primary_error": "RuntimeError: Public provider returned HTTP 403"
@@ -28,7 +27,7 @@
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-05T09:46:20Z",
-      "fetched_utc": "2026-12-05T09:46:33Z",
+      "fetched_utc": "2026-12-05T10:01:54Z",
       "feature_count": 9,
       "fallback": true,
       "primary_error": "RuntimeError: Public provider returned HTTP 403"
@@ -39,8 +38,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-05T09:35:29Z",
-      "fetched_utc": "2026-12-05T09:46:33Z",
+      "source_updated_utc": "2026-12-05T10:00:46Z",
+      "fetched_utc": "2026-12-05T10:01:53Z",
       "event_count": 6,
       "total_customers": 138
     },
@@ -49,7 +48,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-05T09:46:20Z",
-      "fetched_utc": "2026-12-05T09:46:33Z",
+      "fetched_utc": "2026-12-05T10:01:54Z",
       "event_count": 9,
       "total_customers": 228
     }
@@ -60,45 +59,37 @@
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-05T09:10:08Z",
-      "published_customers": 185,
+      "source_updated_utc": "2026-12-05T09:55:00Z",
+      "published_customers": 228,
       "event_count": 9,
       "collection_runner": "Windows",
       "collection_attempts": 3,
-      "fetched_utc": "2026-12-05T09:31:33Z",
-      "collection_error": "Public provider returned HTTP 403",
+      "fetched_utc": "2026-12-05T10:01:48Z",
       "current_event_count": 9,
-      "matched_event_count": 8,
+      "matched_event_count": 9,
       "current_customers": 228,
-      "matched_customers": 180,
-      "allocation_source": "provider_cache",
-      "unmatched_current_event_ids": [
-        "26FN12079"
-      ],
-      "obsolete_council_event_ids": [
-        "26WB12248"
-      ]
+      "matched_customers": 228
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-05T09:46:31Z",
+    "snapshot_utc": "2026-12-05T10:01:52Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-05T09:46:35Z",
+      "fetched_utc": "2026-12-05T10:01:56Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-05T09:31:33Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-05T10:01:48Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-05T09:10:08Z",
-      "retained": true,
-      "total_customers": 180,
+      "source_updated_utc": "2026-12-05T09:55:00Z",
+      "retained": false,
+      "total_customers": 228,
       "rows": [
         {
           "lga_name": "Barcoo Shire",
@@ -110,7 +101,7 @@
         },
         {
           "lga_name": "Cassowary Coast Regional",
-          "affected_customers": 2
+          "affected_customers": 50
         },
         {
           "lga_name": "Fraser Coast Regional",
@@ -136,11 +127,7 @@
           "lga_name": "Whitsunday Regional",
           "affected_customers": 30
         }
-      ],
-      "current_total_customers": 228,
-      "unallocated_customers": 48,
-      "matched_event_count": 8,
-      "current_event_count": 9
+      ]
     }
   },
   "legacy_council_snapshot_rows": 0,
@@ -153,8 +140,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2427,
-  "lga_totals_rows_48h": 4709,
+  "snapshot_rows_48h": 2430,
+  "lga_totals_rows_48h": 4715,
   "lga_totals_latest_rows": 24,
   "lga_cumulative_rows": 95,
   "outputs": {
