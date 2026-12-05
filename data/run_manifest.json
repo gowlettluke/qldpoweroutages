@@ -1,25 +1,25 @@
 {
-  "generated_utc": "2026-12-05T02:46:35Z",
-  "generated_aest": "2026-12-05T12:46:35+10:00",
+  "generated_utc": "2026-12-05T03:01:51Z",
+  "generated_aest": "2026-12-05T13:01:51+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 11,
+  "current_outage_records": 10,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 32,
-  "current_records_after_outage_type_filter": 30,
+  "current_records_before_outage_type_filter": 31,
+  "current_records_after_outage_type_filter": 29,
   "current_records_dropped_planned_or_unknown": 2,
   "provider_fetch_errors": {},
   "provider_fetch_error_count": 0,
   "provider_fetch_warnings": {
     "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 8 of 9 current outages matched. Remaining council figures use location estimates."
+    "Ergon": "Current outages available; council breakdown incomplete: 6 of 8 current outages matched. Remaining council figures use location estimates."
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-05T02:46:26Z",
-      "fetched_utc": "2026-12-05T02:46:36Z",
+      "fetched_utc": "2026-12-05T03:01:53Z",
       "feature_count": 2,
       "fallback": true,
       "primary_error": "RuntimeError: Public provider returned HTTP 403"
@@ -27,9 +27,9 @@
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-05T02:42:29Z",
-      "fetched_utc": "2026-12-05T02:46:37Z",
-      "feature_count": 9,
+      "source_updated_utc": "2026-12-05T02:52:30Z",
+      "fetched_utc": "2026-12-05T03:01:54Z",
+      "feature_count": 8,
       "fallback": true,
       "primary_error": "RuntimeError: Public provider returned HTTP 403"
     }
@@ -40,7 +40,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-05T02:46:26Z",
-      "fetched_utc": "2026-12-05T02:46:36Z",
+      "fetched_utc": "2026-12-05T03:01:53Z",
       "event_count": 2,
       "total_customers": 11
     },
@@ -48,10 +48,10 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-05T02:42:29Z",
-      "fetched_utc": "2026-12-05T02:46:37Z",
-      "event_count": 9,
-      "total_customers": 251
+      "source_updated_utc": "2026-12-05T02:52:30Z",
+      "fetched_utc": "2026-12-05T03:01:54Z",
+      "event_count": 8,
+      "total_customers": 29
     }
   },
   "council_allocation_status": {
@@ -68,23 +68,27 @@
       "collection_runner": "Windows",
       "collection_attempts": 2,
       "fetched_utc": "2026-12-05T02:45:59Z",
-      "current_event_count": 9,
-      "matched_event_count": 8,
-      "current_customers": 251,
-      "matched_customers": 249,
-      "allocation_source": "provider",
+      "collection_error": "Provider returned an older publisher snapshot",
+      "current_event_count": 8,
+      "matched_event_count": 6,
+      "current_customers": 29,
+      "matched_customers": 15,
+      "allocation_source": "provider_cache",
       "unmatched_current_event_ids": [
-        "26CA14716"
+        "26CA14716",
+        "26FN12062"
       ],
-      "obsolete_council_event_ids": []
+      "obsolete_council_event_ids": [
+        "26WB12240"
+      ]
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-05T02:46:35Z",
+    "snapshot_utc": "2026-12-05T03:01:51Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-05T02:46:39Z",
+      "fetched_utc": "2026-12-05T03:01:57Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
@@ -94,8 +98,8 @@
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-05T02:35:00Z",
-      "retained": false,
-      "total_customers": 249,
+      "retained": true,
+      "total_customers": 15,
       "rows": [
         {
           "lga_name": "Bulloo Shire",
@@ -119,31 +123,27 @@
         },
         {
           "lga_name": "South Burnett Regional",
-          "affected_customers": 202
-        },
-        {
-          "lga_name": "Torres Strait Island Regional",
-          "affected_customers": 34
+          "affected_customers": 2
         }
       ],
-      "current_total_customers": 251,
-      "unallocated_customers": 2,
-      "matched_event_count": 8,
-      "current_event_count": 9
+      "current_total_customers": 29,
+      "unallocated_customers": 14,
+      "matched_event_count": 6,
+      "current_event_count": 8
     }
   },
   "legacy_council_snapshot_rows": 0,
   "current_energex_records": 2,
-  "current_ergon_records": 9,
+  "current_ergon_records": 8,
   "current_essential_records_fetched": 21,
   "current_energex_records_fetched": 2,
-  "current_ergon_records_fetched": 9,
+  "current_ergon_records_fetched": 8,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2457,
-  "lga_totals_rows_48h": 4811,
+  "snapshot_rows_48h": 2452,
+  "lga_totals_rows_48h": 4803,
   "lga_totals_latest_rows": 20,
   "lga_cumulative_rows": 95,
   "outputs": {
