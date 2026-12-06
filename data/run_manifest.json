@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-06T13:46:33Z",
-  "generated_aest": "2026-12-06T23:46:33+10:00",
+  "generated_utc": "2026-12-06T14:01:47Z",
+  "generated_aest": "2026-12-07T00:01:47+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 15,
@@ -18,20 +18,18 @@
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-06T13:45:28Z",
-      "fetched_utc": "2026-12-06T13:46:35Z",
+      "source_updated_utc": "2026-12-06T14:00:35Z",
+      "fetched_utc": "2026-12-06T14:01:48Z",
       "feature_count": 5,
       "fallback": true,
       "primary_error": "RuntimeError: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
-      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-06T13:26:07Z",
-      "fetched_utc": "2026-12-06T13:46:36Z",
-      "feature_count": 10,
-      "fallback": true,
-      "primary_error": "RuntimeError: Public provider returned HTTP 403"
+      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-06T13:55:02Z",
+      "fetched_utc": "2026-12-06T14:01:49Z",
+      "feature_count": 10
     }
   },
   "provider_current_status": {
@@ -39,17 +37,17 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-06T13:45:28Z",
-      "fetched_utc": "2026-12-06T13:46:35Z",
+      "source_updated_utc": "2026-12-06T14:00:35Z",
+      "fetched_utc": "2026-12-06T14:01:48Z",
       "event_count": 5,
-      "total_customers": 720
+      "total_customers": 463
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-06T13:26:07Z",
-      "fetched_utc": "2026-12-06T13:46:36Z",
+      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-06T13:55:02Z",
+      "fetched_utc": "2026-12-06T14:01:49Z",
       "event_count": 10,
       "total_customers": 214
     }
@@ -66,15 +64,15 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-06T13:46:33Z",
+    "snapshot_utc": "2026-12-06T14:01:47Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-06T13:46:38Z",
+      "fetched_utc": "2026-12-06T14:01:52Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "error",
-      "fetched_utc": "2026-12-06T13:46:38Z",
+      "fetched_utc": "2026-12-06T14:01:52Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     }
   },
@@ -88,8 +86,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2316,
-  "lga_totals_rows_48h": 4490,
+  "snapshot_rows_48h": 2309,
+  "lga_totals_rows_48h": 4460,
   "lga_totals_latest_rows": 22,
   "lga_cumulative_rows": 76,
   "outputs": {
