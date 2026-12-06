@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-06T03:16:34Z",
-  "generated_aest": "2026-12-06T13:16:34+10:00",
+  "generated_utc": "2026-12-06T03:31:39Z",
+  "generated_aest": "2026-12-06T13:31:39+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 10,
@@ -11,25 +11,27 @@
   "provider_fetch_errors": {},
   "provider_fetch_error_count": 0,
   "provider_fetch_warnings": {
-    "Energex": "Update delayed; using verified provider data from 2026-12-06T02:45:02Z. Energex council allocations unavailable: Public provider returned HTTP 403",
-    "Ergon": "Update delayed; using verified provider data from 2026-12-06T03:00:01Z. Provider returned an older publisher snapshot"
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
+    "Ergon": "Update delayed; using verified provider data from 2026-12-06T03:00:01Z. Public provider returned HTTP 403"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-06T02:35:27Z",
-      "fetched_utc": "2026-12-06T03:16:35Z",
+      "source_updated_utc": "2026-12-06T03:30:29Z",
+      "fetched_utc": "2026-12-06T03:31:40Z",
       "feature_count": 0,
       "fallback": true,
       "primary_error": "RuntimeError: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-06T03:10:01Z",
-      "fetched_utc": "2026-12-06T03:16:36Z",
-      "feature_count": 10
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-06T03:21:45Z",
+      "fetched_utc": "2026-12-06T03:31:40Z",
+      "feature_count": 10,
+      "fallback": true,
+      "primary_error": "RuntimeError: Public provider returned HTTP 403"
     }
   },
   "provider_current_status": {
@@ -37,37 +39,25 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-06T02:35:27Z",
-      "fetched_utc": "2026-12-06T03:16:35Z",
+      "source_updated_utc": "2026-12-06T03:30:29Z",
+      "fetched_utc": "2026-12-06T03:31:40Z",
       "event_count": 0,
       "total_customers": 0
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-06T03:10:01Z",
-      "fetched_utc": "2026-12-06T03:16:36Z",
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-06T03:21:45Z",
+      "fetched_utc": "2026-12-06T03:31:40Z",
       "event_count": 10,
       "total_customers": 238
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "provider_cache",
-      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "6 December 2026 12:45 PM",
-      "source_updated_utc": "2026-12-06T02:45:02Z",
-      "published_customers": 0,
-      "event_count": 0,
-      "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-06T03:01:16Z",
-      "collection_error": "Energex council allocations unavailable: Public provider returned HTTP 403",
-      "current_event_count": 0,
-      "matched_event_count": 0,
-      "current_customers": 0,
-      "matched_customers": 0
+      "status": "geometry_fallback",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
       "status": "provider_cache",
@@ -78,7 +68,7 @@
       "collection_runner": "Windows",
       "collection_attempts": 3,
       "fetched_utc": "2026-12-06T03:01:46Z",
-      "collection_error": "Provider returned an older publisher snapshot",
+      "collection_error": "Public provider returned HTTP 403",
       "current_event_count": 10,
       "matched_event_count": 10,
       "current_customers": 238,
@@ -87,17 +77,11 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-06T03:16:34Z",
+    "snapshot_utc": "2026-12-06T03:31:39Z",
     "energex": {
-      "status": "ok",
-      "fetched_utc": "2026-12-06T03:01:16Z",
-      "scope": "all_councils",
-      "outage_type": "unplanned",
-      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-06T02:45:02Z",
-      "retained": true,
-      "total_customers": 0,
-      "rows": []
+      "status": "error",
+      "fetched_utc": "2026-12-06T03:31:43Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "ok",
@@ -166,8 +150,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2367,
-  "lga_totals_rows_48h": 4750,
+  "snapshot_rows_48h": 2365,
+  "lga_totals_rows_48h": 4752,
   "lga_totals_latest_rows": 22,
   "lga_cumulative_rows": 88,
   "outputs": {
