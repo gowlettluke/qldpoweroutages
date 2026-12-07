@@ -1,36 +1,34 @@
 {
-  "generated_utc": "2026-12-07T08:31:44Z",
-  "generated_aest": "2026-12-07T18:31:44+10:00",
+  "generated_utc": "2026-12-07T08:46:33Z",
+  "generated_aest": "2026-12-07T18:46:33+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 17,
+  "current_outage_records": 18,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 67,
-  "current_records_after_outage_type_filter": 36,
+  "current_records_before_outage_type_filter": 68,
+  "current_records_after_outage_type_filter": 37,
   "current_records_dropped_planned_or_unknown": 31,
   "provider_fetch_errors": {},
   "provider_fetch_error_count": 0,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Brisbane City. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-07T08:30:30Z",
-      "fetched_utc": "2026-12-07T08:31:44Z",
-      "feature_count": 5,
+      "source_updated_utc": "2026-12-07T08:45:30Z",
+      "fetched_utc": "2026-12-07T08:46:34Z",
+      "feature_count": 6,
       "fallback": true,
       "primary_error": "RuntimeError: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
-      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-07T08:11:18Z",
-      "fetched_utc": "2026-12-07T08:31:45Z",
-      "feature_count": 12,
-      "fallback": true,
-      "primary_error": "RuntimeError: Public provider returned HTTP 403"
+      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-07T08:40:00Z",
+      "fetched_utc": "2026-12-07T08:46:35Z",
+      "feature_count": 12
     }
   },
   "provider_current_status": {
@@ -38,17 +36,17 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-07T08:30:30Z",
-      "fetched_utc": "2026-12-07T08:31:44Z",
-      "event_count": 5,
-      "total_customers": 529
+      "source_updated_utc": "2026-12-07T08:45:30Z",
+      "fetched_utc": "2026-12-07T08:46:34Z",
+      "event_count": 6,
+      "total_customers": 532
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-07T08:11:18Z",
-      "fetched_utc": "2026-12-07T08:31:45Z",
+      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-07T08:40:00Z",
+      "fetched_utc": "2026-12-07T08:46:35Z",
       "event_count": 12,
       "total_customers": 343
     }
@@ -56,7 +54,7 @@
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Brisbane City. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
       "status": "provider",
@@ -64,9 +62,9 @@
       "source_updated_utc": "2026-12-07T08:25:00Z",
       "published_customers": 343,
       "event_count": 12,
-      "collection_runner": "Windows",
-      "collection_attempts": 3,
-      "fetched_utc": "2026-12-07T08:31:34Z",
+      "collection_runner": "macOS",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-07T08:45:32Z",
       "current_event_count": 12,
       "matched_event_count": 12,
       "current_customers": 343,
@@ -75,15 +73,15 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-07T08:31:44Z",
+    "snapshot_utc": "2026-12-07T08:46:33Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-07T08:31:48Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-07T08:46:38Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Brisbane City. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-07T08:31:34Z",
+      "fetched_utc": "2026-12-07T08:45:32Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
@@ -139,18 +137,18 @@
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 5,
+  "current_energex_records": 6,
   "current_ergon_records": 12,
   "current_essential_records_fetched": 50,
-  "current_energex_records_fetched": 5,
+  "current_energex_records_fetched": 6,
   "current_ergon_records_fetched": 12,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2212,
-  "lga_totals_rows_48h": 4122,
-  "lga_totals_latest_rows": 30,
+  "snapshot_rows_48h": 2217,
+  "lga_totals_rows_48h": 4132,
+  "lga_totals_latest_rows": 32,
   "lga_cumulative_rows": 74,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
