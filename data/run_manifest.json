@@ -1,33 +1,32 @@
 {
-  "generated_utc": "2026-12-07T12:16:34Z",
-  "generated_aest": "2026-12-07T22:16:34+10:00",
+  "generated_utc": "2026-12-07T12:32:08Z",
+  "generated_aest": "2026-12-07T22:32:08+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 37,
+  "current_outage_records": 41,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 87,
-  "current_records_after_outage_type_filter": 56,
+  "current_records_before_outage_type_filter": 91,
+  "current_records_after_outage_type_filter": 60,
   "current_records_dropped_planned_or_unknown": 31,
   "provider_fetch_errors": {},
   "provider_fetch_error_count": 0,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 14 of 19 current outages matched. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Brisbane City. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-07T12:10:01Z",
-      "fetched_utc": "2026-12-07T12:16:35Z",
-      "feature_count": 18
+      "source_updated_utc": "2026-12-07T12:30:01Z",
+      "fetched_utc": "2026-12-07T12:32:09Z",
+      "feature_count": 20
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-07T12:10:00Z",
-      "fetched_utc": "2026-12-07T12:16:36Z",
-      "feature_count": 19
+      "source_updated_utc": "2026-12-07T12:25:01Z",
+      "fetched_utc": "2026-12-07T12:32:10Z",
+      "feature_count": 21
     }
   },
   "provider_current_status": {
@@ -35,67 +34,58 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-07T12:10:01Z",
-      "fetched_utc": "2026-12-07T12:16:35Z",
-      "event_count": 18,
-      "total_customers": 20951
+      "source_updated_utc": "2026-12-07T12:30:01Z",
+      "fetched_utc": "2026-12-07T12:32:09Z",
+      "event_count": 20,
+      "total_customers": 19129
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-07T12:10:00Z",
-      "fetched_utc": "2026-12-07T12:16:36Z",
-      "event_count": 19,
-      "total_customers": 4192
+      "source_updated_utc": "2026-12-07T12:25:01Z",
+      "fetched_utc": "2026-12-07T12:32:10Z",
+      "event_count": 21,
+      "total_customers": 3652
     }
   },
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Brisbane City. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-07T11:55:00Z",
-      "published_customers": 1249,
-      "event_count": 14,
-      "collection_runner": "macOS",
-      "collection_attempts": 1,
-      "fetched_utc": "2026-12-07T12:15:32Z",
-      "current_event_count": 19,
-      "matched_event_count": 14,
-      "current_customers": 4192,
-      "matched_customers": 1249,
-      "allocation_source": "provider",
-      "unmatched_current_event_ids": [
-        "26SW16786",
-        "26SW16787",
-        "26SW16788",
-        "26SW16793",
-        "26SW16797"
-      ],
-      "obsolete_council_event_ids": []
+      "source_updated_utc": "2026-12-07T12:25:00Z",
+      "published_customers": 3652,
+      "event_count": 21,
+      "collection_runner": "Windows",
+      "collection_attempts": 2,
+      "fetched_utc": "2026-12-07T12:31:06Z",
+      "current_event_count": 21,
+      "matched_event_count": 21,
+      "current_customers": 3652,
+      "matched_customers": 3652
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-07T12:16:34Z",
+    "snapshot_utc": "2026-12-07T12:32:08Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-07T12:16:38Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-07T12:32:12Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Brisbane City. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-07T12:15:32Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-07T12:31:06Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-07T11:55:00Z",
+      "source_updated_utc": "2026-12-07T12:25:00Z",
       "retained": false,
-      "total_customers": 1249,
+      "total_customers": 3652,
       "rows": [
         {
           "lga_name": "Banana Shire",
@@ -143,31 +133,31 @@
         },
         {
           "lga_name": "Southern Downs Regional",
-          "affected_customers": 596
+          "affected_customers": 692
         },
         {
           "lga_name": "Tenterfield",
           "affected_customers": 41
+        },
+        {
+          "lga_name": "Toowoomba Regional",
+          "affected_customers": 2307
         }
-      ],
-      "current_total_customers": 4192,
-      "unallocated_customers": 2943,
-      "matched_event_count": 14,
-      "current_event_count": 19
+      ]
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 18,
-  "current_ergon_records": 19,
+  "current_energex_records": 20,
+  "current_ergon_records": 21,
   "current_essential_records_fetched": 50,
-  "current_energex_records_fetched": 18,
-  "current_ergon_records_fetched": 19,
+  "current_energex_records_fetched": 20,
+  "current_ergon_records_fetched": 21,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2332,
-  "lga_totals_rows_48h": 4330,
+  "snapshot_rows_48h": 2333,
+  "lga_totals_rows_48h": 4296,
   "lga_totals_latest_rows": 40,
   "lga_cumulative_rows": 80,
   "outputs": {
