@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-07T14:31:46Z",
-  "generated_aest": "2026-12-08T00:31:46+10:00",
+  "generated_utc": "2026-12-07T14:47:04Z",
+  "generated_aest": "2026-12-08T00:47:04+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 50,
@@ -18,20 +18,18 @@
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-07T14:30:44Z",
-      "fetched_utc": "2026-12-07T14:31:48Z",
-      "feature_count": 19,
+      "source_updated_utc": "2026-12-07T14:45:45Z",
+      "fetched_utc": "2026-12-07T14:47:05Z",
+      "feature_count": 18,
       "fallback": true,
       "primary_error": "RuntimeError: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
-      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-07T14:31:34Z",
-      "fetched_utc": "2026-12-07T14:31:49Z",
-      "feature_count": 31,
-      "fallback": true,
-      "primary_error": "RuntimeError: Public provider returned HTTP 403"
+      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-07T14:40:01Z",
+      "fetched_utc": "2026-12-07T14:47:06Z",
+      "feature_count": 32
     }
   },
   "provider_current_status": {
@@ -39,19 +37,19 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-07T14:30:44Z",
-      "fetched_utc": "2026-12-07T14:31:48Z",
-      "event_count": 19,
-      "total_customers": 8361
+      "source_updated_utc": "2026-12-07T14:45:45Z",
+      "fetched_utc": "2026-12-07T14:47:05Z",
+      "event_count": 18,
+      "total_customers": 6919
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-07T14:31:34Z",
-      "fetched_utc": "2026-12-07T14:31:49Z",
-      "event_count": 31,
-      "total_customers": 7710
+      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-07T14:40:01Z",
+      "fetched_utc": "2026-12-07T14:47:06Z",
+      "event_count": 32,
+      "total_customers": 8307
     }
   },
   "council_allocation_status": {
@@ -66,30 +64,30 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-07T14:31:46Z",
+    "snapshot_utc": "2026-12-07T14:47:04Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-07T14:32:01Z",
+      "fetched_utc": "2026-12-07T14:47:19Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "error",
-      "fetched_utc": "2026-12-07T14:32:01Z",
+      "fetched_utc": "2026-12-07T14:47:19Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 19,
-  "current_ergon_records": 31,
+  "current_energex_records": 18,
+  "current_ergon_records": 32,
   "current_essential_records_fetched": 50,
-  "current_energex_records_fetched": 19,
-  "current_ergon_records_fetched": 31,
+  "current_energex_records_fetched": 18,
+  "current_ergon_records_fetched": 32,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2626,
-  "lga_totals_rows_48h": 4515,
+  "snapshot_rows_48h": 2662,
+  "lga_totals_rows_48h": 4531,
   "lga_totals_latest_rows": 42,
   "lga_cumulative_rows": 87,
   "outputs": {
