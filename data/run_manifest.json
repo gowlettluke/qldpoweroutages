@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-08T23:46:35Z",
-  "generated_aest": "2026-12-09T09:46:35+10:00",
+  "generated_utc": "2026-12-09T00:01:54Z",
+  "generated_aest": "2026-12-09T10:01:54+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 23,
@@ -16,18 +16,16 @@
   "provider_map_status": {
     "Energex": {
       "status": "ok",
-      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-08T23:30:25Z",
-      "fetched_utc": "2026-12-08T23:46:36Z",
-      "feature_count": 4,
-      "fallback": true,
-      "primary_error": "RuntimeError: Public provider returned HTTP 403"
+      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-09T00:00:01Z",
+      "fetched_utc": "2026-12-09T00:01:56Z",
+      "feature_count": 4
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-08T23:40:01Z",
-      "fetched_utc": "2026-12-08T23:46:36Z",
+      "source_updated_utc": "2026-12-08T23:55:01Z",
+      "fetched_utc": "2026-12-09T00:01:56Z",
       "feature_count": 19
     }
   },
@@ -35,9 +33,9 @@
     "Energex": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-08T23:30:25Z",
-      "fetched_utc": "2026-12-08T23:46:36Z",
+      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-09T00:00:01Z",
+      "fetched_utc": "2026-12-09T00:01:56Z",
       "event_count": 4,
       "total_customers": 216
     },
@@ -45,10 +43,10 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-08T23:40:01Z",
-      "fetched_utc": "2026-12-08T23:46:36Z",
+      "source_updated_utc": "2026-12-08T23:55:01Z",
+      "fetched_utc": "2026-12-09T00:01:56Z",
       "event_count": 19,
-      "total_customers": 346
+      "total_customers": 293
     }
   },
   "council_allocation_status": {
@@ -59,35 +57,35 @@
     "Ergon": {
       "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-08T23:40:01Z",
-      "published_customers": 346,
+      "source_updated_utc": "2026-12-08T23:55:01Z",
+      "published_customers": 293,
       "event_count": 19,
       "collection_runner": "macOS",
-      "collection_attempts": 3,
-      "fetched_utc": "2026-12-08T23:46:15Z",
+      "collection_attempts": 2,
+      "fetched_utc": "2026-12-09T00:01:13Z",
       "current_event_count": 19,
       "matched_event_count": 19,
-      "current_customers": 346,
-      "matched_customers": 346
+      "current_customers": 293,
+      "matched_customers": 293
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-08T23:46:35Z",
+    "snapshot_utc": "2026-12-09T00:01:54Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-08T23:46:39Z",
+      "fetched_utc": "2026-12-09T00:01:59Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-08T23:46:15Z",
+      "fetched_utc": "2026-12-09T00:01:13Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-08T23:40:01Z",
+      "source_updated_utc": "2026-12-08T23:55:01Z",
       "retained": false,
-      "total_customers": 346,
+      "total_customers": 293,
       "rows": [
         {
           "lga_name": "Barcaldine Regional",
@@ -102,16 +100,16 @@
           "affected_customers": 2
         },
         {
+          "lga_name": "Bundaberg Regional",
+          "affected_customers": 13
+        },
+        {
           "lga_name": "Cassowary Coast Regional",
           "affected_customers": 2
         },
         {
           "lga_name": "Central Highlands Regional",
           "affected_customers": 60
-        },
-        {
-          "lga_name": "Doomadgee Aboriginal Shire",
-          "affected_customers": 66
         },
         {
           "lga_name": "Fraser Coast Regional",
@@ -162,8 +160,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6040,
-  "lga_totals_rows_48h": 7562,
+  "snapshot_rows_48h": 6063,
+  "lga_totals_rows_48h": 7600,
   "lga_totals_latest_rows": 38,
   "lga_cumulative_rows": 103,
   "outputs": {
