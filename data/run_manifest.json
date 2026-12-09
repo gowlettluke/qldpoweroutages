@@ -1,31 +1,31 @@
 {
-  "generated_utc": "2026-12-09T04:16:17Z",
-  "generated_aest": "2026-12-09T14:16:17+10:00",
+  "generated_utc": "2026-12-09T04:31:41Z",
+  "generated_aest": "2026-12-09T14:31:41+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 18,
+  "current_outage_records": 19,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 68,
-  "current_records_after_outage_type_filter": 37,
+  "current_records_before_outage_type_filter": 69,
+  "current_records_after_outage_type_filter": 38,
   "current_records_dropped_planned_or_unknown": 31,
   "provider_fetch_errors": {},
   "provider_fetch_error_count": 0,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown incomplete: 3 of 4 current outages matched. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown incomplete: 4 of 5 current outages matched. Remaining council figures use location estimates."
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T04:15:00Z",
-      "fetched_utc": "2026-12-09T04:16:19Z",
-      "feature_count": 4
+      "source_updated_utc": "2026-12-09T04:30:00Z",
+      "fetched_utc": "2026-12-09T04:31:42Z",
+      "feature_count": 5
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T04:10:01Z",
-      "fetched_utc": "2026-12-09T04:16:20Z",
+      "source_updated_utc": "2026-12-09T04:25:01Z",
+      "fetched_utc": "2026-12-09T04:31:44Z",
       "feature_count": 14
     }
   },
@@ -34,17 +34,17 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T04:15:00Z",
-      "fetched_utc": "2026-12-09T04:16:19Z",
-      "event_count": 4,
-      "total_customers": 198
+      "source_updated_utc": "2026-12-09T04:30:00Z",
+      "fetched_utc": "2026-12-09T04:31:42Z",
+      "event_count": 5,
+      "total_customers": 307
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T04:10:01Z",
-      "fetched_utc": "2026-12-09T04:16:20Z",
+      "source_updated_utc": "2026-12-09T04:25:01Z",
+      "fetched_utc": "2026-12-09T04:31:44Z",
       "event_count": 14,
       "total_customers": 348
     }
@@ -53,34 +53,32 @@
     "Energex": {
       "status": "partial",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "9 December 2026 2:00 PM",
-      "source_updated_utc": "2026-12-09T04:00:02Z",
-      "published_customers": 199,
+      "source_updated": "9 December 2026 2:15 PM",
+      "source_updated_utc": "2026-12-09T04:15:02Z",
+      "published_customers": 198,
       "event_count": 4,
       "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-09T04:16:00Z",
-      "current_event_count": 4,
-      "matched_event_count": 3,
-      "current_customers": 198,
-      "matched_customers": 196,
+      "collection_attempts": 3,
+      "fetched_utc": "2026-12-09T04:31:37Z",
+      "current_event_count": 5,
+      "matched_event_count": 4,
+      "current_customers": 307,
+      "matched_customers": 198,
       "allocation_source": "provider",
       "unmatched_current_event_ids": [
-        "INCD-1006264-g"
+        "INCD-1006305-g"
       ],
-      "obsolete_council_event_ids": [
-        "INCD-1006248-g"
-      ]
+      "obsolete_council_event_ids": []
     },
     "Ergon": {
       "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-09T04:10:00Z",
+      "source_updated_utc": "2026-12-09T04:25:00Z",
       "published_customers": 348,
       "event_count": 14,
       "collection_runner": "Windows",
-      "collection_attempts": 1,
-      "fetched_utc": "2026-12-09T04:15:40Z",
+      "collection_attempts": 2,
+      "fetched_utc": "2026-12-09T04:31:05Z",
       "current_event_count": 14,
       "matched_event_count": 14,
       "current_customers": 348,
@@ -89,20 +87,24 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-09T04:16:17Z",
+    "snapshot_utc": "2026-12-09T04:31:41Z",
     "energex": {
       "status": "partial",
-      "fetched_utc": "2026-12-09T04:16:00Z",
+      "fetched_utc": "2026-12-09T04:31:37Z",
       "scope": "matched_current_events",
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-09T04:00:02Z",
+      "source_updated_utc": "2026-12-09T04:15:02Z",
       "retained": false,
-      "total_customers": 196,
+      "total_customers": 198,
       "rows": [
         {
           "lga_name": "Brisbane City",
           "affected_customers": 143
+        },
+        {
+          "lga_name": "Lockyer Valley Regional",
+          "affected_customers": 2
         },
         {
           "lga_name": "Logan City",
@@ -113,18 +115,18 @@
           "affected_customers": 13
         }
       ],
-      "current_total_customers": 198,
-      "unallocated_customers": 2,
-      "matched_event_count": 3,
-      "current_event_count": 4
+      "current_total_customers": 307,
+      "unallocated_customers": 109,
+      "matched_event_count": 4,
+      "current_event_count": 5
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-09T04:15:40Z",
+      "fetched_utc": "2026-12-09T04:31:05Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-09T04:10:00Z",
+      "source_updated_utc": "2026-12-09T04:25:00Z",
       "retained": false,
       "total_customers": 348,
       "rows": [
@@ -192,17 +194,17 @@
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 4,
+  "current_energex_records": 5,
   "current_ergon_records": 14,
   "current_essential_records_fetched": 50,
-  "current_energex_records_fetched": 4,
+  "current_energex_records_fetched": 5,
   "current_ergon_records_fetched": 14,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6179,
-  "lga_totals_rows_48h": 7819,
+  "snapshot_rows_48h": 6189,
+  "lga_totals_rows_48h": 7838,
   "lga_totals_latest_rows": 37,
   "lga_cumulative_rows": 101,
   "outputs": {
