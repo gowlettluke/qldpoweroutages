@@ -2,14 +2,17 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-09T15:47:22Z",
+      "fetched_utc": "2026-12-09T16:45:43Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "10 December 2026 1:15 AM",
-        "source_updated_utc": "2026-12-09T15:15:02Z",
-        "published_customers": 45,
-        "event_count": 2
+        "source_updated": "10 December 2026 2:30 AM",
+        "source_updated_utc": "2026-12-09T16:30:02Z",
+        "published_customers": 1023,
+        "event_count": 3,
+        "collection_runner": "Windows",
+        "collection_attempts": 1,
+        "fetched_utc": "2026-12-09T16:45:43Z"
       },
       "events": [
         {
@@ -53,13 +56,13 @@
           ],
           "details": {
             "event": "INCD-1006419-g",
-            "cause": "Under Investigation",
-            "status": "Under Investigation",
+            "cause": "Emergency Repairs",
+            "status": "Emergency Repairs",
             "council": "Sunshine Coast",
             "postcode": "4555",
             "suburb": "HUNCHY",
             "customersAffected": "4",
-            "restoreTime": "2026-12-10T01:30:00+10:00",
+            "restoreTime": "2026-12-10T02:00:00+10:00",
             "etrFlag": "UP",
             "etrFlagBool": "N",
             "streets": [
@@ -69,20 +72,48 @@
           "affected_customers": 5,
           "suburb": "HUNCHY, WEST WOOMBYE",
           "street_name": "GLENFERN RD, HUNCHY RD"
+        },
+        {
+          "event_id": "INCD-1006433-g",
+          "allocations": [
+            {
+              "lga_name": "Moreton Bay City",
+              "lga_code": null,
+              "affected_customers": 978
+            }
+          ],
+          "details": {
+            "event": "INCD-1006433-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Moreton Bay Regional",
+            "postcode": "4510",
+            "suburb": "CABOOLTURE SOUTH",
+            "customersAffected": "4",
+            "restoreTime": "2026-12-10T04:00:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "MORAYFIELD RD"
+            ]
+          },
+          "affected_customers": 978,
+          "suburb": "CABOOLTURE SOUTH, MORAYFIELD",
+          "street_name": "AMAROO ST, AMY ST, AWOONGA CRES, BANDICOOT ST, BILBY DR, BONNEY CL, BRISTLEBIRD DR, BRUNDRIT CT, CABOOLTURE RIVER RD, CLOWES CT, COOGERA CT, FIRETAIL CT, FREPELLE ST, GLENN ST, JUDITH ST, KENNETH ST, KESTREL CT, MARK ST, MORAYFIELD RD, OASIS CT, ORD CL, PETERSEN RD, QUOLL DR, SERENITY WAY, SPRINGWATER CRES, TAIT CT, VELOUR CT, WALKERS RD, WALLABY PL, WILLIAM BERRY DR, WOMBAT PL"
         }
       ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-09T16:31:49Z",
+      "fetched_utc": "2026-12-09T16:45:59Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-09T16:25:00Z",
-        "published_customers": 1717,
-        "event_count": 38,
+        "source_updated_utc": "2026-12-09T16:40:01Z",
+        "published_customers": 1698,
+        "event_count": 37,
         "collection_runner": "Windows",
-        "collection_attempts": 3,
-        "fetched_utc": "2026-12-09T16:31:49Z"
+        "collection_attempts": 2,
+        "fetched_utc": "2026-12-09T16:45:59Z"
       },
       "events": [
         {
@@ -348,30 +379,6 @@
           },
           "affected_customers": 3,
           "suburb": "CHARLEVILLE",
-          "street_name": ""
-        },
-        {
-          "event_id": "26SW17143",
-          "allocations": [
-            {
-              "lga_name": "Toowoomba Regional",
-              "lga_code": null,
-              "affected_customers": 19
-            }
-          ],
-          "details": {
-            "event": "26SW17143",
-            "council": "Toowoomba Regional Council",
-            "suburb": "BIDDESTON",
-            "type": "UNPLANNED",
-            "startTime": "09/12/2026 13:51",
-            "restoreTime": "10/12/2026 03:00",
-            "customersAffected": "19",
-            "cause": "The loss of supply is due to fallen power lines.",
-            "status": "Crews working on-site"
-          },
-          "affected_customers": 19,
-          "suburb": "BIDDESTON",
           "street_name": ""
         },
         {
