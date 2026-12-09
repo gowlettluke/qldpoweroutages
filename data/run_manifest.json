@@ -1,35 +1,35 @@
 {
-  "generated_utc": "2026-12-09T21:01:53Z",
-  "generated_aest": "2026-12-10T07:01:53+10:00",
+  "generated_utc": "2026-12-09T21:17:04Z",
+  "generated_aest": "2026-12-10T07:17:04+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 45,
+  "current_outage_records": 46,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 45,
-  "current_records_after_outage_type_filter": 45,
+  "current_records_before_outage_type_filter": 46,
+  "current_records_after_outage_type_filter": 46,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 404 Client Error: Not Found for url: https://www.essentialenergy.com.au/Assets/kmz/current.kml?dFdLgoAP"
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 43 of 43 current outages matched. The council page also contains cleared outages."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
+    "Ergon": "Current outages available; council breakdown incomplete: 43 of 44 current outages matched. Remaining council figures use location estimates."
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T21:00:01Z",
-      "fetched_utc": "2026-12-09T21:01:54Z",
+      "source_updated_utc": "2026-12-09T21:15:01Z",
+      "fetched_utc": "2026-12-09T21:17:06Z",
       "feature_count": 2
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T20:55:01Z",
-      "fetched_utc": "2026-12-09T21:01:55Z",
-      "feature_count": 43
+      "source_updated_utc": "2026-12-09T21:10:00Z",
+      "fetched_utc": "2026-12-09T21:17:07Z",
+      "feature_count": 44
     }
   },
   "provider_current_status": {
@@ -37,8 +37,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T21:00:01Z",
-      "fetched_utc": "2026-12-09T21:01:54Z",
+      "source_updated_utc": "2026-12-09T21:15:01Z",
+      "fetched_utc": "2026-12-09T21:17:06Z",
       "event_count": 2,
       "total_customers": 9
     },
@@ -46,16 +46,16 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T20:55:01Z",
-      "fetched_utc": "2026-12-09T21:01:55Z",
-      "event_count": 43,
-      "total_customers": 1834
+      "source_updated_utc": "2026-12-09T21:10:00Z",
+      "fetched_utc": "2026-12-09T21:17:07Z",
+      "event_count": 44,
+      "total_customers": 1844
     }
   },
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
       "status": "partial",
@@ -66,12 +66,15 @@
       "collection_runner": "Windows",
       "collection_attempts": 2,
       "fetched_utc": "2026-12-09T21:01:17Z",
-      "current_event_count": 43,
+      "collection_error": "Public provider returned HTTP 403",
+      "current_event_count": 44,
       "matched_event_count": 43,
-      "current_customers": 1834,
+      "current_customers": 1844,
       "matched_customers": 1834,
-      "allocation_source": "provider",
-      "unmatched_current_event_ids": [],
+      "allocation_source": "provider_cache",
+      "unmatched_current_event_ids": [
+        "26CA15037"
+      ],
       "obsolete_council_event_ids": [
         "26SW17222"
       ]
@@ -79,11 +82,11 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-09T21:01:53Z",
+    "snapshot_utc": "2026-12-09T21:17:04Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-09T21:02:03Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-09T21:17:15Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "partial",
@@ -92,7 +95,7 @@
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-09T20:55:00Z",
-      "retained": false,
+      "retained": true,
       "total_customers": 1834,
       "rows": [
         {
@@ -192,24 +195,24 @@
           "affected_customers": 34
         }
       ],
-      "current_total_customers": 1834,
-      "unallocated_customers": 0,
+      "current_total_customers": 1844,
+      "unallocated_customers": 10,
       "matched_event_count": 43,
-      "current_event_count": 43
+      "current_event_count": 44
     }
   },
   "legacy_council_snapshot_rows": 0,
   "current_energex_records": 2,
-  "current_ergon_records": 43,
+  "current_ergon_records": 44,
   "current_essential_records_fetched": 0,
   "current_energex_records_fetched": 2,
-  "current_ergon_records_fetched": 43,
+  "current_ergon_records_fetched": 44,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6437,
-  "lga_totals_rows_48h": 8149,
+  "snapshot_rows_48h": 6382,
+  "lga_totals_rows_48h": 8106,
   "lga_totals_latest_rows": 52,
   "lga_cumulative_rows": 108,
   "outputs": {
