@@ -1,41 +1,44 @@
 {
-  "generated_utc": "2026-12-09T03:31:40Z",
-  "generated_aest": "2026-12-09T13:31:40+10:00",
+  "generated_utc": "2026-12-09T03:46:41Z",
+  "generated_aest": "2026-12-09T13:46:41+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 21,
+  "current_outage_records": 19,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 71,
-  "current_records_after_outage_type_filter": 40,
+  "current_records_before_outage_type_filter": 69,
+  "current_records_after_outage_type_filter": 38,
   "current_records_dropped_planned_or_unknown": 31,
   "provider_fetch_errors": {},
   "provider_fetch_error_count": 0,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Lockyer Valley Regional. Verified provider backup is older than 30 minutes",
+    "Ergon": "Current outages available; council breakdown incomplete: 15 of 15 current outages matched. The council page also contains cleared outages."
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
-      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T03:30:00Z",
-      "fetched_utc": "2026-12-09T03:31:42Z",
-      "feature_count": 4
+      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-09T03:45:30Z",
+      "fetched_utc": "2026-12-09T03:46:42Z",
+      "feature_count": 4,
+      "fallback": true,
+      "primary_error": "RuntimeError: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T03:25:01Z",
-      "fetched_utc": "2026-12-09T03:31:43Z",
-      "feature_count": 17
+      "source_updated_utc": "2026-12-09T03:40:00Z",
+      "fetched_utc": "2026-12-09T03:46:43Z",
+      "feature_count": 15
     }
   },
   "provider_current_status": {
     "Energex": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T03:30:00Z",
-      "fetched_utc": "2026-12-09T03:31:42Z",
+      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-09T03:45:30Z",
+      "fetched_utc": "2026-12-09T03:46:42Z",
       "event_count": 4,
       "total_customers": 199
     },
@@ -43,19 +46,19 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-09T03:25:01Z",
-      "fetched_utc": "2026-12-09T03:31:43Z",
-      "event_count": 17,
-      "total_customers": 312
+      "source_updated_utc": "2026-12-09T03:40:00Z",
+      "fetched_utc": "2026-12-09T03:46:43Z",
+      "event_count": 15,
+      "total_customers": 272
     }
   },
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Lockyer Valley Regional. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "provider",
+      "status": "partial",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-09T03:25:01Z",
       "published_customers": 312,
@@ -63,29 +66,36 @@
       "collection_runner": "macOS",
       "collection_attempts": 3,
       "fetched_utc": "2026-12-09T03:31:30Z",
-      "current_event_count": 17,
-      "matched_event_count": 17,
-      "current_customers": 312,
-      "matched_customers": 312
+      "collection_error": "Provider returned an older publisher snapshot",
+      "current_event_count": 15,
+      "matched_event_count": 15,
+      "current_customers": 272,
+      "matched_customers": 272,
+      "allocation_source": "provider_cache",
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": [
+        "26MK7949",
+        "26WB12408"
+      ]
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-09T03:31:40Z",
+    "snapshot_utc": "2026-12-09T03:46:41Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-09T03:31:45Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-09T03:46:48Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Lockyer Valley Regional. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "ok",
+      "status": "partial",
       "fetched_utc": "2026-12-09T03:31:30Z",
-      "scope": "all_councils",
+      "scope": "matched_current_events",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-09T03:25:01Z",
-      "retained": false,
-      "total_customers": 312,
+      "retained": true,
+      "total_customers": 272,
       "rows": [
         {
           "lga_name": "Barcaldine Regional",
@@ -98,10 +108,6 @@
         {
           "lga_name": "Bulloo Shire",
           "affected_customers": 2
-        },
-        {
-          "lga_name": "Bundaberg Regional",
-          "affected_customers": 13
         },
         {
           "lga_name": "Burdekin Shire",
@@ -118,10 +124,6 @@
         {
           "lga_name": "Fraser Coast Regional",
           "affected_customers": 14
-        },
-        {
-          "lga_name": "Isaac Regional",
-          "affected_customers": 27
         },
         {
           "lga_name": "Maranoa Regional",
@@ -163,22 +165,26 @@
           "lga_name": "Townsville City",
           "affected_customers": 20
         }
-      ]
+      ],
+      "current_total_customers": 272,
+      "unallocated_customers": 0,
+      "matched_event_count": 15,
+      "current_event_count": 15
     }
   },
   "legacy_council_snapshot_rows": 0,
   "current_energex_records": 4,
-  "current_ergon_records": 17,
+  "current_ergon_records": 15,
   "current_essential_records_fetched": 50,
   "current_energex_records_fetched": 4,
-  "current_ergon_records_fetched": 17,
+  "current_ergon_records_fetched": 15,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 19,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6152,
-  "lga_totals_rows_48h": 7764,
-  "lga_totals_latest_rows": 43,
+  "snapshot_rows_48h": 6151,
+  "lga_totals_rows_48h": 7763,
+  "lga_totals_latest_rows": 39,
   "lga_cumulative_rows": 101,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
