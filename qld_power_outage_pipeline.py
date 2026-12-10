@@ -1808,15 +1808,17 @@ def attach_current_councils(records, provider_code, events, metadata):
             result.append(replace(row, lga_allocations=None, lga_assignment_source="geometry_fallback",
                                   council_source_url=None, council_data_as_of_utc=None))
     current_ids = {as_str(row.raw.get("EVENT_ID")) or row.outage_id for row in current}
-    complete = matched == current_ids == set(by_id)
+    # Extra text-feed events cannot contribute customers to the active map.
+    complete = matched == current_ids
+    current_customers = sum(row.affected_customers or 0 for row in current)
     coverage = {"current_event_count": len(current), "matched_event_count": len(matched),
-                "current_customers": sum(row.affected_customers or 0 for row in current),
-                "matched_customers": customers}
+                "current_customers": current_customers, "matched_customers": customers,
+                "verified_customer_coverage_pct": round(100 * customers / current_customers, 2) if current_customers else 100.0,
+                "unmatched_current_event_ids": sorted(current_ids - matched),
+                "obsolete_council_event_ids": sorted(set(by_id) - current_ids)}
     meta = {**metadata, **coverage}
     if not complete:
-        meta.update(status="partial", allocation_source=metadata["status"],
-                    unmatched_current_event_ids=sorted(current_ids - matched),
-                    obsolete_council_event_ids=sorted(set(by_id) - current_ids))
+        meta.update(status="partial", allocation_source=metadata["status"])
     return result, meta
 
 
@@ -2750,6 +2752,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
         if skipped:
             continue
         directory = getattr(args, "provider_snapshot_dir", "")
+        direct_loader = loader
         if directory:
             def runner_loader(name=name, direct_loader=loader):
                 from collect_provider_snapshots import select_snapshot
@@ -2780,20 +2783,32 @@ def run_pipeline(args: argparse.Namespace) -> int:
             if args.debug:
                 print(f"[WARN] {name}: {message}", file=sys.stderr)
             continue
-        if allocation_meta["status"] == "provider_cache":
-            message = f"Update delayed; using verified provider data from {allocation_meta['source_updated_utc']}. {allocation_meta['collection_error']}"
-            provider_fetch_warnings[name] = message
-            if args.debug:
-                print(f"[WARN] {name}: {message}", file=sys.stderr)
         display_name = "Ergon Energy" if name == "Ergon" else name
         if provider_map_status.get(name, {}).get("status") == "ok":
-            all_current, allocation_meta = attach_current_councils(all_current, code, events, allocation_meta)
+            original_records = all_current
+            all_current, allocation_meta = attach_current_councils(original_records, code, events, allocation_meta)
+            # Try one fresh council batch after reading the map on a mismatch.
+            # Never merge or rescale incompatible customer allocations.
+            if directory and allocation_meta["status"] == "partial":
+                trial_cache = dict(provider_cache)
+                try:
+                    refreshed_events, refreshed_meta = collect_verified_snapshot(
+                        trial_cache, name, direct_loader, utc_now, allow_backup=False)
+                    refreshed_records, refreshed_meta = attach_current_councils(
+                        original_records, code, refreshed_events, refreshed_meta)
+                    def coverage_score(meta):
+                        return (meta["matched_customers"], meta["matched_event_count"])
+                    if coverage_score(refreshed_meta) > coverage_score(allocation_meta):
+                        all_current, allocation_meta = refreshed_records, refreshed_meta
+                        provider_cache.update(trial_cache)
+                except Exception as exc:
+                    if args.debug:
+                        print(f"[WARN] {name} council reconciliation refresh unavailable: {exc}", file=sys.stderr)
             if allocation_meta["status"] == "partial":
                 provider_fetch_warnings[name] = ("Current outages available; council breakdown incomplete: "
-                    f"{allocation_meta['matched_event_count']} of {allocation_meta['current_event_count']} current outages matched. "
-                    + ("The council page also contains cleared outages."
-                       if allocation_meta['matched_event_count'] == allocation_meta['current_event_count']
-                       else "Remaining council figures use location estimates."))
+                    f"{allocation_meta['matched_event_count']} of {allocation_meta['current_event_count']} current outages matched; "
+                    f"{allocation_meta['verified_customer_coverage_pct']:.1f}% of affected customers have verified allocations. "
+                    "Remaining council figures use location estimates.")
         else:
             all_current = apply_council_events(
                 all_current, code, display_name, events, allocation_meta["source_url"],
@@ -2801,6 +2816,11 @@ def run_pipeline(args: argparse.Namespace) -> int:
             )
             if name in provider_fetch_errors:
                 provider_fetch_warnings[name] = "Current counts available from text feed; map locations unavailable. " + provider_fetch_errors.pop(name)
+        if allocation_meta.get("allocation_source", allocation_meta["status"]) == "provider_cache":
+            message = f"Update delayed; using verified provider data from {allocation_meta['source_updated_utc']}. {allocation_meta['collection_error']}"
+            provider_fetch_warnings[name] = "; ".join(filter(None, [provider_fetch_warnings.get(name), message]))
+            if args.debug:
+                print(f"[WARN] {name}: {message}", file=sys.stderr)
         council_allocation_status[name] = allocation_meta
 
     write_cache(provider_cache_path, provider_cache)
@@ -2916,6 +2936,8 @@ def run_pipeline(args: argparse.Namespace) -> int:
                 "total_customers": sum(totals.values()),
                 "rows": [{"lga_name": lga, "affected_customers": total} for lga, total in sorted(totals.items())],
             }
+            if "verified_customer_coverage_pct" in meta:
+                published_councils[key]["verified_customer_coverage_pct"] = meta["verified_customer_coverage_pct"]
             if meta["status"] == "partial":
                 published_councils[key].update(current_total_customers=meta["current_customers"],
                     unallocated_customers=meta["current_customers"] - sum(totals.values()),

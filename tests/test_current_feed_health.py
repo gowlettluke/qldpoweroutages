@@ -83,6 +83,7 @@ class CurrentOutageAvailabilityTests(unittest.TestCase):
         self.assertEqual(counts["scope"], "matched_current_events")
         self.assertEqual(counts["total_customers"], 32)
         self.assertEqual(counts["unallocated_customers"], 9)
+        self.assertAlmostEqual(counts["verified_customer_coverage_pct"], 78.05)
         self.assertTrue(all(row["properties"]["reason"] == "Current map description" for row in features))
         self.assertTrue(all(row["properties"]["provider_data_as_of_utc"] == iso(NOW) for row in features))
         matched = next(row["properties"] for row in features if row["properties"]["outage_id"] == "INCD-1004269-g")
@@ -97,14 +98,18 @@ class CurrentOutageAvailabilityTests(unittest.TestCase):
         self.assertEqual(features[0]["properties"]["lga_assignment_source"], "geometry_fallback")
         self.assertEqual(current_errors(manifest, NOW, features), {})
 
-    def test_full_workflow_stages_accept_partial_councils_and_preserve_the_warning(self):
+    def test_full_workflow_ignores_cleared_council_events_when_current_coverage_is_complete(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             data = root / "data"
             older = council("Energex", [("UNCHANGED", 32), ("CLEARED", 5)])
             manifest, features = self.run_poll(str(data), [("UNCHANGED", 32)], older)
-            self.assertEqual(manifest["provider_council_counts"]["energex"]["status"], "partial")
-            self.assertEqual(manifest["provider_council_counts"]["energex"]["unallocated_customers"], 0)
+            counts = manifest["provider_council_counts"]["energex"]
+            self.assertEqual(counts["status"], "ok")
+            self.assertEqual(counts["total_customers"], 32)
+            self.assertEqual(counts["verified_customer_coverage_pct"], 100.0)
+            self.assertEqual(manifest["council_allocation_status"]["Energex"]["obsolete_council_event_ids"], ["CLEARED"])
+            self.assertNotIn("Energex", manifest["provider_fetch_warnings"])
             with patch("sys.argv", ["write_provider_council_counts.py", "--manifest", str(data / "run_manifest.json")]), \
                  patch.object(writer, "collect_counts", side_effect=AssertionError("must keep the pipeline snapshot")), \
                  redirect_stdout(io.StringIO()):
@@ -113,10 +118,37 @@ class CurrentOutageAvailabilityTests(unittest.TestCase):
                  patch.object(health, "HEALTH_PATH", data / "provider_health_48h.csv"), redirect_stdout(io.StringIO()):
                 health.main()
             rows = pipeline.read_csv_rows(data / "provider_health_48h.csv")
-            self.assertEqual(next(row["status"] for row in rows if row["provider_name"] == "Energex"), "WARNING")
+            self.assertEqual(next(row["status"] for row in rows if row["provider_name"] == "Energex"), "OK")
             self.assertEqual(json.loads((data / "run_manifest.json").read_text()), manifest)
             with chdir(root), redirect_stdout(io.StringIO()):
                 runpy.run_path(str(Path(pipeline.__file__).with_name("fail_if_provider_failed.py")))
+
+    def test_runner_mismatch_refresh_improves_coverage_without_changing_map(self):
+        with tempfile.TemporaryDirectory() as directory:
+            original = council("Energex", [("UNCHANGED", 32), ("CLEARED", 5)], age=10)
+            fresh = council("Energex", [("UNCHANGED", 32), ("NEW", 9)], age=5)
+            from provider_snapshot_cache import remember, write_cache
+            cache = {}
+            remember(cache, "Energex", *original, NOW)
+            root = Path(directory)
+            write_cache(root / "candidates" / "provider-candidates.json", cache)
+            rows = mapped("Energex", [("UNCHANGED", 32), ("NEW", 9)])
+            def fetch(*args, map_metadata=None, **kwargs):
+                map_metadata.update(status="ok", source_url=MAP_URLS["Energex"], source_updated_utc=iso(NOW),
+                                    fetched_utc=iso(NOW), feature_count=len(rows))
+                return deepcopy(rows)
+            args = pipeline.build_arg_parser().parse_args(["--output-dir", str(root / "data"),
+                "--provider-snapshot-dir", str(root / "candidates"), "--skip-essential", "--skip-ergon"])
+            with patch.object(pipeline, "utc_now", return_value=NOW), \
+                 patch.object(pipeline, "fetch_energex", side_effect=fetch), \
+                 patch.object(pipeline, "fetch_energex_councils", return_value=fresh) as loader, \
+                 patch.object(pipeline, "assign_lgas"), redirect_stdout(io.StringIO()):
+                pipeline.run_pipeline(args)
+            manifest = json.loads((root / "data" / "run_manifest.json").read_text())
+            self.assertEqual(loader.call_count, 1)
+            self.assertEqual(manifest["provider_council_counts"]["energex"]["total_customers"], 41)
+            self.assertEqual(manifest["provider_council_counts"]["energex"]["verified_customer_coverage_pct"], 100.0)
+            self.assertNotIn("Energex", manifest["provider_fetch_warnings"])
 
     def test_blocked_primary_and_fallback_cannot_be_reported_as_zero_or_success(self):
         with tempfile.TemporaryDirectory() as directory:
