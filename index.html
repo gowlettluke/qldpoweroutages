@@ -1915,7 +1915,7 @@
           : value.status === "partial"
             ? value.matched_event_count === value.current_event_count
               ? `${name} council page is out of date; its allocations are matched to the current outages.`
-              : `${name} council breakdown incomplete: ${value.matched_event_count} of ${value.current_event_count} current outages matched. Other council figures use location estimates.`
+              : `${name} council breakdown incomplete: ${value.matched_event_count} of ${value.current_event_count} current outages matched.${Number.isFinite(value.verified_customer_coverage_pct) ? ` ${value.verified_customer_coverage_pct.toFixed(1)}% of affected customers have verified council allocations.` : ""} Other council figures use location estimates.`
             : `${name} council breakdown unavailable. Council figures use location estimates.`);
       const locations = Object.entries(manifest.provider_current_status || {})
         .filter(([name, value]) => value.status === "ok" && value.basis === "council" && manifest.provider_map_status?.[name]?.status === "error")

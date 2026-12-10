@@ -102,7 +102,8 @@ class RunnerSnapshotTests(unittest.TestCase):
         cached = batch()["Ergon"]
         records, meta = pipeline.attach_current_councils([], "au.qld.ergon", cached["events"], cached["metadata"])
         self.assertEqual(records, [])
-        self.assertEqual(meta["status"], "partial")
+        self.assertEqual(meta["status"], "provider")
+        self.assertEqual(meta["verified_customer_coverage_pct"], 100.0)
         self.assertEqual(meta["obsolete_council_event_ids"], ["CURRENT"])
 
     def test_newer_map_keeps_new_outages_and_customer_changes(self):
