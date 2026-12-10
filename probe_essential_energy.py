@@ -32,6 +32,20 @@ def kml(url):
         print("KML",root.tag,"placemarks",len(p),"last modified",r.headers.get("Last-Modified"),"sample",ET.tostring(p[0],encoding="unicode")[:600] if p else "",flush=True)
     except Exception as e:print("NOT KML",str(e),flush=True)
 def main():
+    for url in ("https://essentialenergy.com.au/api/outagedata/current", "https://www.essentialenergy.com.au/api/outagedata/current"):
+        response=get(url)
+        if response is None or not response.ok: continue
+        try:
+            data=response.json()
+            print("JSON",type(data).__name__,len(data),"headers", {k:response.headers.get(k) for k in ("Date","Age","Last-Modified","Cache-Control")},flush=True)
+            if isinstance(data,list):
+                from collections import Counter
+                print("FIELD KEYS",Counter(k for row in data if isinstance(row,dict) for k in row),flush=True)
+                print("TYPE STATUS",Counter((row.get("outageType"),row.get("status")) for row in data),flush=True)
+                for row in data[:3]+[row for row in data if any(isinstance(v,list) and v for v in row.values())][:2]:
+                    print("ROW",str(row)[:4500],flush=True)
+            else: print("OBJECT",str(data)[:3000],flush=True)
+        except Exception as exc: print("JSON error",str(exc),flush=True)
     urls=["https://www.essentialenergy.com.au/Assets/kmz/current.kml"+q for q in ("","?dFdLgoAP","?GTg3NudO")]
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(kml,urls))
