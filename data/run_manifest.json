@@ -1,33 +1,33 @@
 {
-  "generated_utc": "2026-12-10T12:31:07Z",
-  "generated_aest": "2026-12-10T22:31:07+10:00",
+  "generated_utc": "2026-12-10T12:46:34Z",
+  "generated_aest": "2026-12-10T22:46:34+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 25,
+  "current_outage_records": 23,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 25,
-  "current_records_after_outage_type_filter": 25,
+  "current_records_before_outage_type_filter": 23,
+  "current_records_after_outage_type_filter": 23,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 404 Client Error: Not Found for url: https://www.essentialenergy.com.au/Assets/kmz/current.kml?dFdLgoAP"
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Ergon": "Current outages available; council breakdown incomplete: 19 of 20 current outages matched. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Lockyer Valley Regional. Provider council counts are stale or future-dated"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-10T12:25:01Z",
-      "fetched_utc": "2026-12-10T12:31:09Z",
-      "feature_count": 5
+      "source_updated_utc": "2026-12-10T12:45:01Z",
+      "fetched_utc": "2026-12-10T12:46:34Z",
+      "feature_count": 3
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-10T12:25:01Z",
-      "fetched_utc": "2026-12-10T12:31:11Z",
+      "source_updated_utc": "2026-12-10T12:40:00Z",
+      "fetched_utc": "2026-12-10T12:46:36Z",
       "feature_count": 20
     }
   },
@@ -36,93 +36,58 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-10T12:25:01Z",
-      "fetched_utc": "2026-12-10T12:31:09Z",
-      "event_count": 5,
-      "total_customers": 209
+      "source_updated_utc": "2026-12-10T12:45:01Z",
+      "fetched_utc": "2026-12-10T12:46:34Z",
+      "event_count": 3,
+      "total_customers": 1623
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-10T12:25:01Z",
-      "fetched_utc": "2026-12-10T12:31:11Z",
+      "source_updated_utc": "2026-12-10T12:40:00Z",
+      "fetched_utc": "2026-12-10T12:46:36Z",
       "event_count": 20,
       "total_customers": 2617
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "provider",
-      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "10 December 2026 10:00 PM",
-      "source_updated_utc": "2026-12-10T12:00:02Z",
-      "published_customers": 209,
-      "event_count": 5,
-      "collection_runner": "Windows",
-      "collection_attempts": 1,
-      "fetched_utc": "2026-12-10T12:30:50Z",
-      "current_event_count": 5,
-      "matched_event_count": 5,
-      "current_customers": 209,
-      "matched_customers": 209
+      "status": "geometry_fallback",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Lockyer Valley Regional. Provider council counts are stale or future-dated"
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-10T12:10:01Z",
-      "published_customers": 1718,
-      "event_count": 19,
+      "source_updated_utc": "2026-12-10T12:25:01Z",
+      "published_customers": 2617,
+      "event_count": 20,
       "collection_runner": "Windows",
-      "collection_attempts": 1,
-      "fetched_utc": "2026-12-10T12:30:49Z",
+      "collection_attempts": 2,
+      "fetched_utc": "2026-12-10T12:45:58Z",
       "current_event_count": 20,
-      "matched_event_count": 19,
+      "matched_event_count": 20,
       "current_customers": 2617,
-      "matched_customers": 1718,
-      "allocation_source": "provider",
-      "unmatched_current_event_ids": [
-        "26MK8013"
-      ],
-      "obsolete_council_event_ids": []
+      "matched_customers": 2617
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-10T12:31:07Z",
+    "snapshot_utc": "2026-12-10T12:46:34Z",
     "energex": {
-      "status": "ok",
-      "fetched_utc": "2026-12-10T12:30:50Z",
-      "scope": "all_councils",
-      "outage_type": "unplanned",
-      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-10T12:00:02Z",
-      "retained": false,
-      "total_customers": 209,
-      "rows": [
-        {
-          "lga_name": "Lockyer Valley Regional",
-          "affected_customers": 16
-        },
-        {
-          "lga_name": "Logan City",
-          "affected_customers": 136
-        },
-        {
-          "lga_name": "Scenic Rim Regional",
-          "affected_customers": 57
-        }
-      ]
+      "status": "error",
+      "fetched_utc": "2026-12-10T12:46:44Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Lockyer Valley Regional. Provider council counts are stale or future-dated"
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-10T12:30:49Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-10T12:45:58Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-10T12:10:01Z",
+      "source_updated_utc": "2026-12-10T12:25:01Z",
       "retained": false,
-      "total_customers": 1718,
+      "total_customers": 2617,
       "rows": [
         {
           "lga_name": "Barcaldine Regional",
@@ -166,7 +131,11 @@
         },
         {
           "lga_name": "Isaac Regional",
-          "affected_customers": 44
+          "affected_customers": 95
+        },
+        {
+          "lga_name": "Mackay Regional",
+          "affected_customers": 848
         },
         {
           "lga_name": "Maranoa Regional",
@@ -192,27 +161,23 @@
           "lga_name": "Western Downs Regional",
           "affected_customers": 80
         }
-      ],
-      "current_total_customers": 2617,
-      "unallocated_customers": 899,
-      "matched_event_count": 19,
-      "current_event_count": 20
+      ]
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 5,
+  "current_energex_records": 3,
   "current_ergon_records": 20,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 5,
+  "current_energex_records_fetched": 3,
   "current_ergon_records_fetched": 20,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6108,
-  "lga_totals_rows_48h": 8446,
-  "lga_totals_latest_rows": 42,
-  "lga_cumulative_rows": 104,
+  "snapshot_rows_48h": 6111,
+  "lga_totals_rows_48h": 8452,
+  "lga_totals_latest_rows": 40,
+  "lga_cumulative_rows": 102,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
     "outage_snapshots_48h_csv": "data/outage_snapshots_48h.csv",
