@@ -96,6 +96,7 @@ ERGON_LAYER_URL = (
     "arcgis/rest/services/VwErgonOutages/FeatureServer/0"
 )
 
+ESSENTIAL_ENERGY_JSON_URL = "https://essentialenergy.com.au/api/outagedata/current"
 ESSENTIAL_ENERGY_KML_URL = "https://www.essentialenergy.com.au/Assets/kmz/current.kml?dFdLgoAP"
 ESSENTIAL_PROVIDER_CODE = "au.qld.essentialenergy"
 ESSENTIAL_PROVIDER_NAME = "Essential Energy"
@@ -1681,11 +1682,88 @@ def fetch_ergon_arcgis(timeout: int, chunk_size: int, where: str, debug: bool, u
     return dedupe_current_records(records)
 
 
+def parse_essential_json(payload: Any, source_url: str) -> List[OutageRecord]:
+    """Validate the current JSON API; never convert a malformed response to zero."""
+    if not isinstance(payload, list):
+        raise ValueError("Essential Energy current feed must be a JSON array")
+    records = []
+    seen = set()
+
+    def date_field(row, key, required=False):
+        value = row.get(key)
+        if value is None and not required:
+            return None
+        if not isinstance(value, str):
+            raise ValueError(f"Invalid Essential Energy {key}")
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            raise ValueError(f"Missing timezone in Essential Energy {key}")
+        return to_utc_iso(dt)
+
+    for row in payload:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid Essential Energy outage record")
+        event_id = row.get("incidentId")
+        if not isinstance(event_id, str) or not event_id.strip() or event_id in seen:
+            raise ValueError("Missing or duplicate Essential Energy incident ID")
+        seen.add(event_id)
+        outage_type = row.get("outageType")
+        if not isinstance(outage_type, str) or outage_type.lower() not in ("planned", "unplanned"):
+            raise ValueError("Unknown Essential Energy outage type")
+        outage_type = outage_type.lower()
+        if row.get("status") != "Current":
+            raise ValueError("Unexpected Essential Energy current-feed status")
+        customers = row.get("customersAffected")
+        if isinstance(customers, bool) or not isinstance(customers, int) or customers < 0:
+            raise ValueError("Invalid Essential Energy affected customer count")
+        coords = row.get("coordinates")
+        if not isinstance(coords, list) or not coords:
+            raise ValueError("Missing Essential Energy outage coordinates")
+        for pair in coords:
+            if (not isinstance(pair, list) or len(pair) != 2
+                    or any(isinstance(n, bool) or not isinstance(n, (int, float)) or not math.isfinite(n) for n in pair)
+                    or not -180 <= pair[0] <= 180 or not -90 <= pair[1] <= 90):
+                raise ValueError("Invalid Essential Energy longitude/latitude")
+        # The source provides a flat coordinate list. Only a closed ring is
+        # treated as a polygon; do not invent a boundary from unordered points.
+        if len(coords) == 1:
+            geom = {"type": "Point", "coordinates": coords[0]}
+        elif len(coords) >= 4 and coords[0] == coords[-1] and len({tuple(p) for p in coords}) >= 3:
+            geom = {"type": "Polygon", "coordinates": [coords]}
+        else:
+            geom = {"type": "MultiPoint", "coordinates": coords}
+        lon, lat = geometry_centroid(geom)
+        updated = date_field(row, "lastUpdated", required=True)
+        if parse_utc_iso(updated) > utc_now() + timedelta(minutes=5):
+            raise ValueError("Essential Energy event update is future-dated")
+        records.append(OutageRecord(
+            provider_code=ESSENTIAL_PROVIDER_CODE, provider_name=ESSENTIAL_PROVIDER_NAME,
+            outage_key=f"{ESSENTIAL_PROVIDER_CODE}|{outage_type}|{event_id}",
+            outage_id=event_id, outage_type=outage_type, status=row["status"],
+            reason=as_str(row.get("reason")), affected_customers=customers,
+            suburb=None, street_name=None, start_utc=date_field(row, "startTime"),
+            etr_utc=date_field(row, "estimatedRestoreTime"), centroid_lon=lon,
+            centroid_lat=lat, source_url=source_url, geometry=geom, raw=dict(row),
+            provider_data_as_of_utc=updated,
+        ))
+    return records
+
+
 def fetch_essential_energy(url: str, timeout: int, debug: bool, user_agent: str, timezone_name: str) -> List[OutageRecord]:
-    kml_text = http_get_text(url, timeout=timeout, user_agent=user_agent)
-    records = parse_essential_kml(kml_text, source_url=url, timezone_name=timezone_name)
+    # Explicit legacy KML overrides remain supported, but the default is the
+    # provider's replacement JSON API.
+    if urlparse(url).path.lower().endswith(".kml"):
+        records = parse_essential_kml(http_get_text(url, timeout=timeout, user_agent=user_agent),
+                                      source_url=url, timezone_name=timezone_name)
+    else:
+        response = requests.get(url, timeout=timeout,
+                                headers=browser_like_headers(url, user_agent, accept="application/json"))
+        response.raise_for_status()
+        if "json" not in response.headers.get("Content-Type", "").lower():
+            raise ValueError("Essential Energy did not return JSON")
+        records = parse_essential_json(response.json(), source_url=url)
     if debug:
-        print(f"[DEBUG] Essential Energy KML output_records={len(records)} from {url}", file=sys.stderr)
+        print(f"[DEBUG] Essential Energy output_records={len(records)} from {url}", file=sys.stderr)
     return records
 
 
@@ -3008,7 +3086,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
             "ergon_layer_url": ERGON_LAYER_URL,
             "energex_council_api_url": ENERGEX_TEXT_API,
             "ergon_council_text_url": ERGON_TEXT_URL,
-            "essential_energy_kml_url": args.essential_url,
+            "essential_energy_current_url": args.essential_url,
             "qld_lga_layer_url": QLD_LGA_LAYER_URL,
             "local_lga_boundary_file": str(lga_boundary_file) if lga_boundary_file else "",
         },
@@ -3035,7 +3113,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--timeout", type=int, default=60, help="HTTP timeout seconds. Default: 60")
     ap.add_argument("--ergon-chunk-size", type=int, default=250, help="ArcGIS objectId chunk size. Default: 250")
     ap.add_argument("--ergon-where", default="1=1", help="ArcGIS where clause for Ergon. Default: 1=1")
-    ap.add_argument("--essential-url", default=ESSENTIAL_ENERGY_KML_URL, help="Essential Energy current outage KML URL.")
+    ap.add_argument("--essential-url", default=ESSENTIAL_ENERGY_JSON_URL, help="Essential Energy current outage JSON API (legacy KML override supported).")
     ap.add_argument(
         "--essential-timezone",
         default="Australia/Sydney",
