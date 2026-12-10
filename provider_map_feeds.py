@@ -125,13 +125,16 @@ def validate_extract(provider, payload, now):
 
 def load_map_feed(provider, fetch=fetch_text, now=None):
     now = now or datetime.now(timezone.utc)
+    # Prefer the official public ArcGIS layer, which has been more reliable
+    # from hosted runners. Both sources must pass the same extract checks.
     try:
-        return validate_extract(provider, json.loads(fetch(MAP_URLS[provider])), now)
+        payload, _ = arcgis_extract(provider, fetch, now)
+        return validate_extract(provider, payload, now)
     except Exception as primary:
         try:
-            payload, _ = arcgis_extract(provider, fetch, now)
-            payload, updated = validate_extract(provider, payload, now)
+            payload, updated = validate_extract(provider, json.loads(fetch(MAP_URLS[provider])), now)
         except Exception as fallback:
-            raise ValueError(f"{provider} static extract: {primary}; verified official fallback: {fallback}") from fallback
+            raise ValueError(f"{provider} official ArcGIS layer: {primary}; static extract fallback: {fallback}") from fallback
+        payload["_source_url"] = MAP_URLS[provider]
         payload["_fallback_error"] = f"{type(primary).__name__}: {primary}"
         return payload, updated

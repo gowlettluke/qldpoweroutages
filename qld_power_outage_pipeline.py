@@ -1571,10 +1571,11 @@ def fetch_current_map(provider: str, debug: bool, map_metadata: Optional[Dict[st
         map_metadata.update(status="ok", source_url=source_url,
                             source_updated_utc=updated, fetched_utc=to_utc_iso(utc_now()),
                             feature_count=len(records))
+        map_metadata["fallback"] = bool(payload.get("_fallback_error"))
         if payload.get("_fallback_error"):
-            map_metadata.update(fallback=True, primary_error=payload["_fallback_error"])
+            map_metadata["primary_error"] = payload["_fallback_error"]
     if debug:
-        print(f"[DEBUG] {provider} current static map: {len(records)} events; publisher {updated}", file=sys.stderr)
+        print(f"[DEBUG] {provider} current map: {len(records)} events; publisher {updated}; source {source_url}", file=sys.stderr)
     return records
 
 
