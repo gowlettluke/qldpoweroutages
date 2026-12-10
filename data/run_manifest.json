@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-10T16:46:36Z",
-  "generated_aest": "2026-12-11T02:46:36+10:00",
+  "generated_utc": "2026-12-10T17:01:13Z",
+  "generated_aest": "2026-12-11T03:01:13+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 25,
@@ -16,35 +16,39 @@
   "provider_map_status": {
     "Energex": {
       "status": "ok",
-      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-10T16:45:01Z",
-      "fetched_utc": "2026-12-10T16:46:37Z",
-      "feature_count": 3
+      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-10T16:50:19Z",
+      "fetched_utc": "2026-12-10T17:01:14Z",
+      "feature_count": 3,
+      "fallback": true,
+      "primary_error": "RuntimeError: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-10T16:40:01Z",
-      "fetched_utc": "2026-12-10T16:46:39Z",
-      "feature_count": 22
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-10T16:41:26Z",
+      "fetched_utc": "2026-12-10T17:01:16Z",
+      "feature_count": 22,
+      "fallback": true,
+      "primary_error": "RuntimeError: Public provider returned HTTP 403"
     }
   },
   "provider_current_status": {
     "Energex": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-10T16:45:01Z",
-      "fetched_utc": "2026-12-10T16:46:37Z",
+      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-10T16:50:19Z",
+      "fetched_utc": "2026-12-10T17:01:14Z",
       "event_count": 3,
       "total_customers": 589
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-10T16:40:01Z",
-      "fetched_utc": "2026-12-10T16:46:39Z",
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-10T16:41:26Z",
+      "fetched_utc": "2026-12-10T17:01:16Z",
       "event_count": 22,
       "total_customers": 972
     }
@@ -57,9 +61,9 @@
       "source_updated_utc": "2026-12-10T16:30:02Z",
       "published_customers": 589,
       "event_count": 3,
-      "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-10T16:46:00Z",
+      "collection_runner": "macOS",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-10T17:00:55Z",
       "current_event_count": 3,
       "matched_event_count": 3,
       "current_customers": 589,
@@ -71,9 +75,9 @@
       "source_updated_utc": "2026-12-10T16:40:00Z",
       "published_customers": 972,
       "event_count": 22,
-      "collection_runner": "Windows",
-      "collection_attempts": 3,
-      "fetched_utc": "2026-12-10T16:46:30Z",
+      "collection_runner": "macOS",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-10T17:00:55Z",
       "current_event_count": 22,
       "matched_event_count": 22,
       "current_customers": 972,
@@ -82,10 +86,10 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-10T16:46:36Z",
+    "snapshot_utc": "2026-12-10T17:01:13Z",
     "energex": {
       "status": "ok",
-      "fetched_utc": "2026-12-10T16:46:00Z",
+      "fetched_utc": "2026-12-10T17:00:55Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
@@ -109,7 +113,7 @@
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-10T16:46:30Z",
+      "fetched_utc": "2026-12-10T17:00:55Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
@@ -206,8 +210,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6189,
-  "lga_totals_rows_48h": 8542,
+  "snapshot_rows_48h": 6190,
+  "lga_totals_rows_48h": 8540,
   "lga_totals_latest_rows": 44,
   "lga_cumulative_rows": 104,
   "outputs": {
