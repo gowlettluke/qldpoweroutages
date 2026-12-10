@@ -17,9 +17,9 @@ publishing jobs share a concurrency group. Freshness limits apply to every trigg
 ## Current outages and council detail availability
 
 Current Energex and Ergon event IDs, customer counts and timestamps come from
-complete, fresh official map extracts, with the verified public ArcGIS layers
-as fallback. Static responses that are stale or invalid also try that verified
-fallback. If both map sources fail, a validated text snapshot can supply customer
+the verified official public ArcGIS layers as primary sources, with complete,
+fresh official static GeoJSON extracts as fallback if the layer is unavailable,
+stale, incomplete or changes during collection. If both map sources fail, a validated text snapshot can supply customer
 counts, with missing map locations explicitly reported. If no source is valid,
 the provider remains a failure; access errors never become successful zeroes.
 
@@ -77,7 +77,12 @@ every optional runner being available.
 ## Current map geometry
 
 Current unplanned Energex and Ergon events, customer counts and geometry come directly from the providers'
-published extracts:
+official public ArcGIS layers (primary):
+
+- https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0
+- https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0
+
+Secondary static extracts (queried only if ArcGIS fails validation or access):
 
 - https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson
 - https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson
@@ -85,10 +90,10 @@ published extracts:
 Each extract must identify the correct provider and `Current` state, have a fresh
 `extracted` publisher timestamp, unique event IDs, valid geometry and known
 nonnegative customer counts. This validation applies to empty collections too.
-Stale or malformed extracts fail explicitly. If access to a static extract fails,
-the collector can use the provider's official public ArcGIS layer only after
-checking a fresh layer heartbeat, every expected event ID, complete query pages,
-and an unchanged publisher revision and event list throughout collection.
+Stale or malformed extracts fail explicitly. The primary ArcGIS layer is accepted
+only after checking a fresh layer heartbeat, every expected event ID, complete
+query pages, and an unchanged publisher revision and event list throughout
+collection. If any check fails, the static GeoJSON is independently validated.
 Blocked, stale or partial fallback data never becomes a successful empty result.
 The manifest records that fallback and its primary error, along with each
 map source's publisher/retrieval times and feature count in `provider_map_status`.

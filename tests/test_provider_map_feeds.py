@@ -28,14 +28,20 @@ def extract(provider="Energex", empty=False):
 
 class CurrentMapTests(unittest.TestCase):
     def load(self, payload, provider="Energex"):
-        return load_map_feed(provider, fetch=lambda _: json.dumps(payload), now=NOW)
+        def fetch(url):
+            if url != MAP_URLS[provider]:
+                raise RuntimeError("ArcGIS unavailable in static extract fixture")
+            return json.dumps(payload)
+        return load_map_feed(provider, fetch=fetch, now=NOW)
 
     def test_both_official_sources_have_current_valid_empty_and_nonempty_extracts(self):
         for provider in MAP_URLS:
             for empty in (True, False):
                 payload = extract(provider, empty)
                 feed, updated = self.load(payload, provider)
-                self.assertEqual(feed, payload)
+                self.assertEqual({k: v for k, v in feed.items() if not k.startswith("_")}, payload)
+                self.assertEqual(feed["_source_url"], MAP_URLS[provider])
+                self.assertIn("ArcGIS unavailable", feed["_fallback_error"])
                 self.assertEqual(updated, STAMP)
 
     def test_empty_extract_still_requires_fresh_publisher_time(self):
@@ -99,12 +105,12 @@ class CurrentMapTests(unittest.TestCase):
                 pipeline.fetch_energex(20, False, "test")
         legacy.assert_not_called()
 
-    def arcgis_fetch(self, empty=False, stale=False, missing=False, moving=False):
+    def arcgis_fetch(self, empty=False, stale=False, missing=False, moving=False, provider="Energex"):
         metadata_reads = 0
         def fetch(url):
             nonlocal metadata_reads
-            if url.startswith(MAP_URLS["Energex"]):
-                raise RuntimeError("Public static extract temporarily unavailable")
+            if url.startswith(MAP_URLS[provider]):
+                self.fail("Static map must not be requested when ArcGIS is healthy")
             query = parse_qs(urlsplit(url).query)
             if not urlsplit(url).path.endswith('/query'):
                 metadata_reads += 1
@@ -112,31 +118,51 @@ class CurrentMapTests(unittest.TestCase):
                 return json.dumps({"editingInfo": {"dataLastEditDate": epoch * 1000}})
             if 'returnIdsOnly' in query:
                 return json.dumps({"objectIds": [] if empty else [1], "objectIdFieldName": "OBJECTID"})
-            features = [] if empty or missing else deepcopy(extract()["features"])
+            features = [] if empty or missing else deepcopy(extract(provider)["features"])
             for feature in features:
                 feature["properties"]["OBJECTID"] = 1
             return json.dumps({"type": "FeatureCollection", "features": features})
         return fetch
 
-    def test_blocked_static_map_uses_only_a_verified_complete_official_fallback(self):
-        payload, updated = load_map_feed("Energex", self.arcgis_fetch(), NOW)
-        self.assertEqual(updated, STAMP)
-        self.assertEqual(payload["_source_url"], ARCGIS_URLS["Energex"])
-        self.assertIn("temporarily unavailable", payload["_fallback_error"])
-        self.assertEqual(len(payload["features"]), 1)
+    def test_healthy_arcgis_is_primary_and_never_requests_static_map(self):
+        for provider in MAP_URLS:
+            for empty in (False, True):
+                with self.subTest(provider=provider, empty=empty):
+                    calls = []
+                    official = self.arcgis_fetch(empty=empty, provider=provider)
+                    def fetch(url):
+                        calls.append(url)
+                        return official(url)
+                    payload, updated = load_map_feed(provider, fetch, NOW)
+                    self.assertEqual(updated, STAMP)
+                    self.assertEqual(payload["_source_url"], ARCGIS_URLS[provider])
+                    self.assertNotIn("_fallback_error", payload)
+                    self.assertEqual(len(payload["features"]), 0 if empty else 1)
+                    self.assertTrue(all(url.startswith(ARCGIS_URLS[provider]) for url in calls))
 
-    def test_stale_successful_static_response_can_use_a_fresh_verified_official_layer(self):
-        stale = extract()
-        stale["extracted"] = str(NOW.timestamp() - 3600)
-        official = self.arcgis_fetch()
+    def test_invalid_arcgis_uses_verified_static_fallback(self):
+        for provider in MAP_URLS:
+            for options in ({"stale": True}, {"missing": True}, {"moving": True}):
+                with self.subTest(provider=provider, options=options):
+                    official = self.arcgis_fetch(provider=provider, **options)
+                    calls = []
+                    def fetch(url):
+                        calls.append(url)
+                        return json.dumps(extract(provider)) if url == MAP_URLS[provider] else official(url)
+                    payload, updated = load_map_feed(provider, fetch, NOW)
+                    self.assertEqual(updated, STAMP)
+                    self.assertEqual(payload["_source_url"], MAP_URLS[provider])
+                    self.assertIn("_fallback_error", payload)
+                    self.assertTrue(calls[0].startswith(ARCGIS_URLS[provider]))
+                    self.assertEqual(calls[-1], MAP_URLS[provider])
+
+    def test_both_sources_unavailable_preserves_both_errors(self):
         def fetch(url):
-            return json.dumps(stale) if url == MAP_URLS["Energex"] else official(url)
-        payload, updated = load_map_feed("Energex", fetch, NOW)
-        self.assertEqual(updated, STAMP)
-        self.assertEqual(payload["_source_url"], ARCGIS_URLS["Energex"])
-        self.assertIn("stale", payload["_fallback_error"])
+            raise RuntimeError("Static HTTP 403" if url == MAP_URLS["Energex"] else "ArcGIS timeout")
+        with self.assertRaisesRegex(ValueError, "ArcGIS timeout.*Static HTTP 403"):
+            load_map_feed("Energex", fetch, NOW)
 
-    def test_official_fallback_validates_empty_feeds_and_rejects_stale_partial_or_moving_data(self):
+    def test_official_layer_validates_empty_feeds_and_rejects_stale_partial_or_moving_data(self):
         payload, updated = arcgis_extract("Energex", self.arcgis_fetch(empty=True), NOW)
         self.assertEqual(payload["features"], [])
         self.assertEqual(updated, STAMP)
