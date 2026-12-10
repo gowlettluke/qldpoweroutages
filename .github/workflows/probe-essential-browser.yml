@@ -1,0 +1,19 @@
+name: Inspect Essential Energy public tracker
+on:
+  push:
+    branches: [diagnostic/essential-energy-source]
+    paths: ['.github/workflows/probe-essential-browser.yml', 'probe_essential_browser.py']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright
+      - run: python -m playwright install chromium
+      - run: python -u probe_essential_browser.py
