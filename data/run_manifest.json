@@ -1,36 +1,35 @@
 {
-  "generated_utc": "2026-12-11T05:01:52Z",
-  "generated_aest": "2026-12-11T15:01:52+10:00",
+  "generated_utc": "2026-12-11T05:16:30Z",
+  "generated_aest": "2026-12-11T15:16:30+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 17,
+  "current_outage_records": 13,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 17,
-  "current_records_after_outage_type_filter": 17,
+  "current_records_before_outage_type_filter": 13,
+  "current_records_after_outage_type_filter": 13,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Logan City. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 13 of 14 current outages matched; 97.1% of affected customers have verified allocations. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T04:50:26Z",
-      "fetched_utc": "2026-12-11T05:01:52Z",
+      "source_updated_utc": "2026-12-11T05:10:26Z",
+      "fetched_utc": "2026-12-11T05:16:30Z",
       "feature_count": 3,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T05:01:26Z",
-      "fetched_utc": "2026-12-11T05:01:52Z",
-      "feature_count": 14,
+      "source_updated_utc": "2026-12-11T05:16:29Z",
+      "fetched_utc": "2026-12-11T05:16:31Z",
+      "feature_count": 10,
       "fallback": false
     }
   },
@@ -39,8 +38,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T04:50:26Z",
-      "fetched_utc": "2026-12-11T05:01:52Z",
+      "source_updated_utc": "2026-12-11T05:10:26Z",
+      "fetched_utc": "2026-12-11T05:16:30Z",
       "event_count": 3,
       "total_customers": 130
     },
@@ -48,67 +47,55 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T05:01:26Z",
-      "fetched_utc": "2026-12-11T05:01:52Z",
-      "event_count": 14,
-      "total_customers": 103
+      "source_updated_utc": "2026-12-11T05:16:29Z",
+      "fetched_utc": "2026-12-11T05:16:31Z",
+      "event_count": 10,
+      "total_customers": 42
     }
   },
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Logan City. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-11T04:40:00Z",
-      "published_customers": 201,
-      "event_count": 15,
+      "source_updated_utc": "2026-12-11T05:10:01Z",
+      "published_customers": 82,
+      "event_count": 11,
       "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-11T05:01:14Z",
-      "current_event_count": 14,
-      "matched_event_count": 13,
-      "current_customers": 103,
-      "matched_customers": 100,
-      "verified_customer_coverage_pct": 97.09,
-      "unmatched_current_event_ids": [
-        "26SW17570"
-      ],
+      "collection_attempts": 3,
+      "fetched_utc": "2026-12-11T05:16:27Z",
+      "current_event_count": 10,
+      "matched_event_count": 10,
+      "current_customers": 42,
+      "matched_customers": 42,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
       "obsolete_council_event_ids": [
-        "26NQ15380",
-        "26SW17289"
-      ],
-      "allocation_source": "provider"
+        "26SW17627"
+      ]
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-11T05:01:52Z",
+    "snapshot_utc": "2026-12-11T05:16:30Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-11T05:01:55Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Logan City. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-11T05:16:33Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-11T05:01:14Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-11T05:16:27Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-11T04:40:00Z",
+      "source_updated_utc": "2026-12-11T05:10:01Z",
       "retained": false,
-      "total_customers": 100,
+      "total_customers": 42,
       "rows": [
-        {
-          "lga_name": "Banana Shire",
-          "affected_customers": 1
-        },
-        {
-          "lga_name": "Barcaldine Regional",
-          "affected_customers": 17
-        },
         {
           "lga_name": "Blackall Tambo Regional",
           "affected_customers": 4
@@ -130,16 +117,8 @@
           "affected_customers": 3
         },
         {
-          "lga_name": "Isaac Regional",
-          "affected_customers": 2
-        },
-        {
           "lga_name": "McKinlay Shire",
           "affected_customers": 5
-        },
-        {
-          "lga_name": "North Burnett Regional",
-          "affected_customers": 1
         },
         {
           "lga_name": "Somerset Regional",
@@ -155,29 +134,25 @@
         },
         {
           "lga_name": "Western Downs Regional",
-          "affected_customers": 51
+          "affected_customers": 14
         }
       ],
-      "verified_customer_coverage_pct": 97.09,
-      "current_total_customers": 103,
-      "unallocated_customers": 3,
-      "matched_event_count": 13,
-      "current_event_count": 14
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
   "current_energex_records": 3,
-  "current_ergon_records": 14,
+  "current_ergon_records": 10,
   "current_essential_records_fetched": 0,
   "current_energex_records_fetched": 3,
-  "current_ergon_records_fetched": 14,
+  "current_ergon_records_fetched": 10,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6372,
-  "lga_totals_rows_48h": 8722,
-  "lga_totals_latest_rows": 32,
+  "snapshot_rows_48h": 6366,
+  "lga_totals_rows_48h": 8711,
+  "lga_totals_latest_rows": 24,
   "lga_cumulative_rows": 103,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
