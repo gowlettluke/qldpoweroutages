@@ -1,32 +1,34 @@
 {
-  "generated_utc": "2026-12-11T21:31:46Z",
-  "generated_aest": "2026-12-12T07:31:46+10:00",
+  "generated_utc": "2026-12-11T21:46:59Z",
+  "generated_aest": "2026-12-12T07:46:59+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 13,
+  "current_outage_records": 12,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 13,
-  "current_records_after_outage_type_filter": 13,
+  "current_records_before_outage_type_filter": 12,
+  "current_records_after_outage_type_filter": 12,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
-  "provider_fetch_warnings": {},
+  "provider_fetch_warnings": {
+    "Energex": "Update delayed; using verified provider data from 2026-12-11T21:15:02Z. Energex council allocations unavailable: Energex details changed during polling for Moreton Bay Regional"
+  },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T21:30:26Z",
-      "fetched_utc": "2026-12-11T21:31:46Z",
-      "feature_count": 1,
+      "source_updated_utc": "2026-12-11T21:40:23Z",
+      "fetched_utc": "2026-12-11T21:46:59Z",
+      "feature_count": 0,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-11T21:31:19Z",
-      "fetched_utc": "2026-12-11T21:31:47Z",
+      "fetched_utc": "2026-12-11T21:47:00Z",
       "feature_count": 12,
       "fallback": false
     }
@@ -36,24 +38,24 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T21:30:26Z",
-      "fetched_utc": "2026-12-11T21:31:46Z",
-      "event_count": 1,
-      "total_customers": 16
+      "source_updated_utc": "2026-12-11T21:40:23Z",
+      "fetched_utc": "2026-12-11T21:46:59Z",
+      "event_count": 0,
+      "total_customers": 0
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-11T21:31:19Z",
-      "fetched_utc": "2026-12-11T21:31:47Z",
+      "fetched_utc": "2026-12-11T21:47:00Z",
       "event_count": 12,
       "total_customers": 245
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "provider",
+      "status": "provider_cache",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
       "source_updated": "12 December 2026 7:15 AM",
       "source_updated_utc": "2026-12-11T21:15:02Z",
@@ -62,13 +64,16 @@
       "collection_runner": "Windows",
       "collection_attempts": 3,
       "fetched_utc": "2026-12-11T21:31:44Z",
-      "current_event_count": 1,
-      "matched_event_count": 1,
-      "current_customers": 16,
-      "matched_customers": 16,
+      "collection_error": "Energex council allocations unavailable: Energex details changed during polling for Moreton Bay Regional",
+      "current_event_count": 0,
+      "matched_event_count": 0,
+      "current_customers": 0,
+      "matched_customers": 0,
       "verified_customer_coverage_pct": 100.0,
       "unmatched_current_event_ids": [],
-      "obsolete_council_event_ids": []
+      "obsolete_council_event_ids": [
+        "INCD-1007135-g"
+      ]
     },
     "Ergon": {
       "status": "provider",
@@ -77,8 +82,8 @@
       "published_customers": 245,
       "event_count": 12,
       "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-11T21:31:11Z",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-11T21:45:47Z",
       "current_event_count": 12,
       "matched_event_count": 12,
       "current_customers": 245,
@@ -90,7 +95,7 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-11T21:31:46Z",
+    "snapshot_utc": "2026-12-11T21:46:59Z",
     "energex": {
       "status": "ok",
       "fetched_utc": "2026-12-11T21:31:44Z",
@@ -98,19 +103,14 @@
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
       "source_updated_utc": "2026-12-11T21:15:02Z",
-      "retained": false,
-      "total_customers": 16,
-      "rows": [
-        {
-          "lga_name": "Moreton Bay City",
-          "affected_customers": 16
-        }
-      ],
+      "retained": true,
+      "total_customers": 0,
+      "rows": [],
       "verified_customer_coverage_pct": 100.0
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-11T21:31:11Z",
+      "fetched_utc": "2026-12-11T21:45:47Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
@@ -171,18 +171,18 @@
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 1,
+  "current_energex_records": 0,
   "current_ergon_records": 12,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 1,
+  "current_energex_records_fetched": 0,
   "current_ergon_records_fetched": 12,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 4950,
-  "lga_totals_rows_48h": 7868,
-  "lga_totals_latest_rows": 26,
+  "snapshot_rows_48h": 4962,
+  "lga_totals_rows_48h": 7892,
+  "lga_totals_latest_rows": 24,
   "lga_cumulative_rows": 100,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
