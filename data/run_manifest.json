@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-11T05:16:30Z",
-  "generated_aest": "2026-12-11T15:16:30+10:00",
+  "generated_utc": "2026-12-11T05:31:40Z",
+  "generated_aest": "2026-12-11T15:31:40+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 13,
@@ -13,22 +13,23 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Logan City. Verified provider backup is older than 30 minutes",
+    "Ergon": "Update delayed; using verified provider data from 2026-12-11T05:10:01Z. Provider returned an older publisher snapshot"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-11T05:10:26Z",
-      "fetched_utc": "2026-12-11T05:16:30Z",
+      "fetched_utc": "2026-12-11T05:31:40Z",
       "feature_count": 3,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T05:16:29Z",
-      "fetched_utc": "2026-12-11T05:16:31Z",
+      "source_updated_utc": "2026-12-11T05:31:19Z",
+      "fetched_utc": "2026-12-11T05:31:41Z",
       "feature_count": 10,
       "fallback": false
     }
@@ -39,7 +40,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-11T05:10:26Z",
-      "fetched_utc": "2026-12-11T05:16:30Z",
+      "fetched_utc": "2026-12-11T05:31:40Z",
       "event_count": 3,
       "total_customers": 130
     },
@@ -47,8 +48,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T05:16:29Z",
-      "fetched_utc": "2026-12-11T05:16:31Z",
+      "source_updated_utc": "2026-12-11T05:31:19Z",
+      "fetched_utc": "2026-12-11T05:31:41Z",
       "event_count": 10,
       "total_customers": 42
     }
@@ -56,10 +57,10 @@
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Logan City. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "provider",
+      "status": "provider_cache",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-11T05:10:01Z",
       "published_customers": 82,
@@ -67,6 +68,7 @@
       "collection_runner": "Windows",
       "collection_attempts": 3,
       "fetched_utc": "2026-12-11T05:16:27Z",
+      "collection_error": "Provider returned an older publisher snapshot",
       "current_event_count": 10,
       "matched_event_count": 10,
       "current_customers": 42,
@@ -80,11 +82,11 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-11T05:16:30Z",
+    "snapshot_utc": "2026-12-11T05:31:40Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-11T05:16:33Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-11T05:31:44Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Logan City. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "ok",
@@ -93,7 +95,7 @@
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-11T05:10:01Z",
-      "retained": false,
+      "retained": true,
       "total_customers": 42,
       "rows": [
         {
@@ -150,8 +152,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6366,
-  "lga_totals_rows_48h": 8711,
+  "snapshot_rows_48h": 6360,
+  "lga_totals_rows_48h": 8698,
   "lga_totals_latest_rows": 24,
   "lga_cumulative_rows": 103,
   "outputs": {
