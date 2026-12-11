@@ -1,36 +1,35 @@
 {
-  "generated_utc": "2026-12-11T04:31:12Z",
-  "generated_aest": "2026-12-11T14:31:12+10:00",
+  "generated_utc": "2026-12-11T04:46:24Z",
+  "generated_aest": "2026-12-11T14:46:24+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 20,
+  "current_outage_records": 16,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 20,
-  "current_records_after_outage_type_filter": 20,
+  "current_records_before_outage_type_filter": 16,
+  "current_records_after_outage_type_filter": 16,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown incomplete: 3 of 4 current outages matched; 21.0% of affected customers have verified allocations. Remaining council figures use location estimates.",
-    "Ergon": "Current outages available; council breakdown incomplete: 13 of 16 current outages matched; 90.7% of affected customers have verified allocations. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Sunshine Coast. Provider council counts are stale or future-dated"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T04:30:28Z",
-      "fetched_utc": "2026-12-11T04:31:12Z",
-      "feature_count": 4,
+      "source_updated_utc": "2026-12-11T04:45:25Z",
+      "fetched_utc": "2026-12-11T04:46:25Z",
+      "feature_count": 3,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T04:31:12Z",
-      "fetched_utc": "2026-12-11T04:31:13Z",
-      "feature_count": 16,
+      "source_updated_utc": "2026-12-11T04:46:19Z",
+      "fetched_utc": "2026-12-11T04:46:25Z",
+      "feature_count": 13,
       "fallback": false
     }
   },
@@ -39,100 +38,70 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T04:30:28Z",
-      "fetched_utc": "2026-12-11T04:31:12Z",
-      "event_count": 4,
-      "total_customers": 138
+      "source_updated_utc": "2026-12-11T04:45:25Z",
+      "fetched_utc": "2026-12-11T04:46:25Z",
+      "event_count": 3,
+      "total_customers": 130
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-11T04:31:12Z",
-      "fetched_utc": "2026-12-11T04:31:13Z",
-      "event_count": 16,
-      "total_customers": 214
+      "source_updated_utc": "2026-12-11T04:46:19Z",
+      "fetched_utc": "2026-12-11T04:46:25Z",
+      "event_count": 13,
+      "total_customers": 100
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "partial",
-      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "11 December 2026 2:00 PM",
-      "source_updated_utc": "2026-12-11T04:00:02Z",
-      "published_customers": 29,
-      "event_count": 3,
-      "collection_runner": "macOS",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-11T04:30:57Z",
-      "current_event_count": 4,
-      "matched_event_count": 3,
-      "current_customers": 138,
-      "matched_customers": 29,
-      "verified_customer_coverage_pct": 21.01,
-      "unmatched_current_event_ids": [
-        "INCD-1006965-g"
-      ],
-      "obsolete_council_event_ids": [],
-      "allocation_source": "provider"
+      "status": "geometry_fallback",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Sunshine Coast. Provider council counts are stale or future-dated"
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-11T04:10:00Z",
-      "published_customers": 200,
-      "event_count": 14,
-      "collection_runner": "macOS",
+      "source_updated_utc": "2026-12-11T04:25:00Z",
+      "published_customers": 214,
+      "event_count": 16,
+      "collection_runner": "Windows",
       "collection_attempts": 1,
-      "fetched_utc": "2026-12-11T04:30:42Z",
-      "current_event_count": 16,
+      "fetched_utc": "2026-12-11T04:45:36Z",
+      "current_event_count": 13,
       "matched_event_count": 13,
-      "current_customers": 214,
-      "matched_customers": 194,
-      "verified_customer_coverage_pct": 90.65,
-      "unmatched_current_event_ids": [
-        "26NQ15287",
-        "26SW17642",
-        "26WB12662"
-      ],
-      "obsolete_council_event_ids": [],
-      "allocation_source": "provider"
+      "current_customers": 100,
+      "matched_customers": 100,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": [
+        "26NQ15380",
+        "26SW17289",
+        "26SW17642"
+      ]
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-11T04:31:12Z",
+    "snapshot_utc": "2026-12-11T04:46:24Z",
     "energex": {
-      "status": "partial",
-      "fetched_utc": "2026-12-11T04:30:57Z",
-      "scope": "matched_current_events",
-      "outage_type": "unplanned",
-      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-11T04:00:02Z",
-      "retained": false,
-      "total_customers": 29,
-      "rows": [
-        {
-          "lga_name": "Logan City",
-          "affected_customers": 29
-        }
-      ],
-      "verified_customer_coverage_pct": 21.01,
-      "current_total_customers": 138,
-      "unallocated_customers": 109,
-      "matched_event_count": 3,
-      "current_event_count": 4
+      "status": "error",
+      "fetched_utc": "2026-12-11T04:46:28Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Sunshine Coast. Provider council counts are stale or future-dated"
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-11T04:30:42Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-11T04:45:36Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-11T04:10:00Z",
+      "source_updated_utc": "2026-12-11T04:25:00Z",
       "retained": false,
-      "total_customers": 194,
+      "total_customers": 100,
       "rows": [
+        {
+          "lga_name": "Banana Shire",
+          "affected_customers": 1
+        },
         {
           "lga_name": "Barcaldine Regional",
           "affected_customers": 17
@@ -162,6 +131,14 @@
           "affected_customers": 2
         },
         {
+          "lga_name": "McKinlay Shire",
+          "affected_customers": 5
+        },
+        {
+          "lga_name": "North Burnett Regional",
+          "affected_customers": 1
+        },
+        {
           "lga_name": "Somerset Regional",
           "affected_customers": 1
         },
@@ -171,32 +148,28 @@
         },
         {
           "lga_name": "Townsville City",
-          "affected_customers": 102
+          "affected_customers": 6
         },
         {
           "lga_name": "Western Downs Regional",
-          "affected_customers": 56
+          "affected_customers": 51
         }
       ],
-      "verified_customer_coverage_pct": 90.65,
-      "current_total_customers": 214,
-      "unallocated_customers": 20,
-      "matched_event_count": 13,
-      "current_event_count": 16
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 4,
-  "current_ergon_records": 16,
+  "current_energex_records": 3,
+  "current_ergon_records": 13,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 4,
-  "current_ergon_records_fetched": 16,
+  "current_energex_records_fetched": 3,
+  "current_ergon_records_fetched": 13,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 6394,
-  "lga_totals_rows_48h": 8765,
+  "snapshot_rows_48h": 6391,
+  "lga_totals_rows_48h": 8760,
   "lga_totals_latest_rows": 32,
   "lga_cumulative_rows": 103,
   "outputs": {
