@@ -2,19 +2,44 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-11T03:45:46Z",
+      "fetched_utc": "2026-12-11T04:16:33Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "11 December 2026 1:30 PM",
-        "source_updated_utc": "2026-12-11T03:30:02Z",
-        "published_customers": 8,
-        "event_count": 1,
-        "collection_runner": "macOS",
-        "collection_attempts": 2,
-        "fetched_utc": "2026-12-11T03:45:46Z"
+        "source_updated": "11 December 2026 2:00 PM",
+        "source_updated_utc": "2026-12-11T04:00:02Z",
+        "published_customers": 29,
+        "event_count": 3
       },
       "events": [
+        {
+          "event_id": "INCD-1006886-g",
+          "allocations": [
+            {
+              "lga_name": "Logan City",
+              "lga_code": null,
+              "affected_customers": 2
+            }
+          ],
+          "details": {
+            "event": "INCD-1006886-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Logan City",
+            "postcode": "4133",
+            "suburb": "CHAMBERS FLAT",
+            "customersAffected": "2",
+            "restoreTime": "2026-12-11T14:30:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "SHEILS RD"
+            ]
+          },
+          "affected_customers": 2,
+          "suburb": "CHAMBERS FLAT",
+          "street_name": "SHEILS RD"
+        },
         {
           "event_id": "INCD-1006901-g",
           "allocations": [
@@ -26,15 +51,15 @@
           ],
           "details": {
             "event": "INCD-1006901-g",
-            "cause": "Emergency Repairs",
+            "cause": "Emergency repairs in-progress",
             "status": "Emergency Repairs",
             "council": "Logan City",
             "postcode": "4285",
             "suburb": "WOODHILL",
             "customersAffected": "8",
             "restoreTime": "2026-12-11T15:30:00+10:00",
-            "etrFlag": "UP",
-            "etrFlagBool": "N",
+            "etrFlag": "RB",
+            "etrFlagBool": "Y",
             "streets": [
               "MUNROE DR"
             ]
@@ -42,20 +67,49 @@
           "affected_customers": 8,
           "suburb": "WOODHILL",
           "street_name": "MUNROE DR"
+        },
+        {
+          "event_id": "INCD-1006927-g",
+          "allocations": [
+            {
+              "lga_name": "Logan City",
+              "lga_code": null,
+              "affected_customers": 19
+            }
+          ],
+          "details": {
+            "event": "INCD-1006927-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Logan City",
+            "postcode": "4125",
+            "suburb": "MUNRUBEN",
+            "customersAffected": "19",
+            "restoreTime": "2026-12-11T15:30:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "CROWSON LANE",
+              "STANLEY CT"
+            ]
+          },
+          "affected_customers": 19,
+          "suburb": "MUNRUBEN",
+          "street_name": "CROWSON LANE, STANLEY CT"
         }
       ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-11T04:01:19Z",
+      "fetched_utc": "2026-12-11T04:15:56Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-11T03:55:01Z",
-        "published_customers": 415,
-        "event_count": 16,
+        "source_updated_utc": "2026-12-11T04:10:00Z",
+        "published_customers": 200,
+        "event_count": 14,
         "collection_runner": "Windows",
         "collection_attempts": 2,
-        "fetched_utc": "2026-12-11T04:01:19Z"
+        "fetched_utc": "2026-12-11T04:15:56Z"
       },
       "events": [
         {
@@ -73,7 +127,7 @@
             "suburb": "ARAMAC",
             "type": "UNPLANNED",
             "startTime": "11/12/2026 09:00",
-            "restoreTime": "11/12/2026 14:00",
+            "restoreTime": "11/12/2026 15:00",
             "customersAffected": "2",
             "cause": "The loss of supply is to allow emergency maintenance of the electricity network.",
             "status": "Crews working on-site"
@@ -155,71 +209,27 @@
           "street_name": ""
         },
         {
-          "event_id": "26FN12243",
-          "allocations": [
-            {
-              "lga_name": "Etheridge Shire",
-              "lga_code": null,
-              "affected_customers": 170
-            },
-            {
-              "lga_name": "Flinders Shire",
-              "lga_code": null,
-              "affected_customers": 15
-            },
-            {
-              "lga_name": "Charters Towers Regional",
-              "lga_code": null,
-              "affected_customers": 5
-            },
-            {
-              "lga_name": "Mareeba Shire",
-              "lga_code": null,
-              "affected_customers": 5
-            }
-          ],
-          "details": {
-            "event": "26FN12243",
-            "council": "Charters Towers Regional Council",
-            "suburb": "EINASLEIGH",
-            "type": "UNPLANNED",
-            "startTime": "10/12/2026 18:53",
-            "restoreTime": "11/12/2026 18:00",
-            "customersAffected": "5",
-            "cause": "The loss of supply is due to fallen power lines.",
-            "status": "Crews working on-site"
-          },
-          "affected_customers": 195,
-          "suburb": "EINASLEIGH, FORSAYTH, FOSSILBROOK, GEORGETOWN, HUGHENDEN, MOUNT SURPRISE",
-          "street_name": ""
-        },
-        {
           "event_id": "26NQ15287",
           "allocations": [
             {
               "lga_name": "McKinlay Shire",
               "lga_code": null,
-              "affected_customers": 14
-            },
-            {
-              "lga_name": "Cloncurry Shire",
-              "lga_code": null,
-              "affected_customers": 4
+              "affected_customers": 6
             }
           ],
           "details": {
             "event": "26NQ15287",
-            "council": "Cloncurry Shire Council",
-            "suburb": "CLONCURRY, JULIA CREEK",
+            "council": "Mckinlay Shire Council",
+            "suburb": "CLONCURRY, JULIA CREEK, OORINDI",
             "type": "UNPLANNED",
             "startTime": "09/12/2026 19:57",
             "restoreTime": "Under Investigation",
-            "customersAffected": "4",
+            "customersAffected": "6",
             "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
             "status": "Work delayed - crews unable to continue"
           },
-          "affected_customers": 18,
-          "suburb": "CLONCURRY, JULIA CREEK, MCKINLAY, OORINDI",
+          "affected_customers": 6,
+          "suburb": "CLONCURRY, JULIA CREEK, OORINDI",
           "street_name": ""
         },
         {
@@ -364,30 +374,6 @@
           },
           "affected_customers": 11,
           "suburb": "TARA",
-          "street_name": ""
-        },
-        {
-          "event_id": "26SW17603",
-          "allocations": [
-            {
-              "lga_name": "Western Downs Regional",
-              "lga_code": null,
-              "affected_customers": 8
-            }
-          ],
-          "details": {
-            "event": "26SW17603",
-            "council": "Western Downs Regional Council",
-            "suburb": "KOGAN",
-            "type": "UNPLANNED",
-            "startTime": "11/12/2026 05:54",
-            "restoreTime": "Under Investigation",
-            "customersAffected": "8",
-            "cause": "The loss of supply is due to damage caused by storm activity.",
-            "status": "Crews working on-site"
-          },
-          "affected_customers": 8,
-          "suburb": "KOGAN",
           "street_name": ""
         },
         {
