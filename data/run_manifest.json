@@ -1,35 +1,34 @@
 {
-  "generated_utc": "2026-12-12T14:16:32Z",
-  "generated_aest": "2026-12-13T00:16:32+10:00",
+  "generated_utc": "2026-12-12T14:31:43Z",
+  "generated_aest": "2026-12-13T00:31:43+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 13,
+  "current_outage_records": 14,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 13,
-  "current_records_after_outage_type_filter": 13,
+  "current_records_before_outage_type_filter": 14,
+  "current_records_after_outage_type_filter": 14,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 10 of 11 current outages matched; 88.2% of affected customers have verified allocations. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-12T14:00:28Z",
-      "fetched_utc": "2026-12-12T14:16:33Z",
-      "feature_count": 2,
+      "source_updated_utc": "2026-12-12T14:15:35Z",
+      "fetched_utc": "2026-12-12T14:31:44Z",
+      "feature_count": 3,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-12T13:56:14Z",
-      "fetched_utc": "2026-12-12T14:16:33Z",
+      "source_updated_utc": "2026-12-12T14:06:37Z",
+      "fetched_utc": "2026-12-12T14:31:44Z",
       "feature_count": 11,
       "fallback": false
     }
@@ -39,17 +38,17 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-12T14:00:28Z",
-      "fetched_utc": "2026-12-12T14:16:33Z",
-      "event_count": 2,
-      "total_customers": 127
+      "source_updated_utc": "2026-12-12T14:15:35Z",
+      "fetched_utc": "2026-12-12T14:31:44Z",
+      "event_count": 3,
+      "total_customers": 1102
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-12T13:56:14Z",
-      "fetched_utc": "2026-12-12T14:16:33Z",
+      "source_updated_utc": "2026-12-12T14:06:37Z",
+      "fetched_utc": "2026-12-12T14:31:44Z",
       "event_count": 11,
       "total_customers": 254
     }
@@ -60,43 +59,40 @@
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-12T13:40:00Z",
-      "published_customers": 270,
+      "source_updated_utc": "2026-12-12T14:25:00Z",
+      "published_customers": 254,
       "event_count": 11,
       "collection_runner": "macOS",
       "collection_attempts": 3,
-      "fetched_utc": "2026-12-12T14:16:13Z",
+      "fetched_utc": "2026-12-12T14:31:24Z",
       "current_event_count": 11,
-      "matched_event_count": 10,
+      "matched_event_count": 11,
       "current_customers": 254,
-      "matched_customers": 224,
-      "verified_customer_coverage_pct": 88.19,
-      "unmatched_current_event_ids": [
-        "26SW17753"
-      ],
-      "obsolete_council_event_ids": [],
-      "allocation_source": "provider"
+      "matched_customers": 254,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": []
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-12T14:16:32Z",
+    "snapshot_utc": "2026-12-12T14:31:43Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-12T14:16:35Z",
+      "fetched_utc": "2026-12-12T14:31:46Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-12T14:16:13Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-12T14:31:24Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-12T13:40:00Z",
+      "source_updated_utc": "2026-12-12T14:25:00Z",
       "retained": false,
-      "total_customers": 224,
+      "total_customers": 254,
       "rows": [
         {
           "lga_name": "Balonne Shire",
@@ -124,7 +120,7 @@
         },
         {
           "lga_name": "Maranoa Regional",
-          "affected_customers": 6
+          "affected_customers": 36
         },
         {
           "lga_name": "Mount Isa City",
@@ -151,26 +147,22 @@
           "affected_customers": 1
         }
       ],
-      "verified_customer_coverage_pct": 88.19,
-      "current_total_customers": 254,
-      "unallocated_customers": 30,
-      "matched_event_count": 10,
-      "current_event_count": 11
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 2,
+  "current_energex_records": 3,
   "current_ergon_records": 11,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 2,
+  "current_energex_records_fetched": 3,
   "current_ergon_records_fetched": 11,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 3791,
-  "lga_totals_rows_48h": 6804,
-  "lga_totals_latest_rows": 30,
+  "snapshot_rows_48h": 3781,
+  "lga_totals_rows_48h": 6796,
+  "lga_totals_latest_rows": 32,
   "lga_cumulative_rows": 98,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
