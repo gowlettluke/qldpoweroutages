@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-12T23:31:39Z",
-  "generated_aest": "2026-12-13T09:31:39+10:00",
+  "generated_utc": "2026-12-12T23:46:27Z",
+  "generated_aest": "2026-12-13T09:46:27+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 14,
@@ -14,14 +14,14 @@
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
     "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 10 of 11 current outages matched; 98.4% of affected customers have verified allocations. Remaining council figures use location estimates.; Update delayed; using verified provider data from 2026-12-12T23:10:12Z. Public provider returned HTTP 403"
+    "Ergon": "Current outages available; council breakdown incomplete: 10 of 11 current outages matched; 57.5% of affected customers have verified allocations. Remaining council figures use location estimates."
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-12T23:30:31Z",
-      "fetched_utc": "2026-12-12T23:31:40Z",
+      "fetched_utc": "2026-12-12T23:46:27Z",
       "feature_count": 3,
       "fallback": false
     },
@@ -29,7 +29,7 @@
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-12T23:31:24Z",
-      "fetched_utc": "2026-12-12T23:31:40Z",
+      "fetched_utc": "2026-12-12T23:46:27Z",
       "feature_count": 11,
       "fallback": false
     }
@@ -40,7 +40,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-12T23:30:31Z",
-      "fetched_utc": "2026-12-12T23:31:40Z",
+      "fetched_utc": "2026-12-12T23:46:27Z",
       "event_count": 3,
       "total_customers": 77
     },
@@ -49,7 +49,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-12T23:31:24Z",
-      "fetched_utc": "2026-12-12T23:31:40Z",
+      "fetched_utc": "2026-12-12T23:46:27Z",
       "event_count": 11,
       "total_customers": 127
     }
@@ -62,42 +62,41 @@
     "Ergon": {
       "status": "partial",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-12T23:10:12Z",
-      "published_customers": 137,
-      "event_count": 11,
+      "source_updated_utc": "2026-12-12T23:40:18Z",
+      "published_customers": 73,
+      "event_count": 10,
       "collection_runner": "Windows",
       "collection_attempts": 2,
-      "fetched_utc": "2026-12-12T23:15:54Z",
-      "collection_error": "Public provider returned HTTP 403",
+      "fetched_utc": "2026-12-12T23:45:52Z",
       "current_event_count": 11,
       "matched_event_count": 10,
       "current_customers": 127,
-      "matched_customers": 125,
-      "verified_customer_coverage_pct": 98.43,
+      "matched_customers": 73,
+      "verified_customer_coverage_pct": 57.48,
       "unmatched_current_event_ids": [
-        "26FN12304"
+        "26NQ15413"
       ],
       "obsolete_council_event_ids": [],
-      "allocation_source": "provider_cache"
+      "allocation_source": "provider"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-12T23:31:39Z",
+    "snapshot_utc": "2026-12-12T23:46:27Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-12T23:31:42Z",
+      "fetched_utc": "2026-12-12T23:46:30Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "partial",
-      "fetched_utc": "2026-12-12T23:15:54Z",
+      "fetched_utc": "2026-12-12T23:45:52Z",
       "scope": "matched_current_events",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-12T23:10:12Z",
-      "retained": true,
-      "total_customers": 125,
+      "source_updated_utc": "2026-12-12T23:40:18Z",
+      "retained": false,
+      "total_customers": 73,
       "rows": [
         {
           "lga_name": "Balonne Shire",
@@ -116,6 +115,10 @@
           "affected_customers": 3
         },
         {
+          "lga_name": "Douglas Shire",
+          "affected_customers": 2
+        },
+        {
           "lga_name": "Fraser Coast Regional",
           "affected_customers": 3
         },
@@ -126,10 +129,6 @@
         {
           "lga_name": "Maranoa Regional",
           "affected_customers": 36
-        },
-        {
-          "lga_name": "Mount Isa City",
-          "affected_customers": 54
         },
         {
           "lga_name": "Somerset Regional",
@@ -148,9 +147,9 @@
           "affected_customers": 4
         }
       ],
-      "verified_customer_coverage_pct": 98.43,
+      "verified_customer_coverage_pct": 57.48,
       "current_total_customers": 127,
-      "unallocated_customers": 2,
+      "unallocated_customers": 54,
       "matched_event_count": 10,
       "current_event_count": 11
     }
@@ -165,8 +164,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 3362,
-  "lga_totals_rows_48h": 6147,
+  "snapshot_rows_48h": 3343,
+  "lga_totals_rows_48h": 6131,
   "lga_totals_latest_rows": 32,
   "lga_cumulative_rows": 98,
   "outputs": {
