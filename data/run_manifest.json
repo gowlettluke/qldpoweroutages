@@ -1,35 +1,34 @@
 {
-  "generated_utc": "2026-12-12T10:46:31Z",
-  "generated_aest": "2026-12-12T20:46:31+10:00",
+  "generated_utc": "2026-12-12T11:01:51Z",
+  "generated_aest": "2026-12-12T21:01:51+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 17,
+  "current_outage_records": 16,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 17,
-  "current_records_after_outage_type_filter": 17,
+  "current_records_before_outage_type_filter": 16,
+  "current_records_after_outage_type_filter": 16,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown unavailable. ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-12T10:45:40Z",
-      "fetched_utc": "2026-12-12T10:46:32Z",
-      "feature_count": 8,
+      "source_updated_utc": "2026-12-12T11:00:49Z",
+      "fetched_utc": "2026-12-12T11:01:52Z",
+      "feature_count": 7,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-12T10:36:37Z",
-      "fetched_utc": "2026-12-12T10:46:32Z",
+      "fetched_utc": "2026-12-12T11:01:52Z",
       "feature_count": 9,
       "fallback": false
     }
@@ -39,17 +38,17 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-12T10:45:40Z",
-      "fetched_utc": "2026-12-12T10:46:32Z",
-      "event_count": 8,
-      "total_customers": 340
+      "source_updated_utc": "2026-12-12T11:00:49Z",
+      "fetched_utc": "2026-12-12T11:01:52Z",
+      "event_count": 7,
+      "total_customers": 273
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-12T10:36:37Z",
-      "fetched_utc": "2026-12-12T10:46:32Z",
+      "fetched_utc": "2026-12-12T11:01:52Z",
       "event_count": 9,
       "total_customers": 130
     }
@@ -57,40 +56,109 @@
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "status": "provider",
+      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+      "source_updated_utc": "2026-12-12T10:40:00Z",
+      "published_customers": 130,
+      "event_count": 9,
+      "collection_runner": "macOS",
+      "collection_attempts": 3,
+      "fetched_utc": "2026-12-12T11:01:29Z",
+      "current_event_count": 9,
+      "matched_event_count": 9,
+      "current_customers": 130,
+      "matched_customers": 130,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": []
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-12T10:46:31Z",
+    "snapshot_utc": "2026-12-12T11:01:51Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-12T10:46:35Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-12T11:01:55Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "error",
-      "fetched_utc": "2026-12-12T10:46:35Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "status": "ok",
+      "fetched_utc": "2026-12-12T11:01:29Z",
+      "scope": "all_councils",
+      "outage_type": "unplanned",
+      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+      "source_updated_utc": "2026-12-12T10:40:00Z",
+      "retained": false,
+      "total_customers": 130,
+      "rows": [
+        {
+          "lga_name": "Balonne Shire",
+          "affected_customers": 48
+        },
+        {
+          "lga_name": "Bulloo Shire",
+          "affected_customers": 2
+        },
+        {
+          "lga_name": "Cassowary Coast Regional",
+          "affected_customers": 2
+        },
+        {
+          "lga_name": "Cloncurry Shire",
+          "affected_customers": 3
+        },
+        {
+          "lga_name": "Fraser Coast Regional",
+          "affected_customers": 3
+        },
+        {
+          "lga_name": "Goondiwindi Regional",
+          "affected_customers": 1
+        },
+        {
+          "lga_name": "Isaac Regional",
+          "affected_customers": 6
+        },
+        {
+          "lga_name": "Maranoa Regional",
+          "affected_customers": 6
+        },
+        {
+          "lga_name": "Mount Isa City",
+          "affected_customers": 54
+        },
+        {
+          "lga_name": "Somerset Regional",
+          "affected_customers": 1
+        },
+        {
+          "lga_name": "South Burnett Regional",
+          "affected_customers": 2
+        },
+        {
+          "lga_name": "Western Downs Regional",
+          "affected_customers": 2
+        }
+      ],
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 8,
+  "current_energex_records": 7,
   "current_ergon_records": 9,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 8,
+  "current_energex_records_fetched": 7,
   "current_ergon_records_fetched": 9,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 3883,
-  "lga_totals_rows_48h": 6951,
-  "lga_totals_latest_rows": 24,
+  "snapshot_rows_48h": 3856,
+  "lga_totals_rows_48h": 6899,
+  "lga_totals_latest_rows": 30,
   "lga_cumulative_rows": 96,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
