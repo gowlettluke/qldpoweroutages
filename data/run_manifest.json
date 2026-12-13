@@ -1,36 +1,36 @@
 {
-  "generated_utc": "2026-12-13T11:46:30Z",
-  "generated_aest": "2026-12-13T21:46:30+10:00",
+  "generated_utc": "2026-12-13T12:01:45Z",
+  "generated_aest": "2026-12-13T22:01:45+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 23,
+  "current_outage_records": 18,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 23,
-  "current_records_after_outage_type_filter": 23,
+  "current_records_before_outage_type_filter": 18,
+  "current_records_after_outage_type_filter": 18,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Update delayed; using verified provider data from 2026-12-13T11:25:00Z. Public provider returned HTTP 403"
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes",
+    "Ergon": "Current outages available; council breakdown unavailable. RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-13T11:25:31Z",
-      "fetched_utc": "2026-12-13T11:46:30Z",
-      "feature_count": 5,
+      "source_updated_utc": "2026-12-13T12:00:34Z",
+      "fetched_utc": "2026-12-13T12:01:46Z",
+      "feature_count": 2,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-13T11:31:20Z",
-      "fetched_utc": "2026-12-13T11:46:30Z",
-      "feature_count": 18,
+      "source_updated_utc": "2026-12-13T12:01:23Z",
+      "fetched_utc": "2026-12-13T12:01:47Z",
+      "feature_count": 16,
       "fallback": false
     }
   },
@@ -39,150 +39,58 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-13T11:25:31Z",
-      "fetched_utc": "2026-12-13T11:46:30Z",
-      "event_count": 5,
-      "total_customers": 5213
+      "source_updated_utc": "2026-12-13T12:00:34Z",
+      "fetched_utc": "2026-12-13T12:01:46Z",
+      "event_count": 2,
+      "total_customers": 1103
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-13T11:31:20Z",
-      "fetched_utc": "2026-12-13T11:46:30Z",
-      "event_count": 18,
-      "total_customers": 1506
+      "source_updated_utc": "2026-12-13T12:01:23Z",
+      "fetched_utc": "2026-12-13T12:01:47Z",
+      "event_count": 16,
+      "total_customers": 347
     }
   },
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "provider_cache",
-      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-13T11:25:00Z",
-      "published_customers": 1508,
-      "event_count": 19,
-      "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-13T11:31:01Z",
-      "collection_error": "Public provider returned HTTP 403",
-      "current_event_count": 18,
-      "matched_event_count": 18,
-      "current_customers": 1506,
-      "matched_customers": 1506,
-      "verified_customer_coverage_pct": 100.0,
-      "unmatched_current_event_ids": [],
-      "obsolete_council_event_ids": [
-        "26WB11855"
-      ]
+      "status": "geometry_fallback",
+      "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-13T11:46:30Z",
+    "snapshot_utc": "2026-12-13T12:01:45Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-13T11:46:33Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-13T12:01:49Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "ok",
-      "fetched_utc": "2026-12-13T11:31:01Z",
-      "scope": "all_councils",
-      "outage_type": "unplanned",
-      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-13T11:25:00Z",
-      "retained": true,
-      "total_customers": 1506,
-      "rows": [
-        {
-          "lga_name": "Balonne Shire",
-          "affected_customers": 17
-        },
-        {
-          "lga_name": "Banana Shire",
-          "affected_customers": 63
-        },
-        {
-          "lga_name": "Barcoo Shire",
-          "affected_customers": 2
-        },
-        {
-          "lga_name": "Bulloo Shire",
-          "affected_customers": 2
-        },
-        {
-          "lga_name": "Cairns Regional",
-          "affected_customers": 126
-        },
-        {
-          "lga_name": "Cassowary Coast Regional",
-          "affected_customers": 2
-        },
-        {
-          "lga_name": "Cloncurry Shire",
-          "affected_customers": 3
-        },
-        {
-          "lga_name": "Fraser Coast Regional",
-          "affected_customers": 3
-        },
-        {
-          "lga_name": "Isaac Regional",
-          "affected_customers": 2
-        },
-        {
-          "lga_name": "Mackay Regional",
-          "affected_customers": 9
-        },
-        {
-          "lga_name": "Mount Isa City",
-          "affected_customers": 4
-        },
-        {
-          "lga_name": "Paroo Shire",
-          "affected_customers": 21
-        },
-        {
-          "lga_name": "Quilpie Shire",
-          "affected_customers": 84
-        },
-        {
-          "lga_name": "Rockhampton Regional",
-          "affected_customers": 1059
-        },
-        {
-          "lga_name": "South Burnett Regional",
-          "affected_customers": 83
-        },
-        {
-          "lga_name": "Toowoomba Regional",
-          "affected_customers": 22
-        },
-        {
-          "lga_name": "Whitsunday Regional",
-          "affected_customers": 4
-        }
-      ],
-      "verified_customer_coverage_pct": 100.0
+      "status": "error",
+      "fetched_utc": "2026-12-13T12:01:49Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 5,
-  "current_ergon_records": 18,
+  "current_energex_records": 2,
+  "current_ergon_records": 16,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 5,
-  "current_ergon_records_fetched": 18,
+  "current_energex_records_fetched": 2,
+  "current_ergon_records_fetched": 16,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 3106,
-  "lga_totals_rows_48h": 5763,
-  "lga_totals_latest_rows": 40,
+  "snapshot_rows_48h": 3103,
+  "lga_totals_rows_48h": 5761,
+  "lga_totals_latest_rows": 32,
   "lga_cumulative_rows": 94,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
