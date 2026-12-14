@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-14T21:46:33Z",
-  "generated_aest": "2026-12-15T07:46:33+10:00",
+  "generated_utc": "2026-12-14T22:02:13Z",
+  "generated_aest": "2026-12-15T08:02:13+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 12,
@@ -13,23 +13,22 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 9 of 10 current outages matched; 74.6% of affected customers have verified allocations. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Ipswich City. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-14T21:40:28Z",
-      "fetched_utc": "2026-12-14T21:46:33Z",
+      "source_updated_utc": "2026-12-14T22:00:36Z",
+      "fetched_utc": "2026-12-14T22:02:14Z",
       "feature_count": 2,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-14T21:46:29Z",
-      "fetched_utc": "2026-12-14T21:46:34Z",
+      "source_updated_utc": "2026-12-14T22:01:34Z",
+      "fetched_utc": "2026-12-14T22:02:14Z",
       "feature_count": 10,
       "fallback": false
     }
@@ -39,8 +38,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-14T21:40:28Z",
-      "fetched_utc": "2026-12-14T21:46:33Z",
+      "source_updated_utc": "2026-12-14T22:00:36Z",
+      "fetched_utc": "2026-12-14T22:02:14Z",
       "event_count": 2,
       "total_customers": 60
     },
@@ -48,8 +47,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-14T21:46:29Z",
-      "fetched_utc": "2026-12-14T21:46:34Z",
+      "source_updated_utc": "2026-12-14T22:01:34Z",
+      "fetched_utc": "2026-12-14T22:02:14Z",
       "event_count": 10,
       "total_customers": 209
     }
@@ -57,48 +56,45 @@
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Ipswich City. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-14T21:25:00Z",
-      "published_customers": 158,
-      "event_count": 10,
-      "collection_runner": "macOS",
+      "source_updated_utc": "2026-12-14T21:40:01Z",
+      "published_customers": 211,
+      "event_count": 11,
+      "collection_runner": "Windows",
       "collection_attempts": 2,
-      "fetched_utc": "2026-12-14T21:45:46Z",
+      "fetched_utc": "2026-12-14T22:01:14Z",
       "current_event_count": 10,
-      "matched_event_count": 9,
+      "matched_event_count": 10,
       "current_customers": 209,
-      "matched_customers": 156,
-      "verified_customer_coverage_pct": 74.64,
-      "unmatched_current_event_ids": [
-        "26WB12760"
-      ],
+      "matched_customers": 209,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
       "obsolete_council_event_ids": [
         "26WB11855"
-      ],
-      "allocation_source": "provider"
+      ]
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-14T21:46:33Z",
+    "snapshot_utc": "2026-12-14T22:02:13Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-14T21:46:37Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-14T22:02:16Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Ipswich City. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-14T21:45:46Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-14T22:01:14Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-14T21:25:00Z",
+      "source_updated_utc": "2026-12-14T21:40:01Z",
       "retained": false,
-      "total_customers": 156,
+      "total_customers": 209,
       "rows": [
         {
           "lga_name": "Banana Shire",
@@ -111,6 +107,10 @@
         {
           "lga_name": "Bulloo Shire",
           "affected_customers": 11
+        },
+        {
+          "lga_name": "Bundaberg Regional",
+          "affected_customers": 53
         },
         {
           "lga_name": "Cassowary Coast Regional",
@@ -137,11 +137,7 @@
           "affected_customers": 5
         }
       ],
-      "verified_customer_coverage_pct": 74.64,
-      "current_total_customers": 209,
-      "unallocated_customers": 53,
-      "matched_event_count": 9,
-      "current_event_count": 10
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
@@ -154,10 +150,10 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2803,
-  "lga_totals_rows_48h": 5176,
+  "snapshot_rows_48h": 2785,
+  "lga_totals_rows_48h": 5142,
   "lga_totals_latest_rows": 24,
-  "lga_cumulative_rows": 105,
+  "lga_cumulative_rows": 103,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
     "outage_snapshots_48h_csv": "data/outage_snapshots_48h.csv",
