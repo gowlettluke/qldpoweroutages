@@ -2,30 +2,92 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-14T01:15:55Z",
+      "fetched_utc": "2026-12-14T01:31:06Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "14 December 2026 11:00 AM",
-        "source_updated_utc": "2026-12-14T01:00:02Z",
-        "published_customers": 0,
-        "event_count": 0,
+        "source_updated": "14 December 2026 11:15 AM",
+        "source_updated_utc": "2026-12-14T01:15:02Z",
+        "published_customers": 31,
+        "event_count": 1,
         "collection_runner": "Windows",
         "collection_attempts": 2,
-        "fetched_utc": "2026-12-14T01:15:55Z"
+        "fetched_utc": "2026-12-14T01:31:06Z"
       },
-      "events": []
+      "events": [
+        {
+          "event_id": "INCD-1007897-g",
+          "allocations": [
+            {
+              "lga_name": "Moreton Bay City",
+              "lga_code": null,
+              "affected_customers": 31
+            }
+          ],
+          "details": {
+            "event": "INCD-1007897-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Moreton Bay Regional",
+            "postcode": "4506",
+            "suburb": "MORAYFIELD",
+            "customersAffected": "31",
+            "restoreTime": "2026-12-14T14:00:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "BENJAMIN CT",
+              "GLENN ST"
+            ]
+          },
+          "affected_customers": 31,
+          "suburb": "MORAYFIELD",
+          "street_name": "BENJAMIN CT, GLENN ST"
+        }
+      ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-14T01:16:13Z",
+      "fetched_utc": "2026-12-14T01:30:50Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-14T01:00:00Z",
-        "published_customers": 417,
-        "event_count": 18
+        "source_updated_utc": "2026-12-14T01:25:01Z",
+        "published_customers": 411,
+        "event_count": 17,
+        "collection_runner": "Windows",
+        "collection_attempts": 1,
+        "fetched_utc": "2026-12-14T01:30:50Z"
       },
       "events": [
+        {
+          "event_id": "26CA15371",
+          "allocations": [
+            {
+              "lga_name": "Central Highlands Regional",
+              "lga_code": null,
+              "affected_customers": 3
+            },
+            {
+              "lga_name": "Isaac Regional",
+              "lga_code": null,
+              "affected_customers": 1
+            }
+          ],
+          "details": {
+            "event": "26CA15371",
+            "council": "Central Highlands Regional Council",
+            "suburb": "BLACKWATER",
+            "type": "UNPLANNED",
+            "startTime": "14/12/2026 11:00",
+            "restoreTime": "Under Investigation",
+            "customersAffected": "3",
+            "cause": "The loss of supply is to allow emergency maintenance of the electricity network.",
+            "status": "Crews working on-site"
+          },
+          "affected_customers": 4,
+          "suburb": "BLACKWATER, COMET",
+          "street_name": ""
+        },
         {
           "event_id": "26FN11899",
           "allocations": [
@@ -320,54 +382,6 @@
           "street_name": ""
         },
         {
-          "event_id": "26SW17823",
-          "allocations": [
-            {
-              "lga_name": "Balonne Shire",
-              "lga_code": null,
-              "affected_customers": 5
-            }
-          ],
-          "details": {
-            "event": "26SW17823",
-            "council": "Balonne Shire Council",
-            "suburb": "DIRRANBANDI, THALLON",
-            "type": "UNPLANNED",
-            "startTime": "13/12/2026 16:17",
-            "restoreTime": "14/12/2026 14:00",
-            "customersAffected": "5",
-            "cause": "The loss of supply is due to fallen power lines.",
-            "status": "Crews working on-site"
-          },
-          "affected_customers": 5,
-          "suburb": "DIRRANBANDI, THALLON",
-          "street_name": ""
-        },
-        {
-          "event_id": "26SW17830",
-          "allocations": [
-            {
-              "lga_name": "Balonne Shire",
-              "lga_code": null,
-              "affected_customers": 5
-            }
-          ],
-          "details": {
-            "event": "26SW17830",
-            "council": "Balonne Shire Council",
-            "suburb": "ST GEORGE",
-            "type": "UNPLANNED",
-            "startTime": "13/12/2026 16:36",
-            "restoreTime": "14/12/2026 16:00",
-            "customersAffected": "5",
-            "cause": "The loss of supply is due to damage caused by storm activity.",
-            "status": "Crews working on-site"
-          },
-          "affected_customers": 5,
-          "suburb": "ST GEORGE",
-          "street_name": ""
-        },
-        {
           "event_id": "26SW17843",
           "allocations": [
             {
@@ -408,8 +422,8 @@
             "startTime": "14/12/2026 10:32",
             "restoreTime": "Under Investigation",
             "customersAffected": "123",
-            "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
-            "status": "Outage reported"
+            "cause": "The loss of supply is due to damage requiring emergency repairs.",
+            "status": "Crews working on-site"
           },
           "affected_customers": 123,
           "suburb": "CONDAMINE, DOGWOOD CREEK, MILES",
