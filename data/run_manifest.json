@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-15T05:01:37Z",
-  "generated_aest": "2026-12-15T15:01:37+10:00",
+  "generated_utc": "2026-12-15T05:15:59Z",
+  "generated_aest": "2026-12-15T15:15:59+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 9,
@@ -13,24 +13,23 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown incomplete: 2 of 3 current outages matched; 70.2% of affected customers have verified allocations. Remaining council figures use location estimates.",
-    "Ergon": "Update delayed; using verified provider data from 2026-12-15T04:40:01Z. Provider returned an older publisher snapshot"
+    "Energex": "Current outages available; council breakdown incomplete: 3 of 4 current outages matched; 44.3% of affected customers have verified allocations. Remaining council figures use location estimates."
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-15T05:00:31Z",
-      "fetched_utc": "2026-12-15T05:01:38Z",
-      "feature_count": 3,
+      "source_updated_utc": "2026-12-15T05:15:25Z",
+      "fetched_utc": "2026-12-15T05:16:00Z",
+      "feature_count": 4,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-15T04:56:21Z",
-      "fetched_utc": "2026-12-15T05:01:38Z",
-      "feature_count": 6,
+      "source_updated_utc": "2026-12-15T05:11:16Z",
+      "fetched_utc": "2026-12-15T05:16:00Z",
+      "feature_count": 5,
       "fallback": false
     }
   },
@@ -39,110 +38,104 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-15T05:00:31Z",
-      "fetched_utc": "2026-12-15T05:01:38Z",
-      "event_count": 3,
-      "total_customers": 47
+      "source_updated_utc": "2026-12-15T05:15:25Z",
+      "fetched_utc": "2026-12-15T05:16:00Z",
+      "event_count": 4,
+      "total_customers": 106
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-15T04:56:21Z",
-      "fetched_utc": "2026-12-15T05:01:38Z",
-      "event_count": 6,
-      "total_customers": 34
+      "source_updated_utc": "2026-12-15T05:11:16Z",
+      "fetched_utc": "2026-12-15T05:16:00Z",
+      "event_count": 5,
+      "total_customers": 32
     }
   },
   "council_allocation_status": {
     "Energex": {
       "status": "partial",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "15 December 2026 2:45 PM",
-      "source_updated_utc": "2026-12-15T04:45:02Z",
-      "published_customers": 33,
-      "event_count": 2,
-      "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-15T05:01:23Z",
-      "current_event_count": 3,
-      "matched_event_count": 2,
-      "current_customers": 47,
-      "matched_customers": 33,
-      "verified_customer_coverage_pct": 70.21,
+      "source_updated": "15 December 2026 3:00 PM",
+      "source_updated_utc": "2026-12-15T05:00:02Z",
+      "published_customers": 47,
+      "event_count": 3,
+      "collection_runner": "macOS",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-15T05:15:28Z",
+      "current_event_count": 4,
+      "matched_event_count": 3,
+      "current_customers": 106,
+      "matched_customers": 47,
+      "verified_customer_coverage_pct": 44.34,
       "unmatched_current_event_ids": [
-        "INCD-1008257-g"
+        "INCD-1008371-g"
       ],
       "obsolete_council_event_ids": [],
       "allocation_source": "provider"
     },
     "Ergon": {
-      "status": "provider_cache",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-15T04:40:01Z",
-      "published_customers": 53,
-      "event_count": 8,
+      "source_updated_utc": "2026-12-15T05:10:00Z",
+      "published_customers": 34,
+      "event_count": 6,
       "collection_runner": "macOS",
-      "collection_attempts": 3,
-      "fetched_utc": "2026-12-15T04:46:17Z",
-      "collection_error": "Provider returned an older publisher snapshot",
-      "current_event_count": 6,
-      "matched_event_count": 6,
-      "current_customers": 34,
-      "matched_customers": 34,
+      "collection_attempts": 2,
+      "fetched_utc": "2026-12-15T05:15:44Z",
+      "current_event_count": 5,
+      "matched_event_count": 5,
+      "current_customers": 32,
+      "matched_customers": 32,
       "verified_customer_coverage_pct": 100.0,
       "unmatched_current_event_ids": [],
       "obsolete_council_event_ids": [
-        "26SW17921",
         "26WB11855"
       ]
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-15T05:01:37Z",
+    "snapshot_utc": "2026-12-15T05:15:59Z",
     "energex": {
       "status": "partial",
-      "fetched_utc": "2026-12-15T05:01:23Z",
+      "fetched_utc": "2026-12-15T05:15:28Z",
       "scope": "matched_current_events",
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-15T04:45:02Z",
+      "source_updated_utc": "2026-12-15T05:00:02Z",
       "retained": false,
-      "total_customers": 33,
+      "total_customers": 47,
       "rows": [
         {
           "lga_name": "Gold Coast City",
-          "affected_customers": 20
+          "affected_customers": 34
         },
         {
           "lga_name": "Sunshine Coast Regional",
           "affected_customers": 13
         }
       ],
-      "verified_customer_coverage_pct": 70.21,
-      "current_total_customers": 47,
-      "unallocated_customers": 14,
-      "matched_event_count": 2,
-      "current_event_count": 3
+      "verified_customer_coverage_pct": 44.34,
+      "current_total_customers": 106,
+      "unallocated_customers": 59,
+      "matched_event_count": 3,
+      "current_event_count": 4
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-15T04:46:17Z",
+      "fetched_utc": "2026-12-15T05:15:44Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-15T04:40:01Z",
-      "retained": true,
-      "total_customers": 34,
+      "source_updated_utc": "2026-12-15T05:10:00Z",
+      "retained": false,
+      "total_customers": 32,
       "rows": [
         {
           "lga_name": "Bulloo Shire",
           "affected_customers": 11
-        },
-        {
-          "lga_name": "Bundaberg Regional",
-          "affected_customers": 2
         },
         {
           "lga_name": "Cassowary Coast Regional",
@@ -165,17 +158,17 @@
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 3,
-  "current_ergon_records": 6,
+  "current_energex_records": 4,
+  "current_ergon_records": 5,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 3,
-  "current_ergon_records_fetched": 6,
+  "current_energex_records_fetched": 4,
+  "current_ergon_records_fetched": 5,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2724,
-  "lga_totals_rows_48h": 4982,
+  "snapshot_rows_48h": 2719,
+  "lga_totals_rows_48h": 4972,
   "lga_totals_latest_rows": 16,
   "lga_cumulative_rows": 105,
   "outputs": {
