@@ -2,14 +2,17 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-15T10:46:28Z",
+      "fetched_utc": "2026-12-15T11:01:32Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "15 December 2026 8:30 PM",
-        "source_updated_utc": "2026-12-15T10:30:02Z",
-        "published_customers": 54,
-        "event_count": 3
+        "source_updated": "15 December 2026 8:45 PM",
+        "source_updated_utc": "2026-12-15T10:45:02Z",
+        "published_customers": 116,
+        "event_count": 4,
+        "collection_runner": "macOS",
+        "collection_attempts": 3,
+        "fetched_utc": "2026-12-15T11:01:32Z"
       },
       "events": [
         {
@@ -99,20 +102,49 @@
           "affected_customers": 8,
           "suburb": "BELLI PARK",
           "street_name": "FLEETWOOD RD"
+        },
+        {
+          "event_id": "INCD-1008460-g",
+          "allocations": [
+            {
+              "lga_name": "Brisbane City",
+              "lga_code": null,
+              "affected_customers": 62
+            }
+          ],
+          "details": {
+            "event": "INCD-1008460-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Brisbane City",
+            "postcode": "4068",
+            "suburb": "TARINGA",
+            "customersAffected": "62",
+            "restoreTime": "2026-12-15T22:00:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "HARRYS RD",
+              "STANLEY TCE"
+            ]
+          },
+          "affected_customers": 62,
+          "suburb": "TARINGA",
+          "street_name": "HARRYS RD, STANLEY TCE"
         }
       ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-15T10:46:14Z",
+      "fetched_utc": "2026-12-15T11:01:11Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-15T10:40:01Z",
+        "source_updated_utc": "2026-12-15T10:55:01Z",
         "published_customers": 116,
         "event_count": 5,
-        "collection_runner": "macOS",
-        "collection_attempts": 3,
-        "fetched_utc": "2026-12-15T10:46:14Z"
+        "collection_runner": "Windows",
+        "collection_attempts": 2,
+        "fetched_utc": "2026-12-15T11:01:11Z"
       },
       "events": [
         {
@@ -181,7 +213,7 @@
             "restoreTime": "Under Investigation",
             "customersAffected": "73",
             "cause": "The loss of supply is due to damage requiring emergency repairs.",
-            "status": "Outage reported"
+            "status": "Crews working on-site"
           },
           "affected_customers": 73,
           "suburb": "DALBY",
@@ -207,7 +239,7 @@
             "suburb": "MOORE",
             "type": "UNPLANNED",
             "startTime": "24/11/2026 19:28",
-            "restoreTime": "15/12/2026 20:00",
+            "restoreTime": "16/12/2026 10:00",
             "customersAffected": "1",
             "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
             "status": "Crews working on-site"
