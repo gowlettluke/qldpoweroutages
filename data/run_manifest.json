@@ -1,34 +1,32 @@
 {
-  "generated_utc": "2026-12-15T12:46:26Z",
-  "generated_aest": "2026-12-15T22:46:26+10:00",
+  "generated_utc": "2026-12-15T13:01:51Z",
+  "generated_aest": "2026-12-15T23:01:51+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 15,
+  "current_outage_records": 14,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 15,
-  "current_records_after_outage_type_filter": 15,
+  "current_records_before_outage_type_filter": 14,
+  "current_records_after_outage_type_filter": 14,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
-  "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown incomplete: 8 of 11 current outages matched; 29.8% of affected customers have verified allocations. Remaining council figures use location estimates.; Update delayed; using verified provider data from 2026-12-15T12:15:02Z. Energex council allocations unavailable: Energex details changed during polling for Ipswich City"
-  },
+  "provider_fetch_warnings": {},
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-15T12:35:45Z",
-      "fetched_utc": "2026-12-15T12:46:27Z",
-      "feature_count": 11,
+      "source_updated_utc": "2026-12-15T13:00:37Z",
+      "fetched_utc": "2026-12-15T13:01:51Z",
+      "feature_count": 10,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-15T12:31:42Z",
-      "fetched_utc": "2026-12-15T12:46:27Z",
+      "fetched_utc": "2026-12-15T13:01:52Z",
       "feature_count": 4,
       "fallback": false
     }
@@ -38,47 +36,42 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-15T12:35:45Z",
-      "fetched_utc": "2026-12-15T12:46:27Z",
-      "event_count": 11,
-      "total_customers": 2026
+      "source_updated_utc": "2026-12-15T13:00:37Z",
+      "fetched_utc": "2026-12-15T13:01:51Z",
+      "event_count": 10,
+      "total_customers": 2024
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-15T12:31:42Z",
-      "fetched_utc": "2026-12-15T12:46:27Z",
+      "fetched_utc": "2026-12-15T13:01:52Z",
       "event_count": 4,
       "total_customers": 114
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "15 December 2026 10:15 PM",
-      "source_updated_utc": "2026-12-15T12:15:02Z",
-      "published_customers": 605,
-      "event_count": 9,
-      "collection_runner": "macOS",
+      "source_updated": "15 December 2026 10:45 PM",
+      "source_updated_utc": "2026-12-15T12:45:02Z",
+      "published_customers": 2027,
+      "event_count": 12,
+      "collection_runner": "Windows",
       "collection_attempts": 3,
-      "fetched_utc": "2026-12-15T12:31:27Z",
-      "collection_error": "Energex council allocations unavailable: Energex details changed during polling for Ipswich City",
-      "current_event_count": 11,
-      "matched_event_count": 8,
-      "current_customers": 2026,
-      "matched_customers": 604,
-      "verified_customer_coverage_pct": 29.81,
-      "unmatched_current_event_ids": [
-        "INCD-1008432-g",
-        "INCD-1008499-g",
-        "INCD-1008500-g"
-      ],
+      "fetched_utc": "2026-12-15T13:01:47Z",
+      "current_event_count": 10,
+      "matched_event_count": 10,
+      "current_customers": 2024,
+      "matched_customers": 2024,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
       "obsolete_council_event_ids": [
+        "INCD-1008432-g",
         "INCD-1008470-g"
-      ],
-      "allocation_source": "provider_cache"
+      ]
     },
     "Ergon": {
       "status": "provider",
@@ -86,9 +79,9 @@
       "source_updated_utc": "2026-12-15T12:40:35Z",
       "published_customers": 116,
       "event_count": 5,
-      "collection_runner": "macOS",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-15T12:45:48Z",
+      "collection_runner": "Windows",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-15T13:00:58Z",
       "current_event_count": 4,
       "matched_event_count": 4,
       "current_customers": 114,
@@ -102,20 +95,24 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-15T12:46:26Z",
+    "snapshot_utc": "2026-12-15T13:01:51Z",
     "energex": {
-      "status": "partial",
-      "fetched_utc": "2026-12-15T12:31:27Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-15T13:01:47Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-15T12:15:02Z",
-      "retained": true,
-      "total_customers": 604,
+      "source_updated_utc": "2026-12-15T12:45:02Z",
+      "retained": false,
+      "total_customers": 2024,
       "rows": [
         {
           "lga_name": "Brisbane City",
-          "affected_customers": 450
+          "affected_customers": 487
+        },
+        {
+          "lga_name": "Ipswich City",
+          "affected_customers": 1383
         },
         {
           "lga_name": "Moreton Bay City",
@@ -126,15 +123,11 @@
           "affected_customers": 121
         }
       ],
-      "verified_customer_coverage_pct": 29.81,
-      "current_total_customers": 2026,
-      "unallocated_customers": 1422,
-      "matched_event_count": 8,
-      "current_event_count": 11
+      "verified_customer_coverage_pct": 100.0
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-15T12:45:48Z",
+      "fetched_utc": "2026-12-15T13:00:58Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
@@ -163,17 +156,17 @@
     }
   },
   "legacy_council_snapshot_rows": 0,
-  "current_energex_records": 11,
+  "current_energex_records": 10,
   "current_ergon_records": 4,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 11,
+  "current_energex_records_fetched": 10,
   "current_ergon_records_fetched": 4,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2426,
-  "lga_totals_rows_48h": 4448,
+  "snapshot_rows_48h": 2408,
+  "lga_totals_rows_48h": 4404,
   "lga_totals_latest_rows": 16,
   "lga_cumulative_rows": 100,
   "outputs": {
