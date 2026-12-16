@@ -2,17 +2,17 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-16T05:31:08Z",
+      "fetched_utc": "2026-12-16T05:45:55Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "16 December 2026 3:00 PM",
-        "source_updated_utc": "2026-12-16T05:00:02Z",
-        "published_customers": 280,
-        "event_count": 3,
-        "collection_runner": "macOS",
-        "collection_attempts": 1,
-        "fetched_utc": "2026-12-16T05:31:08Z"
+        "source_updated": "16 December 2026 3:30 PM",
+        "source_updated_utc": "2026-12-16T05:30:02Z",
+        "published_customers": 283,
+        "event_count": 4,
+        "collection_runner": "Windows",
+        "collection_attempts": 2,
+        "fetched_utc": "2026-12-16T05:45:55Z"
       },
       "events": [
         {
@@ -101,22 +101,74 @@
           "affected_customers": 120,
           "suburb": "VIRGINIA, WAVELL HEIGHTS",
           "street_name": "BEEBY ST, BENEDICT ST, BURREN ST, GERALDINE ST, HAMILTON RD, MADDOCKS ST, PEDLEY ST, VICTORY ST"
+        },
+        {
+          "event_id": "INCD-1008736-g",
+          "allocations": [
+            {
+              "lga_name": "Ipswich City",
+              "lga_code": null,
+              "affected_customers": 3
+            }
+          ],
+          "details": {
+            "event": "INCD-1008736-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Ipswich City",
+            "postcode": "4340",
+            "suburb": "CALVERT",
+            "customersAffected": "2",
+            "restoreTime": "2026-12-16T18:00:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "GRANTS RD"
+            ]
+          },
+          "affected_customers": 3,
+          "suburb": "CALVERT, LOWER MOUNT WALKER",
+          "street_name": "GRANTS RD"
         }
       ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-16T05:31:08Z",
+      "fetched_utc": "2026-12-16T05:45:54Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-16T05:10:00Z",
-        "published_customers": 82,
-        "event_count": 5,
-        "collection_runner": "macOS",
-        "collection_attempts": 1,
-        "fetched_utc": "2026-12-16T05:31:08Z"
+        "source_updated_utc": "2026-12-16T05:40:01Z",
+        "published_customers": 306,
+        "event_count": 6,
+        "collection_runner": "Windows",
+        "collection_attempts": 2,
+        "fetched_utc": "2026-12-16T05:45:54Z"
       },
       "events": [
+        {
+          "event_id": "26CA15524",
+          "allocations": [
+            {
+              "lga_name": "Barcaldine Regional",
+              "lga_code": null,
+              "affected_customers": 11
+            }
+          ],
+          "details": {
+            "event": "26CA15524",
+            "council": "Barcaldine Regional Council",
+            "suburb": "ALPHA",
+            "type": "UNPLANNED",
+            "startTime": "16/12/2026 15:11",
+            "restoreTime": "Under Investigation",
+            "customersAffected": "11",
+            "cause": "The loss of supply is to allow emergency maintenance of the electricity network.",
+            "status": "Crews working on-site"
+          },
+          "affected_customers": 11,
+          "suburb": "ALPHA",
+          "street_name": ""
+        },
         {
           "event_id": "26FN11899",
           "allocations": [
@@ -190,6 +242,30 @@
           "street_name": ""
         },
         {
+          "event_id": "26SW18015",
+          "allocations": [
+            {
+              "lga_name": "Bulloo Shire",
+              "lga_code": null,
+              "affected_customers": 215
+            }
+          ],
+          "details": {
+            "event": "26SW18015",
+            "council": "Bulloo Shire Council",
+            "suburb": "CUNNAMULLA, HUNGERFORD, THARGOMINDAH",
+            "type": "UNPLANNED",
+            "startTime": "16/12/2026 15:14",
+            "restoreTime": "16/12/2026 16:00",
+            "customersAffected": "215",
+            "cause": "The loss of supply is to allow emergency maintenance of the electricity network.",
+            "status": "Crews working on-site"
+          },
+          "affected_customers": 215,
+          "suburb": "CUNNAMULLA, HUNGERFORD, THARGOMINDAH",
+          "street_name": ""
+        },
+        {
           "event_id": "26SW18031",
           "allocations": [
             {
@@ -207,39 +283,10 @@
             "restoreTime": "Under Investigation",
             "customersAffected": "23",
             "cause": "The loss of supply is due to damage caused by external influences, such as birds or animals.",
-            "status": "Outage reported"
+            "status": "Crews on route"
           },
           "affected_customers": 23,
           "suburb": "TORRINGTON",
-          "street_name": ""
-        },
-        {
-          "event_id": "26WB11855",
-          "allocations": [
-            {
-              "lga_name": "Somerset Regional",
-              "lga_code": null,
-              "affected_customers": 1
-            },
-            {
-              "lga_name": "South Burnett Regional",
-              "lga_code": null,
-              "affected_customers": 1
-            }
-          ],
-          "details": {
-            "event": "26WB11855",
-            "council": "Somerset Regional Council",
-            "suburb": "MOORE",
-            "type": "UNPLANNED",
-            "startTime": "24/11/2026 19:28",
-            "restoreTime": "16/12/2026 18:00",
-            "customersAffected": "1",
-            "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
-            "status": "Crews working on-site"
-          },
-          "affected_customers": 2,
-          "suburb": "BENARKIN, MOORE",
           "street_name": ""
         }
       ]
