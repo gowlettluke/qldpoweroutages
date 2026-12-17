@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2026-12-17T22:37:27Z",
-  "generated_aest": "2026-12-18T08:37:27+10:00",
+  "generated_utc": "2026-12-17T22:46:29Z",
+  "generated_aest": "2026-12-18T08:46:29+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 5,
+  "current_outage_records": 6,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 5,
-  "current_records_after_outage_type_filter": 5,
+  "current_records_before_outage_type_filter": 6,
+  "current_records_after_outage_type_filter": 6,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
@@ -19,17 +19,17 @@
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-17T22:30:19Z",
-      "fetched_utc": "2026-12-17T22:37:28Z",
+      "source_updated_utc": "2026-12-17T22:45:17Z",
+      "fetched_utc": "2026-12-17T22:46:30Z",
       "feature_count": 1,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-17T22:36:00Z",
-      "fetched_utc": "2026-12-17T22:37:29Z",
-      "feature_count": 4,
+      "source_updated_utc": "2026-12-17T22:45:53Z",
+      "fetched_utc": "2026-12-17T22:46:30Z",
+      "feature_count": 5,
       "fallback": false
     }
   },
@@ -38,8 +38,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-17T22:30:19Z",
-      "fetched_utc": "2026-12-17T22:37:28Z",
+      "source_updated_utc": "2026-12-17T22:45:17Z",
+      "fetched_utc": "2026-12-17T22:46:30Z",
       "event_count": 1,
       "total_customers": 2
     },
@@ -47,10 +47,10 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-17T22:36:00Z",
-      "fetched_utc": "2026-12-17T22:37:29Z",
-      "event_count": 4,
-      "total_customers": 121
+      "source_updated_utc": "2026-12-17T22:45:53Z",
+      "fetched_utc": "2026-12-17T22:46:30Z",
+      "event_count": 5,
+      "total_customers": 123
     }
   },
   "council_allocation_status": {
@@ -79,16 +79,16 @@
     "Ergon": {
       "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-17T22:25:00Z",
-      "published_customers": 121,
-      "event_count": 4,
+      "source_updated_utc": "2026-12-17T22:40:01Z",
+      "published_customers": 123,
+      "event_count": 5,
       "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-17T22:36:12Z",
-      "current_event_count": 4,
-      "matched_event_count": 4,
-      "current_customers": 121,
-      "matched_customers": 121,
+      "collection_attempts": 3,
+      "fetched_utc": "2026-12-17T22:46:22Z",
+      "current_event_count": 5,
+      "matched_event_count": 5,
+      "current_customers": 123,
+      "matched_customers": 123,
       "verified_customer_coverage_pct": 100.0,
       "unmatched_current_event_ids": [],
       "obsolete_council_event_ids": []
@@ -96,7 +96,7 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-17T22:37:27Z",
+    "snapshot_utc": "2026-12-17T22:46:29Z",
     "energex": {
       "status": "partial",
       "fetched_utc": "2026-12-17T22:30:53Z",
@@ -115,13 +115,13 @@
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-17T22:36:12Z",
+      "fetched_utc": "2026-12-17T22:46:22Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-17T22:25:00Z",
+      "source_updated_utc": "2026-12-17T22:40:01Z",
       "retained": false,
-      "total_customers": 121,
+      "total_customers": 123,
       "rows": [
         {
           "lga_name": "Cassowary Coast Regional",
@@ -130,6 +130,10 @@
         {
           "lga_name": "Charters Towers Regional",
           "affected_customers": 7
+        },
+        {
+          "lga_name": "Maranoa Regional",
+          "affected_customers": 2
         },
         {
           "lga_name": "Quilpie Shire",
@@ -145,17 +149,17 @@
   },
   "legacy_council_snapshot_rows": 0,
   "current_energex_records": 1,
-  "current_ergon_records": 4,
+  "current_ergon_records": 5,
   "current_essential_records_fetched": 0,
   "current_energex_records_fetched": 1,
-  "current_ergon_records_fetched": 4,
+  "current_ergon_records_fetched": 5,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 1747,
-  "lga_totals_rows_48h": 2924,
-  "lga_totals_latest_rows": 10,
+  "snapshot_rows_48h": 1745,
+  "lga_totals_rows_48h": 2918,
+  "lga_totals_latest_rows": 12,
   "lga_cumulative_rows": 72,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
