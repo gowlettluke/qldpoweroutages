@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-17T16:47:01Z",
-  "generated_aest": "2026-12-18T02:47:01+10:00",
+  "generated_utc": "2026-12-17T17:01:12Z",
+  "generated_aest": "2026-12-18T03:01:12+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 5,
@@ -12,16 +12,13 @@
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
-  "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Redland City. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 4 of 5 current outages matched; 63.6% of affected customers have verified allocations. Remaining council figures use location estimates."
-  },
+  "provider_fetch_warnings": {},
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-17T16:25:14Z",
-      "fetched_utc": "2026-12-17T16:47:01Z",
+      "fetched_utc": "2026-12-17T17:01:13Z",
       "feature_count": 0,
       "fallback": false
     },
@@ -29,7 +26,7 @@
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-17T16:46:03Z",
-      "fetched_utc": "2026-12-17T16:47:02Z",
+      "fetched_utc": "2026-12-17T17:01:13Z",
       "feature_count": 5,
       "fallback": false
     }
@@ -40,7 +37,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-17T16:25:14Z",
-      "fetched_utc": "2026-12-17T16:47:01Z",
+      "fetched_utc": "2026-12-17T17:01:13Z",
       "event_count": 0,
       "total_customers": 0
     },
@@ -49,52 +46,72 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-17T16:46:03Z",
-      "fetched_utc": "2026-12-17T16:47:02Z",
+      "fetched_utc": "2026-12-17T17:01:13Z",
       "event_count": 5,
       "total_customers": 187
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Redland City. Verified provider backup is older than 30 minutes"
+      "status": "provider",
+      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
+      "source_updated": "18 December 2026 2:45 AM",
+      "source_updated_utc": "2026-12-17T16:45:02Z",
+      "published_customers": 0,
+      "event_count": 0,
+      "collection_runner": "Windows",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-17T17:00:57Z",
+      "current_event_count": 0,
+      "matched_event_count": 0,
+      "current_customers": 0,
+      "matched_customers": 0,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": []
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-17T16:25:00Z",
-      "published_customers": 119,
-      "event_count": 4,
-      "fetched_utc": "2026-12-17T16:47:04Z",
+      "source_updated_utc": "2026-12-17T16:45:01Z",
+      "published_customers": 187,
+      "event_count": 5,
+      "collection_runner": "Windows",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-17T17:00:56Z",
       "current_event_count": 5,
-      "matched_event_count": 4,
+      "matched_event_count": 5,
       "current_customers": 187,
-      "matched_customers": 119,
-      "verified_customer_coverage_pct": 63.64,
-      "unmatched_current_event_ids": [
-        "26NQ15659"
-      ],
-      "obsolete_council_event_ids": [],
-      "allocation_source": "provider"
+      "matched_customers": 187,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": []
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-17T16:47:01Z",
+    "snapshot_utc": "2026-12-17T17:01:12Z",
     "energex": {
-      "status": "error",
-      "fetched_utc": "2026-12-17T16:47:05Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Redland City. Verified provider backup is older than 30 minutes"
+      "status": "ok",
+      "fetched_utc": "2026-12-17T17:00:57Z",
+      "scope": "all_councils",
+      "outage_type": "unplanned",
+      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
+      "source_updated_utc": "2026-12-17T16:45:02Z",
+      "retained": false,
+      "total_customers": 0,
+      "rows": [],
+      "verified_customer_coverage_pct": 100.0
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-17T16:47:04Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-17T17:00:56Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-17T16:25:00Z",
+      "source_updated_utc": "2026-12-17T16:45:01Z",
       "retained": false,
-      "total_customers": 119,
+      "total_customers": 187,
       "rows": [
         {
           "lga_name": "Cassowary Coast Regional",
@@ -111,13 +128,13 @@
         {
           "lga_name": "South Burnett Regional",
           "affected_customers": 6
+        },
+        {
+          "lga_name": "Townsville City",
+          "affected_customers": 68
         }
       ],
-      "verified_customer_coverage_pct": 63.64,
-      "current_total_customers": 187,
-      "unallocated_customers": 68,
-      "matched_event_count": 4,
-      "current_event_count": 5
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
@@ -130,8 +147,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 1772,
-  "lga_totals_rows_48h": 2990,
+  "snapshot_rows_48h": 1769,
+  "lga_totals_rows_48h": 2986,
   "lga_totals_latest_rows": 10,
   "lga_cumulative_rows": 77,
   "outputs": {
