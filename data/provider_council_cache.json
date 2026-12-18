@@ -2,14 +2,17 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-18T03:16:35Z",
+      "fetched_utc": "2026-12-18T03:31:35Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "18 December 2026 12:45 PM",
-        "source_updated_utc": "2026-12-18T02:45:02Z",
-        "published_customers": 36,
-        "event_count": 2
+        "source_updated": "18 December 2026 1:15 PM",
+        "source_updated_utc": "2026-12-18T03:15:02Z",
+        "published_customers": 1158,
+        "event_count": 3,
+        "collection_runner": "Windows",
+        "collection_attempts": 3,
+        "fetched_utc": "2026-12-18T03:31:35Z"
       },
       "events": [
         {
@@ -69,20 +72,91 @@
           "affected_customers": 33,
           "suburb": "BROADBEACH WATERS",
           "street_name": "HOY ST, NAMATJIRA CT"
+        },
+        {
+          "event_id": "INCD-1009585-g",
+          "allocations": [
+            {
+              "lga_name": "Gold Coast City",
+              "lga_code": null,
+              "affected_customers": 1122
+            }
+          ],
+          "details": {
+            "event": "INCD-1009585-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Gold Coast City",
+            "postcode": "4211",
+            "suburb": "NERANG",
+            "customersAffected": "1122",
+            "restoreTime": "2026-12-18T15:30:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "BARTLETT AVE",
+              "BEAUDESERT NERANG RD",
+              "BILLABIRRA CRES",
+              "BIRRIBI AVE",
+              "BLUE LAGOON CT",
+              "BROOKFIELD CT",
+              "BUSHMEAD ST",
+              "BYFIELD CT",
+              "CAMERON CL",
+              "CARHAM CT",
+              "CAROLE DR",
+              "CELIA CT",
+              "COLRENE CT",
+              "COLRENE DR",
+              "CONWAY CT",
+              "COTTON ST",
+              "CRANE CRES",
+              "HONEYDEW WAY",
+              "KUPARA ST",
+              "LAVELLE ST",
+              "LAWNHILL DR",
+              "LUTANA ST",
+              "MARTIN ST",
+              "MOOYUMBIN CT",
+              "MYLOR ST",
+              "NERANG RIVER DR",
+              "NERANG ST",
+              "OAK ST",
+              "PRICE ST",
+              "QUEENS RIDGE PL",
+              "REEVES ST",
+              "ROKEBY CT",
+              "SEAMIST DR",
+              "ST PETERSBURG PL",
+              "SWANSDALE CL",
+              "THE AVENUE",
+              "TIBBING ST",
+              "TUNBRIDGE DR",
+              "WANDIN ST",
+              "WEDGETAIL LANE",
+              "WEST ST",
+              "WHITE ST",
+              "WUNDOWIE ST",
+              "YAMANIE CT"
+            ]
+          },
+          "affected_customers": 1122,
+          "suburb": "NERANG",
+          "street_name": "BARTLETT AVE, BEAUDESERT NERANG RD, BILLABIRRA CRES, BIRRIBI AVE, BLUE LAGOON CT, BROOKFIELD CT, BUSHMEAD ST, BYFIELD CT, CAMERON CL, CARHAM CT, CAROLE DR, CELIA CT, COLRENE CT, COLRENE DR, CONWAY CT, COTTON ST, CRANE CRES, HONEYDEW WAY, KUPARA ST, LAVELLE ST, LAWNHILL DR, LUTANA ST, MARTIN ST, MOOYUMBIN CT, MYLOR ST, NERANG RIVER DR, NERANG ST, OAK ST, PRICE ST, QUEENS RIDGE PL, REEVES ST, ROKEBY CT, SEAMIST DR, ST PETERSBURG PL, SWANSDALE CL, THE AVENUE, TIBBING ST, TUNBRIDGE DR, WANDIN ST, WEDGETAIL LANE, WEST ST, WHITE ST, WUNDOWIE ST, YAMANIE CT"
         }
       ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-18T03:00:50Z",
+      "fetched_utc": "2026-12-18T03:31:34Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-18T02:40:01Z",
-        "published_customers": 834,
+        "source_updated_utc": "2026-12-18T03:25:00Z",
+        "published_customers": 1413,
         "event_count": 6,
-        "collection_runner": "macOS",
-        "collection_attempts": 1,
-        "fetched_utc": "2026-12-18T03:00:50Z"
+        "collection_runner": "Windows",
+        "collection_attempts": 3,
+        "fetched_utc": "2026-12-18T03:31:34Z"
       },
       "events": [
         {
@@ -132,34 +206,10 @@
             "restoreTime": "Under Investigation",
             "customersAffected": "158",
             "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
-            "status": "Crews on route"
+            "status": "Crews working on-site"
           },
           "affected_customers": 704,
           "suburb": "BESSIE POINT, EAST TRINITY, GLEN BOUGHTON, GORDONVALE, GREEN HILL, KOOMBAL PARK, PACKERS CAMP, SECOND BEACH, YARRABAH",
-          "street_name": ""
-        },
-        {
-          "event_id": "26NQ15654",
-          "allocations": [
-            {
-              "lga_name": "Charters Towers Regional",
-              "lga_code": null,
-              "affected_customers": 7
-            }
-          ],
-          "details": {
-            "event": "26NQ15654",
-            "council": "Charters Towers Regional Council",
-            "suburb": "GREENVALE, MOUNT FOX",
-            "type": "UNPLANNED",
-            "startTime": "17/12/2026 17:14",
-            "restoreTime": "18/12/2026 15:00",
-            "customersAffected": "7",
-            "cause": "The loss of supply is due to the operating of protective equipment.",
-            "status": "Crews working on-site"
-          },
-          "affected_customers": 7,
-          "suburb": "GREENVALE, MOUNT FOX",
           "street_name": ""
         },
         {
@@ -184,6 +234,30 @@
           },
           "affected_customers": 110,
           "suburb": "EROMANGA, QUILPIE, WINDORAH",
+          "street_name": ""
+        },
+        {
+          "event_id": "26SW18184",
+          "allocations": [
+            {
+              "lga_name": "Toowoomba Regional",
+              "lga_code": null,
+              "affected_customers": 586
+            }
+          ],
+          "details": {
+            "event": "26SW18184",
+            "council": "Toowoomba Regional Council",
+            "suburb": "BUNKERS HILL, WELLCAMP, WESTBROOK, WYREEMA",
+            "type": "UNPLANNED",
+            "startTime": "18/12/2026 13:19",
+            "restoreTime": "Under Investigation",
+            "customersAffected": "586",
+            "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+            "status": "Outage reported"
+          },
+          "affected_customers": 586,
+          "suburb": "BUNKERS HILL, WELLCAMP, WESTBROOK, WYREEMA",
           "street_name": ""
         },
         {
