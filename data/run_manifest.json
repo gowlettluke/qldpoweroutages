@@ -1,36 +1,35 @@
 {
-  "generated_utc": "2026-12-20T20:16:29Z",
-  "generated_aest": "2026-12-21T06:16:29+10:00",
+  "generated_utc": "2026-12-20T20:31:40Z",
+  "generated_aest": "2026-12-21T06:31:40+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 7,
+  "current_outage_records": 8,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 7,
-  "current_records_after_outage_type_filter": 7,
+  "current_records_before_outage_type_filter": 8,
+  "current_records_after_outage_type_filter": 8,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 5 of 6 current outages matched; 43.1% of affected customers have verified allocations. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-20T19:50:14Z",
-      "fetched_utc": "2026-12-20T20:16:30Z",
+      "fetched_utc": "2026-12-20T20:31:40Z",
       "feature_count": 1,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-20T20:05:49Z",
-      "fetched_utc": "2026-12-20T20:16:31Z",
-      "feature_count": 6,
+      "source_updated_utc": "2026-12-20T20:20:50Z",
+      "fetched_utc": "2026-12-20T20:31:41Z",
+      "feature_count": 7,
       "fallback": false
     }
   },
@@ -40,7 +39,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-20T19:50:14Z",
-      "fetched_utc": "2026-12-20T20:16:30Z",
+      "fetched_utc": "2026-12-20T20:31:40Z",
       "event_count": 1,
       "total_customers": 36
     },
@@ -48,10 +47,10 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-20T20:05:49Z",
-      "fetched_utc": "2026-12-20T20:16:31Z",
-      "event_count": 6,
-      "total_customers": 613
+      "source_updated_utc": "2026-12-20T20:20:50Z",
+      "fetched_utc": "2026-12-20T20:31:41Z",
+      "event_count": 7,
+      "total_customers": 656
     }
   },
   "council_allocation_status": {
@@ -60,43 +59,40 @@
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "partial",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-20T19:55:01Z",
-      "published_customers": 264,
-      "event_count": 5,
-      "collection_runner": "Windows",
-      "collection_attempts": 1,
-      "fetched_utc": "2026-12-20T20:15:37Z",
-      "current_event_count": 6,
-      "matched_event_count": 5,
-      "current_customers": 613,
-      "matched_customers": 264,
-      "verified_customer_coverage_pct": 43.07,
-      "unmatched_current_event_ids": [
-        "26MK8314"
-      ],
-      "obsolete_council_event_ids": [],
-      "allocation_source": "provider"
+      "source_updated_utc": "2026-12-20T20:25:01Z",
+      "published_customers": 656,
+      "event_count": 7,
+      "collection_runner": "macOS",
+      "collection_attempts": 3,
+      "fetched_utc": "2026-12-20T20:31:24Z",
+      "current_event_count": 7,
+      "matched_event_count": 7,
+      "current_customers": 656,
+      "matched_customers": 656,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": []
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-20T20:16:29Z",
+    "snapshot_utc": "2026-12-20T20:31:40Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-20T20:16:32Z",
+      "fetched_utc": "2026-12-20T20:31:43Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "partial",
-      "fetched_utc": "2026-12-20T20:15:37Z",
-      "scope": "matched_current_events",
+      "status": "ok",
+      "fetched_utc": "2026-12-20T20:31:24Z",
+      "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-20T19:55:01Z",
+      "source_updated_utc": "2026-12-20T20:25:01Z",
       "retained": false,
-      "total_customers": 264,
+      "total_customers": 656,
       "rows": [
         {
           "lga_name": "Cassowary Coast Regional",
@@ -104,7 +100,7 @@
         },
         {
           "lga_name": "Central Highlands Regional",
-          "affected_customers": 17
+          "affected_customers": 60
         },
         {
           "lga_name": "Cloncurry Shire",
@@ -112,31 +108,27 @@
         },
         {
           "lga_name": "Mackay Regional",
-          "affected_customers": 158
+          "affected_customers": 507
         },
         {
           "lga_name": "Napranum Aboriginal Shire",
           "affected_customers": 57
         }
       ],
-      "verified_customer_coverage_pct": 43.07,
-      "current_total_customers": 613,
-      "unallocated_customers": 349,
-      "matched_event_count": 5,
-      "current_event_count": 6
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
   "current_energex_records": 1,
-  "current_ergon_records": 6,
+  "current_ergon_records": 7,
   "current_essential_records_fetched": 0,
   "current_energex_records_fetched": 1,
-  "current_ergon_records_fetched": 6,
+  "current_ergon_records_fetched": 7,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2052,
+  "snapshot_rows_48h": 2049,
   "lga_totals_rows_48h": 3006,
   "lga_totals_latest_rows": 12,
   "lga_cumulative_rows": 67,
