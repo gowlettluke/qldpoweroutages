@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-21T17:46:46Z",
-  "generated_aest": "2026-12-22T03:46:46+10:00",
+  "generated_utc": "2026-12-21T18:02:22Z",
+  "generated_aest": "2026-12-22T04:02:22+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 5,
@@ -13,23 +13,20 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Ergon": "Update delayed; using verified provider data from 2026-12-21T17:30:00Z. Provider returned an older publisher snapshot"
+    "Energex": "Current counts available from text feed; map locations unavailable. ValueError: Energex official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403",
+    "Ergon": "Current outages available; council breakdown unavailable. ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
-      "status": "ok",
+      "status": "error",
       "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-21T17:45:00Z",
-      "fetched_utc": "2026-12-21T17:46:48Z",
-      "feature_count": 0,
-      "fallback": true,
-      "primary_error": "ValueError: Provider council counts are stale or future-dated"
+      "error": "ValueError: Energex official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-21T17:41:25Z",
-      "fetched_utc": "2026-12-21T17:46:49Z",
+      "fetched_utc": "2026-12-21T18:02:24Z",
       "feature_count": 5,
       "fallback": false
     }
@@ -37,10 +34,10 @@
   "provider_current_status": {
     "Energex": {
       "status": "ok",
-      "basis": "map",
-      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-21T17:45:00Z",
-      "fetched_utc": "2026-12-21T17:46:48Z",
+      "basis": "council",
+      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
+      "source_updated_utc": "2026-12-21T17:45:03Z",
+      "fetched_utc": "2026-12-21T18:01:42Z",
       "event_count": 0,
       "total_customers": 0
     },
@@ -49,7 +46,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-21T17:41:25Z",
-      "fetched_utc": "2026-12-21T17:46:49Z",
+      "fetched_utc": "2026-12-21T18:02:24Z",
       "event_count": 5,
       "total_customers": 249
     }
@@ -58,91 +55,37 @@
     "Energex": {
       "status": "provider",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated": "22 December 2026 3:30 AM",
-      "source_updated_utc": "2026-12-21T17:30:02Z",
+      "source_updated": "22 December 2026 3:45 AM",
+      "source_updated_utc": "2026-12-21T17:45:03Z",
       "published_customers": 0,
       "event_count": 0,
       "collection_runner": "Windows",
       "collection_attempts": 3,
-      "fetched_utc": "2026-12-21T17:46:32Z",
-      "current_event_count": 0,
-      "matched_event_count": 0,
-      "current_customers": 0,
-      "matched_customers": 0,
-      "verified_customer_coverage_pct": 100.0,
-      "unmatched_current_event_ids": [],
-      "obsolete_council_event_ids": []
+      "fetched_utc": "2026-12-21T18:01:42Z"
     },
     "Ergon": {
-      "status": "provider_cache",
-      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-21T17:30:00Z",
-      "published_customers": 249,
-      "event_count": 5,
-      "collection_runner": "Windows",
-      "collection_attempts": 3,
-      "fetched_utc": "2026-12-21T17:31:37Z",
-      "collection_error": "Provider returned an older publisher snapshot",
-      "current_event_count": 5,
-      "matched_event_count": 5,
-      "current_customers": 249,
-      "matched_customers": 249,
-      "verified_customer_coverage_pct": 100.0,
-      "unmatched_current_event_ids": [],
-      "obsolete_council_event_ids": []
+      "status": "geometry_fallback",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-21T17:46:46Z",
+    "snapshot_utc": "2026-12-21T18:02:22Z",
     "energex": {
       "status": "ok",
-      "fetched_utc": "2026-12-21T17:46:32Z",
+      "fetched_utc": "2026-12-21T18:01:42Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-      "source_updated_utc": "2026-12-21T17:30:02Z",
+      "source_updated_utc": "2026-12-21T17:45:03Z",
       "retained": false,
       "total_customers": 0,
-      "rows": [],
-      "verified_customer_coverage_pct": 100.0
+      "rows": []
     },
     "ergon": {
-      "status": "ok",
-      "fetched_utc": "2026-12-21T17:31:37Z",
-      "scope": "all_councils",
-      "outage_type": "unplanned",
-      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-21T17:30:00Z",
-      "retained": true,
-      "total_customers": 249,
-      "rows": [
-        {
-          "lga_name": "Barcoo Shire",
-          "affected_customers": 6
-        },
-        {
-          "lga_name": "Cassowary Coast Regional",
-          "affected_customers": 2
-        },
-        {
-          "lga_name": "Longreach Regional",
-          "affected_customers": 87
-        },
-        {
-          "lga_name": "Richmond Shire",
-          "affected_customers": 7
-        },
-        {
-          "lga_name": "South Burnett Regional",
-          "affected_customers": 19
-        },
-        {
-          "lga_name": "Torres Strait Island Regional",
-          "affected_customers": 128
-        }
-      ],
-      "verified_customer_coverage_pct": 100.0
+      "status": "error",
+      "fetched_utc": "2026-12-21T18:02:26Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
     }
   },
   "legacy_council_snapshot_rows": 0,
@@ -155,9 +98,9 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 1437,
-  "lga_totals_rows_48h": 2472,
-  "lga_totals_latest_rows": 12,
+  "snapshot_rows_48h": 1424,
+  "lga_totals_rows_48h": 2450,
+  "lga_totals_latest_rows": 10,
   "lga_cumulative_rows": 67,
   "outputs": {
     "current_outages_geojson": "data/current_outages.geojson",
