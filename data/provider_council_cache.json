@@ -2,31 +2,60 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-21T06:16:25Z",
+      "fetched_utc": "2026-12-21T10:30:53Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "21 December 2026 4:00 PM",
-        "source_updated_utc": "2026-12-21T06:00:02Z",
-        "published_customers": 0,
-        "event_count": 0,
-        "collection_runner": "Windows",
-        "collection_attempts": 3,
-        "fetched_utc": "2026-12-21T06:16:25Z"
+        "source_updated": "21 December 2026 8:15 PM",
+        "source_updated_utc": "2026-12-21T10:15:02Z",
+        "published_customers": 1,
+        "event_count": 1,
+        "collection_runner": "macOS",
+        "collection_attempts": 2,
+        "fetched_utc": "2026-12-21T10:30:53Z"
       },
-      "events": []
+      "events": [
+        {
+          "event_id": "INCD-1010631-g",
+          "allocations": [
+            {
+              "lga_name": "Logan City",
+              "lga_code": null,
+              "affected_customers": 1
+            }
+          ],
+          "details": {
+            "event": "INCD-1010631-g",
+            "cause": "Emergency repairs in-progress",
+            "status": "Emergency Repairs",
+            "council": "Logan City",
+            "postcode": "4117",
+            "suburb": "BERRINBA",
+            "customersAffected": "1",
+            "restoreTime": "2026-12-21T22:00:00+10:00",
+            "etrFlag": "RB",
+            "etrFlagBool": "Y",
+            "streets": [
+              "ARSHAD DR"
+            ]
+          },
+          "affected_customers": 1,
+          "suburb": "BERRINBA",
+          "street_name": "ARSHAD DR"
+        }
+      ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-21T10:00:52Z",
+      "fetched_utc": "2026-12-21T10:30:52Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-21T09:50:00Z",
-        "published_customers": 9,
-        "event_count": 2,
+        "source_updated_utc": "2026-12-21T10:25:00Z",
+        "published_customers": 18,
+        "event_count": 3,
         "collection_runner": "macOS",
-        "collection_attempts": 1,
-        "fetched_utc": "2026-12-21T10:00:52Z"
+        "collection_attempts": 2,
+        "fetched_utc": "2026-12-21T10:30:52Z"
       },
       "events": [
         {
@@ -51,6 +80,30 @@
           },
           "affected_customers": 2,
           "suburb": "DARADGEE",
+          "street_name": ""
+        },
+        {
+          "event_id": "26MK8346",
+          "allocations": [
+            {
+              "lga_name": "Mackay Regional",
+              "lga_code": null,
+              "affected_customers": 9
+            }
+          ],
+          "details": {
+            "event": "26MK8346",
+            "council": "Mackay Regional Council",
+            "suburb": "KOUMALA",
+            "type": "UNPLANNED",
+            "startTime": "21/12/2026 19:10",
+            "restoreTime": "Under Investigation",
+            "customersAffected": "9",
+            "cause": "The loss of supply is due to damage requiring emergency repairs.",
+            "status": "Outage reported"
+          },
+          "affected_customers": 9,
+          "suburb": "KOUMALA",
           "street_name": ""
         },
         {
