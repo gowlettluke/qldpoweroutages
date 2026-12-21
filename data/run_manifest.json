@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-21T14:16:30Z",
-  "generated_aest": "2026-12-22T00:16:30+10:00",
+  "generated_utc": "2026-12-21T14:31:59Z",
+  "generated_aest": "2026-12-22T00:31:59+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 7,
@@ -20,18 +20,17 @@
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-21T14:00:23Z",
-      "fetched_utc": "2026-12-21T14:16:30Z",
+      "fetched_utc": "2026-12-21T14:31:59Z",
       "feature_count": 1,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-21T14:15:01Z",
-      "fetched_utc": "2026-12-21T14:16:31Z",
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-21T14:25:49Z",
+      "fetched_utc": "2026-12-21T14:32:00Z",
       "feature_count": 6,
-      "fallback": true,
-      "primary_error": "ValueError: Provider council counts are stale or future-dated"
+      "fallback": false
     }
   },
   "provider_current_status": {
@@ -40,18 +39,18 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-21T14:00:23Z",
-      "fetched_utc": "2026-12-21T14:16:30Z",
+      "fetched_utc": "2026-12-21T14:31:59Z",
       "event_count": 1,
       "total_customers": 21
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2026-12-21T14:15:01Z",
-      "fetched_utc": "2026-12-21T14:16:31Z",
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2026-12-21T14:25:49Z",
+      "fetched_utc": "2026-12-21T14:32:00Z",
       "event_count": 6,
-      "total_customers": 1172
+      "total_customers": 895
     }
   },
   "council_allocation_status": {
@@ -62,16 +61,16 @@
     "Ergon": {
       "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-21T14:10:00Z",
-      "published_customers": 1172,
+      "source_updated_utc": "2026-12-21T14:25:00Z",
+      "published_customers": 895,
       "event_count": 6,
-      "collection_runner": "macOS",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-21T14:15:47Z",
+      "collection_runner": "Windows",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-21T14:31:04Z",
       "current_event_count": 6,
       "matched_event_count": 6,
-      "current_customers": 1172,
-      "matched_customers": 1172,
+      "current_customers": 895,
+      "matched_customers": 895,
       "verified_customer_coverage_pct": 100.0,
       "unmatched_current_event_ids": [],
       "obsolete_council_event_ids": []
@@ -79,21 +78,21 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-21T14:16:30Z",
+    "snapshot_utc": "2026-12-21T14:31:59Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-21T14:16:33Z",
+      "fetched_utc": "2026-12-21T14:32:02Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-21T14:15:47Z",
+      "fetched_utc": "2026-12-21T14:31:04Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-21T14:10:00Z",
+      "source_updated_utc": "2026-12-21T14:25:00Z",
       "retained": false,
-      "total_customers": 1172,
+      "total_customers": 895,
       "rows": [
         {
           "lga_name": "Cassowary Coast Regional",
@@ -117,7 +116,7 @@
         },
         {
           "lga_name": "Townsville City",
-          "affected_customers": 824
+          "affected_customers": 547
         }
       ],
       "verified_customer_coverage_pct": 100.0
@@ -133,8 +132,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 1454,
-  "lga_totals_rows_48h": 2484,
+  "snapshot_rows_48h": 1456,
+  "lga_totals_rows_48h": 2492,
   "lga_totals_latest_rows": 14,
   "lga_cumulative_rows": 67,
   "outputs": {
