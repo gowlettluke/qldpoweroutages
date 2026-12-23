@@ -99,8 +99,8 @@
         ]
       },
       "properties": {
-        "snapshot_utc": "2026-12-23T17:32:14Z",
-        "snapshot_aest": "2026-12-24T03:32:14+10:00",
+        "snapshot_utc": "2026-12-23T17:46:17Z",
+        "snapshot_aest": "2026-12-24T03:46:17+10:00",
         "provider_code": "au.qld.energex",
         "provider_name": "Energex",
         "outage_key": "au.qld.energex|unplanned|INCD-1011370-g",
@@ -119,11 +119,17 @@
         "lga_name": "Brisbane City",
         "lga_code": "1000",
         "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-        "lga_allocations": null,
-        "lga_assignment_source": "geometry_fallback",
-        "council_source_url": null,
+        "lga_allocations": [
+          {
+            "lga_name": "Brisbane City",
+            "lga_code": "1000",
+            "affected_customers": 67
+          }
+        ],
+        "lga_assignment_source": "provider",
+        "council_source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
         "provider_data_as_of_utc": "2026-12-23T17:30:16Z",
-        "council_data_as_of_utc": null
+        "council_data_as_of_utc": "2026-12-23T17:30:05Z"
       }
     },
     {
@@ -133,284 +139,51 @@
         "coordinates": [
           [
             [
-              145.996040525458,
-              -17.4969588566136
+              148.413398,
+              -26.852289
             ],
             [
-              145.995922994743,
-              -17.4975878977669
+              148.420806,
+              -26.98685
             ],
             [
-              145.995267454694,
-              -17.4974751165825
+              148.421315,
+              -26.987279
             ],
             [
-              145.995238448283,
-              -17.4974351214655
+              148.533199,
+              -26.985981
             ],
             [
-              145.995355981204,
-              -17.4968060808235
+              148.533691,
+              -26.98547
             ],
             [
-              145.996011518947,
-              -17.496918861603
+              148.530406,
+              -26.963635
             ],
             [
-              145.996040525458,
-              -17.4969588566136
+              148.530275,
+              -26.963387
+            ],
+            [
+              148.414268,
+              -26.851959
+            ],
+            [
+              148.413704,
+              -26.851851
+            ],
+            [
+              148.413398,
+              -26.852289
             ]
           ]
         ]
       },
       "properties": {
-        "snapshot_utc": "2026-12-23T17:32:14Z",
-        "snapshot_aest": "2026-12-24T03:32:14+10:00",
-        "provider_code": "au.qld.ergon",
-        "provider_name": "Ergon Energy",
-        "outage_key": "au.qld.ergon|unplanned|26FN11899",
-        "outage_id": "26FN11899",
-        "outage_type": "unplanned",
-        "status": "Work delayed - crews unable to continue",
-        "reason": "The loss of supply is due to damage requiring emergency repairs.",
-        "affected_customers": 2,
-        "affected_customers_known": true,
-        "suburb": "DARADGEE",
-        "street_name": "DILLON RD",
-        "start_utc": "2026-11-30T13:40:19Z",
-        "etr_utc": null,
-        "centroid_lon": 145.99563894073304,
-        "centroid_lat": -17.497196923622354,
-        "lga_name": "Cassowary Coast Regional",
-        "lga_code": "2260",
-        "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-        "lga_allocations": [
-          {
-            "lga_name": "Cassowary Coast Regional",
-            "lga_code": "2260",
-            "affected_customers": 2
-          }
-        ],
-        "lga_assignment_source": "provider_cache",
-        "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "provider_data_as_of_utc": "2026-12-23T16:51:10Z",
-        "council_data_as_of_utc": "2026-12-23T17:00:01Z"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              149.234189776255,
-              -21.4699730531452
-            ],
-            [
-              149.23368555074,
-              -21.4694081274824
-            ],
-            [
-              149.234392717859,
-              -21.4668918523861
-            ],
-            [
-              149.234573653035,
-              -21.4666428406387
-            ],
-            [
-              149.238422413066,
-              -21.4639968035422
-            ],
-            [
-              149.239131110573,
-              -21.4641441490802
-            ],
-            [
-              149.23998811873,
-              -21.4656119466268
-            ],
-            [
-              149.240047197127,
-              -21.4658309018519
-            ],
-            [
-              149.240028171034,
-              -21.4691285101055
-            ],
-            [
-              149.239583683537,
-              -21.4695761392559
-            ],
-            [
-              149.234189776255,
-              -21.4699730531452
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "snapshot_utc": "2026-12-23T17:32:14Z",
-        "snapshot_aest": "2026-12-24T03:32:14+10:00",
-        "provider_code": "au.qld.ergon",
-        "provider_name": "Ergon Energy",
-        "outage_key": "au.qld.ergon|unplanned|26MK8431",
-        "outage_id": "26MK8431",
-        "outage_type": "unplanned",
-        "status": "Work delayed - crews unable to continue",
-        "reason": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
-        "affected_customers": 7,
-        "affected_customers_known": true,
-        "suburb": "SARINA",
-        "street_name": "BRUCE HWY, GURNETT RD, OONOOIE RD",
-        "start_utc": "2026-12-23T04:01:06Z",
-        "etr_utc": null,
-        "centroid_lon": 149.2372609848824,
-        "centroid_lat": -21.467427559971654,
-        "lga_name": "Mackay Regional",
-        "lga_code": "4770",
-        "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-        "lga_allocations": [
-          {
-            "lga_name": "Mackay Regional",
-            "lga_code": "4770",
-            "affected_customers": 7
-          }
-        ],
-        "lga_assignment_source": "provider_cache",
-        "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "provider_data_as_of_utc": "2026-12-23T16:51:10Z",
-        "council_data_as_of_utc": "2026-12-23T17:00:01Z"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              147.512644441783,
-              -26.7923655122255
-            ],
-            [
-              147.512326091436,
-              -26.791854301009
-            ],
-            [
-              147.512838048657,
-              -26.7914911696173
-            ],
-            [
-              147.8741621511,
-              -26.8030198591964
-            ],
-            [
-              147.874580556858,
-              -26.8036968189429
-            ],
-            [
-              147.817069795615,
-              -26.8929389866624
-            ],
-            [
-              147.816459967816,
-              -26.8931365687146
-            ],
-            [
-              147.512644441783,
-              -26.7923655122255
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "snapshot_utc": "2026-12-23T17:32:14Z",
-        "snapshot_aest": "2026-12-24T03:32:14+10:00",
-        "provider_code": "au.qld.ergon",
-        "provider_name": "Ergon Energy",
-        "outage_key": "au.qld.ergon|unplanned|26SW18477",
-        "outage_id": "26SW18477",
-        "outage_type": "unplanned",
-        "status": "Work delayed - crews unable to continue",
-        "reason": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
-        "affected_customers": 5,
-        "affected_customers_known": true,
-        "suburb": "MITCHELL, MUNGALLALA",
-        "street_name": "FAIRVIEW ACCESS RD, MIDDLE RD, MITCHELL-BOLLON RD",
-        "start_utc": "2026-12-23T05:04:12Z",
-        "etr_utc": "2026-12-24T04:00:00Z",
-        "centroid_lon": 147.7338677724818,
-        "centroid_lat": -26.82923820680595,
-        "lga_name": "Maranoa Regional",
-        "lga_code": "4860",
-        "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-        "lga_allocations": [
-          {
-            "lga_name": "Maranoa Regional",
-            "lga_code": "4860",
-            "affected_customers": 5
-          }
-        ],
-        "lga_assignment_source": "provider_cache",
-        "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "provider_data_as_of_utc": "2026-12-23T16:51:10Z",
-        "council_data_as_of_utc": "2026-12-23T17:00:01Z"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              148.413397594353,
-              -26.8522888473237
-            ],
-            [
-              148.413704280294,
-              -26.851850897657
-            ],
-            [
-              148.414268171046,
-              -26.8519588291447
-            ],
-            [
-              148.530275014477,
-              -26.9633868934408
-            ],
-            [
-              148.530406124584,
-              -26.9636347061759
-            ],
-            [
-              148.533691220236,
-              -26.9854696907886
-            ],
-            [
-              148.533198736299,
-              -26.9859812495075
-            ],
-            [
-              148.421315295755,
-              -26.9872792725775
-            ],
-            [
-              148.420805836794,
-              -26.9868502604699
-            ],
-            [
-              148.413397594353,
-              -26.8522888473237
-            ]
-          ]
-        ]
-      },
-      "properties": {
-        "snapshot_utc": "2026-12-23T17:32:14Z",
-        "snapshot_aest": "2026-12-24T03:32:14+10:00",
+        "snapshot_utc": "2026-12-23T17:46:17Z",
+        "snapshot_aest": "2026-12-24T03:46:17+10:00",
         "provider_code": "au.qld.ergon",
         "provider_name": "Ergon Energy",
         "outage_key": "au.qld.ergon|unplanned|26SW18478",
@@ -422,13 +195,13 @@
         "affected_customers_known": true,
         "suburb": "ROMA",
         "street_name": "BULLAGAI RD, DUNKELD RD, MOONYA LANE, MT ABUNDANCE RD",
-        "start_utc": "2026-12-23T05:39:44Z",
+        "start_utc": "2026-12-23T05:39:00Z",
         "etr_utc": "2026-12-24T00:00:00Z",
-        "centroid_lon": 148.46063608600778,
-        "centroid_lat": -26.940429957688202,
+        "centroid_lon": 148.46063618198858,
+        "centroid_lat": -26.94043004016086,
         "lga_name": "Maranoa Regional",
         "lga_code": "4860",
-        "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+        "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
         "lga_allocations": [
           {
             "lga_name": "Maranoa Regional",
@@ -436,10 +209,10 @@
             "affected_customers": 9
           }
         ],
-        "lga_assignment_source": "provider_cache",
+        "lga_assignment_source": "provider",
         "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "provider_data_as_of_utc": "2026-12-23T16:51:10Z",
-        "council_data_as_of_utc": "2026-12-23T17:00:01Z"
+        "provider_data_as_of_utc": "2026-12-23T17:40:00Z",
+        "council_data_as_of_utc": "2026-12-23T17:40:00Z"
       }
     },
     {
@@ -449,47 +222,280 @@
         "coordinates": [
           [
             [
-              143.276343474897,
-              -20.2032648977351
+              149.23419,
+              -21.469973
             ],
             [
-              143.276451711067,
-              -20.202727810181
+              149.239584,
+              -21.469576
             ],
             [
-              143.402009218568,
-              -20.0961821890748
+              149.240028,
+              -21.469129
             ],
             [
-              143.402509508851,
-              -20.096100190543
+              149.240047,
+              -21.465831
             ],
             [
-              143.611685255382,
-              -20.1769129484838
+              149.239988,
+              -21.465612
             ],
             [
-              143.61190080545,
-              -20.1775827441888
+              149.239131,
+              -21.464144
             ],
             [
-              143.411727598032,
-              -20.4572705603513
+              149.238422,
+              -21.463997
             ],
             [
-              143.410903166683,
-              -20.457219654694
+              149.234574,
+              -21.466643
             ],
             [
-              143.276343474897,
-              -20.2032648977351
+              149.234393,
+              -21.466892
+            ],
+            [
+              149.233686,
+              -21.469408
+            ],
+            [
+              149.23419,
+              -21.469973
             ]
           ]
         ]
       },
       "properties": {
-        "snapshot_utc": "2026-12-23T17:32:14Z",
-        "snapshot_aest": "2026-12-24T03:32:14+10:00",
+        "snapshot_utc": "2026-12-23T17:46:17Z",
+        "snapshot_aest": "2026-12-24T03:46:17+10:00",
+        "provider_code": "au.qld.ergon",
+        "provider_name": "Ergon Energy",
+        "outage_key": "au.qld.ergon|unplanned|26MK8431",
+        "outage_id": "26MK8431",
+        "outage_type": "unplanned",
+        "status": "Work delayed - crews unable to continue",
+        "reason": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+        "affected_customers": 7,
+        "affected_customers_known": true,
+        "suburb": "SARINA",
+        "street_name": "BRUCE HWY, GURNETT RD, OONOOIE RD",
+        "start_utc": "2026-12-23T04:01:00Z",
+        "etr_utc": null,
+        "centroid_lon": 149.23726071287277,
+        "centroid_lat": -21.46742748450194,
+        "lga_name": "Mackay Regional",
+        "lga_code": "4770",
+        "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+        "lga_allocations": [
+          {
+            "lga_name": "Mackay Regional",
+            "lga_code": "4770",
+            "affected_customers": 7
+          }
+        ],
+        "lga_assignment_source": "provider",
+        "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+        "provider_data_as_of_utc": "2026-12-23T17:40:00Z",
+        "council_data_as_of_utc": "2026-12-23T17:40:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              147.512644,
+              -26.792366
+            ],
+            [
+              147.81646,
+              -26.893137
+            ],
+            [
+              147.81707,
+              -26.892939
+            ],
+            [
+              147.874581,
+              -26.803697
+            ],
+            [
+              147.874162,
+              -26.80302
+            ],
+            [
+              147.512838,
+              -26.791491
+            ],
+            [
+              147.512326,
+              -26.791854
+            ],
+            [
+              147.512644,
+              -26.792366
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "snapshot_utc": "2026-12-23T17:46:17Z",
+        "snapshot_aest": "2026-12-24T03:46:17+10:00",
+        "provider_code": "au.qld.ergon",
+        "provider_name": "Ergon Energy",
+        "outage_key": "au.qld.ergon|unplanned|26SW18477",
+        "outage_id": "26SW18477",
+        "outage_type": "unplanned",
+        "status": "Work delayed - crews unable to continue",
+        "reason": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+        "affected_customers": 5,
+        "affected_customers_known": true,
+        "suburb": "MITCHELL, MUNGALLALA",
+        "street_name": "FAIRVIEW ACCESS RD, MIDDLE RD, MITCHELL-BOLLON RD",
+        "start_utc": "2026-12-23T05:04:00Z",
+        "etr_utc": "2026-12-24T04:00:00Z",
+        "centroid_lon": 147.7338670361581,
+        "centroid_lat": -26.829238314150043,
+        "lga_name": "Maranoa Regional",
+        "lga_code": "4860",
+        "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+        "lga_allocations": [
+          {
+            "lga_name": "Maranoa Regional",
+            "lga_code": "4860",
+            "affected_customers": 5
+          }
+        ],
+        "lga_assignment_source": "provider",
+        "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+        "provider_data_as_of_utc": "2026-12-23T17:40:00Z",
+        "council_data_as_of_utc": "2026-12-23T17:40:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              145.996041,
+              -17.496959
+            ],
+            [
+              145.996012,
+              -17.496919
+            ],
+            [
+              145.995356,
+              -17.496806
+            ],
+            [
+              145.995238,
+              -17.497435
+            ],
+            [
+              145.995267,
+              -17.497475
+            ],
+            [
+              145.995923,
+              -17.497588
+            ],
+            [
+              145.996041,
+              -17.496959
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "snapshot_utc": "2026-12-23T17:46:17Z",
+        "snapshot_aest": "2026-12-24T03:46:17+10:00",
+        "provider_code": "au.qld.ergon",
+        "provider_name": "Ergon Energy",
+        "outage_key": "au.qld.ergon|unplanned|26FN11899",
+        "outage_id": "26FN11899",
+        "outage_type": "unplanned",
+        "status": "Work delayed - crews unable to continue",
+        "reason": "The loss of supply is due to damage requiring emergency repairs.",
+        "affected_customers": 2,
+        "affected_customers_known": true,
+        "suburb": "DARADGEE",
+        "street_name": "DILLON RD",
+        "start_utc": "2026-11-30T13:40:00Z",
+        "etr_utc": null,
+        "centroid_lon": 145.99561566903856,
+        "centroid_lat": -17.49719414392764,
+        "lga_name": "Cassowary Coast Regional",
+        "lga_code": "2260",
+        "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+        "lga_allocations": [
+          {
+            "lga_name": "Cassowary Coast Regional",
+            "lga_code": "2260",
+            "affected_customers": 2
+          }
+        ],
+        "lga_assignment_source": "provider",
+        "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+        "provider_data_as_of_utc": "2026-12-23T17:40:00Z",
+        "council_data_as_of_utc": "2026-12-23T17:40:00Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              143.276343,
+              -20.203265
+            ],
+            [
+              143.410903,
+              -20.45722
+            ],
+            [
+              143.411728,
+              -20.457271
+            ],
+            [
+              143.611901,
+              -20.177583
+            ],
+            [
+              143.611685,
+              -20.176913
+            ],
+            [
+              143.40251,
+              -20.0961
+            ],
+            [
+              143.402009,
+              -20.096182
+            ],
+            [
+              143.276452,
+              -20.202728
+            ],
+            [
+              143.276343,
+              -20.203265
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "snapshot_utc": "2026-12-23T17:46:17Z",
+        "snapshot_aest": "2026-12-24T03:46:17+10:00",
         "provider_code": "au.qld.ergon",
         "provider_name": "Ergon Energy",
         "outage_key": "au.qld.ergon|unplanned|26NQ15918",
@@ -501,13 +507,13 @@
         "affected_customers_known": true,
         "suburb": "RICHMOND",
         "street_name": "COALBROOK STATION, DONCASTER STATION, SHERWOOD DOWNS STATION, STAWELLTON STATION, WALKERS PARK STATION",
-        "start_utc": "2026-12-23T07:22:09Z",
+        "start_utc": "2026-12-23T07:22:00Z",
         "etr_utc": null,
-        "centroid_lon": 143.43241827709835,
-        "centroid_lat": -20.24696735202816,
+        "centroid_lon": 143.4324182999182,
+        "centroid_lat": -20.246967638195407,
         "lga_name": "Richmond Shire",
         "lga_code": "6300",
-        "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+        "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
         "lga_allocations": [
           {
             "lga_name": "Richmond Shire",
@@ -515,10 +521,10 @@
             "affected_customers": 16
           }
         ],
-        "lga_assignment_source": "provider_cache",
+        "lga_assignment_source": "provider",
         "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "provider_data_as_of_utc": "2026-12-23T16:51:10Z",
-        "council_data_as_of_utc": "2026-12-23T17:00:01Z"
+        "provider_data_as_of_utc": "2026-12-23T17:40:00Z",
+        "council_data_as_of_utc": "2026-12-23T17:40:00Z"
       }
     },
     {
@@ -528,81 +534,81 @@
         "coordinates": [
           [
             [
-              149.213329731559,
-              -21.0756215072438
+              149.21333,
+              -21.075622
             ],
             [
-              149.212830924233,
-              -21.0749994092329
+              149.214279,
+              -21.075519
             ],
             [
-              149.213503329775,
-              -21.0734837129606
+              149.214288,
+              -21.075518
             ],
             [
-              149.213774162555,
-              -21.0732360699217
+              149.215073,
+              -21.075419
             ],
             [
-              149.214340760844,
-              -21.0730307728876
+              149.215284,
+              -21.075342
             ],
             [
-              149.214839685927,
-              -21.0731197149204
+              149.216004,
+              -21.074871
             ],
             [
-              149.216054445273,
-              -21.0741687528232
+              149.216054,
+              -21.074169
             ],
             [
-              149.216003724825,
-              -21.0748714453741
+              149.21484,
+              -21.07312
             ],
             [
-              149.215284137834,
-              -21.0753419856799
+              149.214341,
+              -21.073031
             ],
             [
-              149.215073459662,
-              -21.0754189725657
+              149.213774,
+              -21.073236
             ],
             [
-              149.214288292065,
-              -21.0755183614244
+              149.213503,
+              -21.073484
             ],
             [
-              149.214278743881,
-              -21.0755194788948
+              149.212831,
+              -21.074999
             ],
             [
-              149.213329731559,
-              -21.0756215072438
+              149.21333,
+              -21.075622
             ]
           ]
         ]
       },
       "properties": {
-        "snapshot_utc": "2026-12-23T17:32:14Z",
-        "snapshot_aest": "2026-12-24T03:32:14+10:00",
+        "snapshot_utc": "2026-12-23T17:46:17Z",
+        "snapshot_aest": "2026-12-24T03:46:17+10:00",
         "provider_code": "au.qld.ergon",
         "provider_name": "Ergon Energy",
         "outage_key": "au.qld.ergon|unplanned|26MK8439",
         "outage_id": "26MK8439",
         "outage_type": "unplanned",
-        "status": "Crews on route",
+        "status": "Crews working on-site",
         "reason": "The loss of supply is due to damage requiring emergency repairs.",
         "affected_customers": 21,
         "affected_customers_known": true,
         "suburb": "SLADE POINT",
         "street_name": "PHEASANT ST, SLADE ESP, SLADE POINT RD, SWALLOW ST, SWAN ST",
-        "start_utc": "2026-12-23T15:10:28Z",
+        "start_utc": "2026-12-23T15:10:00Z",
         "etr_utc": null,
-        "centroid_lon": 149.21443157710712,
-        "centroid_lat": -21.074415945172266,
+        "centroid_lon": 149.2144293945827,
+        "centroid_lat": -21.074415676052478,
         "lga_name": "Mackay Regional",
         "lga_code": "4770",
-        "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+        "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
         "lga_allocations": [
           {
             "lga_name": "Mackay Regional",
@@ -610,10 +616,10 @@
             "affected_customers": 21
           }
         ],
-        "lga_assignment_source": "provider_cache",
+        "lga_assignment_source": "provider",
         "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "provider_data_as_of_utc": "2026-12-23T16:51:10Z",
-        "council_data_as_of_utc": "2026-12-23T17:00:01Z"
+        "provider_data_as_of_utc": "2026-12-23T17:40:00Z",
+        "council_data_as_of_utc": "2026-12-23T17:40:00Z"
       }
     }
   ]
