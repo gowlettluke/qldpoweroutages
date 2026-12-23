@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-23T13:02:00Z",
-  "generated_aest": "2026-12-23T23:02:00+10:00",
+  "generated_utc": "2026-12-23T13:17:04Z",
+  "generated_aest": "2026-12-23T23:17:04+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 8,
@@ -13,21 +13,26 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Ergon": "Current counts available from text feed; map locations unavailable. ValueError: Ergon official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403"
+    "Energex": "Update delayed; using verified provider data from 2026-12-23T12:45:02Z. Energex council allocations unavailable: Energex publisher updated during council collection",
+    "Ergon": "Update delayed; using verified provider data from 2026-12-23T12:55:06Z. Provider returned an older publisher snapshot"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-23T12:55:24Z",
-      "fetched_utc": "2026-12-23T13:02:01Z",
+      "fetched_utc": "2026-12-23T13:17:04Z",
       "feature_count": 2,
       "fallback": false
     },
     "Ergon": {
-      "status": "error",
+      "status": "ok",
       "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "error": "ValueError: Ergon official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403"
+      "source_updated_utc": "2026-12-23T13:15:01Z",
+      "fetched_utc": "2026-12-23T13:17:05Z",
+      "feature_count": 6,
+      "fallback": true,
+      "primary_error": "ValueError: Provider council counts are stale or future-dated"
     }
   },
   "provider_current_status": {
@@ -36,23 +41,23 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-23T12:55:24Z",
-      "fetched_utc": "2026-12-23T13:02:01Z",
+      "fetched_utc": "2026-12-23T13:17:04Z",
       "event_count": 2,
       "total_customers": 383
     },
     "Ergon": {
       "status": "ok",
-      "basis": "council",
-      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-23T12:55:06Z",
-      "fetched_utc": "2026-12-23T13:01:14Z",
+      "basis": "map",
+      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
+      "source_updated_utc": "2026-12-23T13:15:01Z",
+      "fetched_utc": "2026-12-23T13:17:05Z",
       "event_count": 6,
       "total_customers": 64
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "provider",
+      "status": "provider_cache",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
       "source_updated": "23 December 2026 10:45 PM",
       "source_updated_utc": "2026-12-23T12:45:02Z",
@@ -61,6 +66,7 @@
       "collection_runner": "Windows",
       "collection_attempts": 3,
       "fetched_utc": "2026-12-23T13:01:47Z",
+      "collection_error": "Energex council allocations unavailable: Energex publisher updated during council collection",
       "current_event_count": 2,
       "matched_event_count": 2,
       "current_customers": 383,
@@ -70,19 +76,27 @@
       "obsolete_council_event_ids": []
     },
     "Ergon": {
-      "status": "provider",
+      "status": "provider_cache",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-23T12:55:06Z",
       "published_customers": 64,
       "event_count": 6,
       "collection_runner": "Windows",
       "collection_attempts": 2,
-      "fetched_utc": "2026-12-23T13:01:14Z"
+      "fetched_utc": "2026-12-23T13:01:14Z",
+      "collection_error": "Provider returned an older publisher snapshot",
+      "current_event_count": 6,
+      "matched_event_count": 6,
+      "current_customers": 64,
+      "matched_customers": 64,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": []
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-23T13:02:00Z",
+    "snapshot_utc": "2026-12-23T13:17:04Z",
     "energex": {
       "status": "ok",
       "fetched_utc": "2026-12-23T13:01:47Z",
@@ -90,7 +104,7 @@
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
       "source_updated_utc": "2026-12-23T12:45:02Z",
-      "retained": false,
+      "retained": true,
       "total_customers": 383,
       "rows": [
         {
@@ -111,7 +125,7 @@
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-23T12:55:06Z",
-      "retained": false,
+      "retained": true,
       "total_customers": 64,
       "rows": [
         {
@@ -130,7 +144,8 @@
           "lga_name": "Richmond Shire",
           "affected_customers": 16
         }
-      ]
+      ],
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
@@ -138,13 +153,13 @@
   "current_ergon_records": 6,
   "current_essential_records_fetched": 0,
   "current_energex_records_fetched": 2,
-  "current_ergon_records_fetched": 0,
+  "current_ergon_records_fetched": 6,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 2176,
-  "lga_totals_rows_48h": 3796,
+  "snapshot_rows_48h": 2177,
+  "lga_totals_rows_48h": 3794,
   "lga_totals_latest_rows": 12,
   "lga_cumulative_rows": 86,
   "outputs": {
