@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-25T18:02:39Z",
-  "generated_aest": "2026-12-26T04:02:39+10:00",
+  "generated_utc": "2026-12-25T18:17:02Z",
+  "generated_aest": "2026-12-26T04:17:02+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 7,
@@ -14,14 +14,14 @@
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
     "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current counts available from text feed; map locations unavailable. ValueError: Ergon official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403; Update delayed; using verified provider data from 2026-12-25T17:30:00Z. Public provider returned HTTP 403"
+    "Ergon": "Current counts available from text feed; map locations unavailable. ValueError: Ergon official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-25T17:55:16Z",
-      "fetched_utc": "2026-12-25T18:02:40Z",
+      "source_updated_utc": "2026-12-25T18:10:12Z",
+      "fetched_utc": "2026-12-25T18:17:03Z",
       "feature_count": 5,
       "fallback": false
     },
@@ -36,8 +36,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-25T17:55:16Z",
-      "fetched_utc": "2026-12-25T18:02:40Z",
+      "source_updated_utc": "2026-12-25T18:10:12Z",
+      "fetched_utc": "2026-12-25T18:17:03Z",
       "event_count": 5,
       "total_customers": 216
     },
@@ -45,8 +45,8 @@
       "status": "ok",
       "basis": "council",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-25T17:30:00Z",
-      "fetched_utc": "2026-12-25T17:47:12Z",
+      "source_updated_utc": "2026-12-25T17:40:00Z",
+      "fetched_utc": "2026-12-25T18:15:53Z",
       "event_count": 2,
       "total_customers": 82
     }
@@ -57,31 +57,32 @@
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "provider_cache",
+      "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-25T17:30:00Z",
+      "source_updated_utc": "2026-12-25T17:40:00Z",
       "published_customers": 82,
       "event_count": 2,
-      "fetched_utc": "2026-12-25T17:47:12Z",
-      "collection_error": "Public provider returned HTTP 403"
+      "collection_runner": "Windows",
+      "collection_attempts": 2,
+      "fetched_utc": "2026-12-25T18:15:53Z"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-25T18:02:39Z",
+    "snapshot_utc": "2026-12-25T18:17:02Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-25T18:02:42Z",
+      "fetched_utc": "2026-12-25T18:17:04Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-25T17:47:12Z",
+      "fetched_utc": "2026-12-25T18:15:53Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-25T17:30:00Z",
-      "retained": true,
+      "source_updated_utc": "2026-12-25T17:40:00Z",
+      "retained": false,
       "total_customers": 82,
       "rows": [
         {
@@ -110,7 +111,7 @@
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
   "snapshot_rows_48h": 1479,
-  "lga_totals_rows_48h": 2568,
+  "lga_totals_rows_48h": 2570,
   "lga_totals_latest_rows": 12,
   "lga_cumulative_rows": 74,
   "outputs": {
