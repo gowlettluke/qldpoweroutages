@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-25T00:48:08Z",
-  "generated_aest": "2026-12-25T10:48:08+10:00",
+  "generated_utc": "2026-12-25T01:01:49Z",
+  "generated_aest": "2026-12-25T11:01:49+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 4,
@@ -13,22 +13,19 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+    "Energex": "Current counts available from text feed; map locations unavailable. ValueError: Energex official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403"
   },
   "provider_map_status": {
     "Energex": {
-      "status": "ok",
-      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-25T00:15:13Z",
-      "fetched_utc": "2026-12-25T00:48:09Z",
-      "feature_count": 1,
-      "fallback": false
+      "status": "error",
+      "source_url": "https://www.energex.com.au/static/PRD/ex_map_current_unplanned.geojson",
+      "error": "ValueError: Energex official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403"
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-25T00:31:07Z",
-      "fetched_utc": "2026-12-25T00:48:09Z",
+      "fetched_utc": "2026-12-25T01:01:51Z",
       "feature_count": 3,
       "fallback": false
     }
@@ -36,10 +33,10 @@
   "provider_current_status": {
     "Energex": {
       "status": "ok",
-      "basis": "map",
-      "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-25T00:15:13Z",
-      "fetched_utc": "2026-12-25T00:48:09Z",
+      "basis": "council",
+      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
+      "source_updated_utc": "2026-12-25T00:30:06Z",
+      "fetched_utc": "2026-12-25T01:01:52Z",
       "event_count": 1,
       "total_customers": 5
     },
@@ -48,25 +45,30 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-25T00:31:07Z",
-      "fetched_utc": "2026-12-25T00:48:09Z",
+      "fetched_utc": "2026-12-25T01:01:51Z",
       "event_count": 3,
       "total_customers": 16
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "status": "provider",
+      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
+      "source_updated": "25 December 2026 10:30 AM",
+      "source_updated_utc": "2026-12-25T00:30:06Z",
+      "published_customers": 5,
+      "event_count": 1,
+      "fetched_utc": "2026-12-25T01:01:52Z"
     },
     "Ergon": {
       "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-25T00:40:00Z",
+      "source_updated_utc": "2026-12-25T01:00:01Z",
       "published_customers": 16,
       "event_count": 3,
       "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-25T00:46:00Z",
+      "collection_attempts": 3,
+      "fetched_utc": "2026-12-25T01:01:44Z",
       "current_event_count": 3,
       "matched_event_count": 3,
       "current_customers": 16,
@@ -78,19 +80,30 @@
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-25T00:48:08Z",
+    "snapshot_utc": "2026-12-25T01:01:49Z",
     "energex": {
-      "status": "error",
-      "fetched_utc": "2026-12-25T00:48:11Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "status": "ok",
+      "fetched_utc": "2026-12-25T01:01:52Z",
+      "scope": "all_councils",
+      "outage_type": "unplanned",
+      "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
+      "source_updated_utc": "2026-12-25T00:30:06Z",
+      "retained": false,
+      "total_customers": 5,
+      "rows": [
+        {
+          "lga_name": "Moreton Bay City",
+          "affected_customers": 5
+        }
+      ]
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-25T00:46:00Z",
+      "fetched_utc": "2026-12-25T01:01:44Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-25T00:40:00Z",
+      "source_updated_utc": "2026-12-25T01:00:01Z",
       "retained": false,
       "total_customers": 16,
       "rows": [
@@ -110,14 +123,14 @@
   "current_energex_records": 1,
   "current_ergon_records": 3,
   "current_essential_records_fetched": 0,
-  "current_energex_records_fetched": 1,
+  "current_energex_records_fetched": 0,
   "current_ergon_records_fetched": 3,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 1989,
-  "lga_totals_rows_48h": 3242,
+  "snapshot_rows_48h": 1976,
+  "lga_totals_rows_48h": 3220,
   "lga_totals_latest_rows": 6,
   "lga_cumulative_rows": 90,
   "outputs": {
