@@ -39,8 +39,8 @@
         ]
       },
       "properties": {
-        "snapshot_utc": "2026-12-26T00:32:09Z",
-        "snapshot_aest": "2026-12-26T10:32:09+10:00",
+        "snapshot_utc": "2026-12-26T00:32:50Z",
+        "snapshot_aest": "2026-12-26T10:32:50+10:00",
         "provider_code": "au.qld.ergon",
         "provider_name": "Ergon Energy",
         "outage_key": "au.qld.ergon|unplanned|26FN11899",
@@ -59,11 +59,17 @@
         "lga_name": "Cassowary Coast Regional",
         "lga_code": "2260",
         "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-        "lga_allocations": null,
-        "lga_assignment_source": "geometry_fallback",
-        "council_source_url": null,
+        "lga_allocations": [
+          {
+            "lga_name": "Cassowary Coast Regional",
+            "lga_code": "2260",
+            "affected_customers": 2
+          }
+        ],
+        "lga_assignment_source": "provider",
+        "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
         "provider_data_as_of_utc": "2026-12-26T00:10:56Z",
-        "council_data_as_of_utc": null
+        "council_data_as_of_utc": "2026-12-26T00:30:09Z"
       }
     },
     {
@@ -128,8 +134,8 @@
         ]
       },
       "properties": {
-        "snapshot_utc": "2026-12-26T00:32:09Z",
-        "snapshot_aest": "2026-12-26T10:32:09+10:00",
+        "snapshot_utc": "2026-12-26T00:32:50Z",
+        "snapshot_aest": "2026-12-26T10:32:50+10:00",
         "provider_code": "au.qld.ergon",
         "provider_name": "Ergon Energy",
         "outage_key": "au.qld.ergon|unplanned|26NQ16012",
@@ -148,11 +154,59 @@
         "lga_name": "Charters Towers Regional",
         "lga_code": "2310",
         "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-        "lga_allocations": null,
-        "lga_assignment_source": "geometry_fallback",
-        "council_source_url": null,
+        "lga_allocations": [
+          {
+            "lga_name": "Charters Towers Regional",
+            "lga_code": "2310",
+            "affected_customers": 77
+          },
+          {
+            "lga_name": "Etheridge Shire",
+            "lga_code": "3100",
+            "affected_customers": 3
+          }
+        ],
+        "lga_assignment_source": "provider",
+        "council_source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
         "provider_data_as_of_utc": "2026-12-26T00:10:56Z",
-        "council_data_as_of_utc": null
+        "council_data_as_of_utc": "2026-12-26T00:30:09Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "snapshot_utc": "2026-12-26T00:32:50Z",
+        "snapshot_aest": "2026-12-26T10:32:50+10:00",
+        "provider_code": "au.qld.energex",
+        "provider_name": "Energex",
+        "outage_key": "au.qld.energex|unplanned|INCD-1011818-g",
+        "outage_id": "INCD-1011818-g",
+        "outage_type": "unplanned",
+        "status": "Under Investigation",
+        "reason": "Under Investigation",
+        "affected_customers": 89,
+        "affected_customers_known": true,
+        "suburb": "ARMSTRONG CREEK, DAYBORO, SAMSONVALE",
+        "street_name": "ARMSTRONG CREEK RD, CREEK LANE, DON LEE CL, JUFFS RD, LEES CROSSING RD, MIMBURI PL, MT SAMSON RD, OLD CREAM TRUCK RD, WATSON RD, WOODWARD RD",
+        "start_utc": null,
+        "etr_utc": "2026-12-26T02:30:00Z",
+        "centroid_lon": null,
+        "centroid_lat": null,
+        "lga_name": "Moreton Bay City",
+        "lga_code": "5010",
+        "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
+        "lga_allocations": [
+          {
+            "lga_name": "Moreton Bay City",
+            "lga_code": "5010",
+            "affected_customers": 89
+          }
+        ],
+        "lga_assignment_source": "provider",
+        "council_source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
+        "provider_data_as_of_utc": "2026-12-26T00:30:02Z",
+        "council_data_as_of_utc": "2026-12-26T00:30:02Z"
       }
     }
   ]
