@@ -2,31 +2,67 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-26T02:15:42Z",
+      "fetched_utc": "2026-12-26T05:46:27Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "26 December 2026 12:00 PM",
-        "source_updated_utc": "2026-12-26T02:00:02Z",
-        "published_customers": 0,
-        "event_count": 0,
+        "source_updated": "26 December 2026 3:30 PM",
+        "source_updated_utc": "2026-12-26T05:30:06Z",
+        "published_customers": 81,
+        "event_count": 1,
         "collection_runner": "Windows",
-        "collection_attempts": 1,
-        "fetched_utc": "2026-12-26T02:15:42Z"
+        "collection_attempts": 3,
+        "fetched_utc": "2026-12-26T05:46:27Z"
       },
-      "events": []
+      "events": [
+        {
+          "event_id": "INCD-1011872-g",
+          "allocations": [
+            {
+              "lga_name": "Somerset Regional",
+              "lga_code": null,
+              "affected_customers": 62
+            },
+            {
+              "lga_name": "Lockyer Valley Regional",
+              "lga_code": null,
+              "affected_customers": 19
+            }
+          ],
+          "details": {
+            "event": "INCD-1011872-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Lockyer Valley Regional",
+            "postcode": "4311",
+            "suburb": "CHURCHABLE",
+            "customersAffected": "19",
+            "restoreTime": "2026-12-26T18:00:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "ATKINSON DAM RD",
+              "ATKINSONS DAM RD",
+              "GATTON-ESK RD"
+            ]
+          },
+          "affected_customers": 81,
+          "suburb": "ATKINSONS DAM, BUARABA, CHURCHABLE, CLARENDON",
+          "street_name": "ATKINSON DAM RD, ATKINSONS DAM RD, BISCHOFFS RD, BUARABA CREEK RD, GATTON-ESK RD, KAVANAGH RD, LEVER RD, SKEW GULLY RD, VERANDAH CREEK RD"
+        }
+      ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-26T04:15:42Z",
+      "fetched_utc": "2026-12-26T05:45:46Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-26T03:55:04Z",
-        "published_customers": 82,
-        "event_count": 2,
-        "collection_runner": "Windows",
-        "collection_attempts": 1,
-        "fetched_utc": "2026-12-26T04:15:42Z"
+        "source_updated_utc": "2026-12-26T05:40:00Z",
+        "published_customers": 151,
+        "event_count": 4,
+        "collection_runner": "macOS",
+        "collection_attempts": 2,
+        "fetched_utc": "2026-12-26T05:45:46Z"
       },
       "events": [
         {
@@ -54,6 +90,30 @@
           "street_name": ""
         },
         {
+          "event_id": "26FN12723",
+          "allocations": [
+            {
+              "lga_name": "Tablelands Regional",
+              "lga_code": null,
+              "affected_customers": 58
+            }
+          ],
+          "details": {
+            "event": "26FN12723",
+            "council": "Tablelands Regional Council",
+            "suburb": "GADGARRA, LAKE BARRINE, LAKE EACHAM, YUNGABURRA",
+            "type": "UNPLANNED",
+            "startTime": "26/12/2026 15:08",
+            "restoreTime": "26/12/2026 18:00",
+            "customersAffected": "58",
+            "cause": "The loss of supply is due to public safety concerns.",
+            "status": "Crews working on-site"
+          },
+          "affected_customers": 58,
+          "suburb": "GADGARRA, LAKE BARRINE, LAKE EACHAM, YUNGABURRA",
+          "street_name": ""
+        },
+        {
           "event_id": "26NQ16012",
           "allocations": [
             {
@@ -73,13 +133,37 @@
             "suburb": "BLUEWATER SPRINGS, CHARTERS TOWERS, CLARKE RIVER, GREENVALE, MOUNT FOX, MOUNT GARNET",
             "type": "UNPLANNED",
             "startTime": "25/12/2026 14:50",
-            "restoreTime": "Under Investigation",
+            "restoreTime": "27/12/2026 01:00",
             "customersAffected": "77",
             "cause": "The loss of supply is due to the operating of protective equipment.",
-            "status": "Work delayed - crews unable to continue"
+            "status": "Crews working on-site"
           },
           "affected_customers": 80,
           "suburb": "BLUEWATER SPRINGS, CHARTERS TOWERS, CLARKE RIVER, GREENVALE, MOUNT FOX, MOUNT GARNET",
+          "street_name": ""
+        },
+        {
+          "event_id": "26WB13131",
+          "allocations": [
+            {
+              "lga_name": "Fraser Coast Regional",
+              "lga_code": null,
+              "affected_customers": 11
+            }
+          ],
+          "details": {
+            "event": "26WB13131",
+            "council": "Fraser Coast Regional Council",
+            "suburb": "OAKHURST",
+            "type": "UNPLANNED",
+            "startTime": "26/12/2026 14:08",
+            "restoreTime": "Under Investigation",
+            "customersAffected": "11",
+            "cause": "The loss of supply is due to damage requiring emergency repairs.",
+            "status": "Crews working on-site"
+          },
+          "affected_customers": 11,
+          "suburb": "OAKHURST",
           "street_name": ""
         }
       ]
