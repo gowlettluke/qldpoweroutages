@@ -2,31 +2,65 @@
   "schema_version": 1,
   "providers": {
     "Energex": {
-      "fetched_utc": "2026-12-26T19:31:40Z",
+      "fetched_utc": "2026-12-26T20:46:31Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
-        "source_updated": "27 December 2026 5:15 AM",
-        "source_updated_utc": "2026-12-26T19:15:02Z",
-        "published_customers": 0,
-        "event_count": 0,
+        "source_updated": "27 December 2026 6:30 AM",
+        "source_updated_utc": "2026-12-26T20:30:02Z",
+        "published_customers": 27,
+        "event_count": 1,
         "collection_runner": "Windows",
         "collection_attempts": 3,
-        "fetched_utc": "2026-12-26T19:31:40Z"
+        "fetched_utc": "2026-12-26T20:46:31Z"
       },
-      "events": []
+      "events": [
+        {
+          "event_id": "INCD-1011962-g",
+          "allocations": [
+            {
+              "lga_name": "Sunshine Coast Regional",
+              "lga_code": null,
+              "affected_customers": 25
+            },
+            {
+              "lga_name": "Gympie Regional",
+              "lga_code": null,
+              "affected_customers": 2
+            }
+          ],
+          "details": {
+            "event": "INCD-1011962-g",
+            "cause": "Under Investigation",
+            "status": "Under Investigation",
+            "council": "Gympie Regional",
+            "postcode": "4574",
+            "suburb": "MOY POCKET",
+            "customersAffected": "2",
+            "restoreTime": "2026-12-27T08:00:00+10:00",
+            "etrFlag": "UP",
+            "etrFlagBool": "N",
+            "streets": [
+              "SUTTON LANE"
+            ]
+          },
+          "affected_customers": 27,
+          "suburb": "BELLI PARK, GHEERULLA, MOY POCKET",
+          "street_name": "BOYLE RD, EUMUNDI-KENILWORTH RD, MCGINN RD, SUTTON LANE"
+        }
+      ]
     },
     "Ergon": {
-      "fetched_utc": "2026-12-26T20:31:36Z",
+      "fetched_utc": "2026-12-26T20:45:58Z",
       "metadata": {
         "status": "provider",
         "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-        "source_updated_utc": "2026-12-26T20:15:00Z",
-        "published_customers": 313,
-        "event_count": 3,
+        "source_updated_utc": "2026-12-26T20:40:01Z",
+        "published_customers": 350,
+        "event_count": 4,
         "collection_runner": "Windows",
-        "collection_attempts": 3,
-        "fetched_utc": "2026-12-26T20:31:36Z"
+        "collection_attempts": 2,
+        "fetched_utc": "2026-12-26T20:45:58Z"
       },
       "events": [
         {
@@ -83,6 +117,30 @@
           "street_name": ""
         },
         {
+          "event_id": "26NQ16044",
+          "allocations": [
+            {
+              "lga_name": "Townsville City",
+              "lga_code": null,
+              "affected_customers": 37
+            }
+          ],
+          "details": {
+            "event": "26NQ16044",
+            "council": "Townsville City Council",
+            "suburb": "MYSTERTON, PIMLICO",
+            "type": "UNPLANNED",
+            "startTime": "27/12/2026 06:12",
+            "restoreTime": "Under Investigation",
+            "customersAffected": "37",
+            "cause": "The loss of supply is due to damage requiring emergency repairs.",
+            "status": "Crews on route"
+          },
+          "affected_customers": 37,
+          "suburb": "MYSTERTON, PIMLICO",
+          "street_name": ""
+        },
+        {
           "event_id": "26WB13134",
           "allocations": [
             {
@@ -99,7 +157,7 @@
             "startTime": "27/12/2026 03:44",
             "restoreTime": "Under Investigation",
             "customersAffected": "272",
-            "cause": "The loss of supply is due to damage requiring emergency repairs. Fault finding is in progress.",
+            "cause": "The loss of supply is due to fallen power lines.",
             "status": "Outage reported"
           },
           "affected_customers": 272,
