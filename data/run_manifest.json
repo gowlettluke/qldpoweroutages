@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-27T17:16:41Z",
-  "generated_aest": "2026-12-28T03:16:41+10:00",
+  "generated_utc": "2026-12-27T17:32:26Z",
+  "generated_aest": "2026-12-28T03:32:26+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 3,
@@ -13,6 +13,7 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
+    "Energex": "Update delayed; using verified provider data from 2026-12-27T17:00:03Z. Energex council allocations unavailable: Public provider returned HTTP 403",
     "Ergon": "Current counts available from text feed; map locations unavailable. ValueError: Ergon official ArcGIS layer: Provider council counts are stale or future-dated; static extract fallback: Public provider returned HTTP 403"
   },
   "provider_map_status": {
@@ -20,7 +21,7 @@
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-27T16:55:23Z",
-      "fetched_utc": "2026-12-27T17:16:41Z",
+      "fetched_utc": "2026-12-27T17:32:26Z",
       "feature_count": 0,
       "fallback": false
     },
@@ -36,7 +37,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-27T16:55:23Z",
-      "fetched_utc": "2026-12-27T17:16:41Z",
+      "fetched_utc": "2026-12-27T17:32:26Z",
       "event_count": 0,
       "total_customers": 0
     },
@@ -45,14 +46,14 @@
       "basis": "council",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-27T17:10:00Z",
-      "fetched_utc": "2026-12-27T17:15:53Z",
+      "fetched_utc": "2026-12-27T17:30:46Z",
       "event_count": 3,
       "total_customers": 81
     }
   },
   "council_allocation_status": {
     "Energex": {
-      "status": "provider",
+      "status": "provider_cache",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
       "source_updated": "28 December 2026 3:00 AM",
       "source_updated_utc": "2026-12-27T17:00:03Z",
@@ -61,6 +62,7 @@
       "collection_runner": "Windows",
       "collection_attempts": 3,
       "fetched_utc": "2026-12-27T17:16:24Z",
+      "collection_error": "Energex council allocations unavailable: Public provider returned HTTP 403",
       "current_event_count": 0,
       "matched_event_count": 0,
       "current_customers": 0,
@@ -76,13 +78,13 @@
       "published_customers": 81,
       "event_count": 3,
       "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-27T17:15:53Z"
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-27T17:30:46Z"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-27T17:16:41Z",
+    "snapshot_utc": "2026-12-27T17:32:26Z",
     "energex": {
       "status": "ok",
       "fetched_utc": "2026-12-27T17:16:24Z",
@@ -90,14 +92,14 @@
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
       "source_updated_utc": "2026-12-27T17:00:03Z",
-      "retained": false,
+      "retained": true,
       "total_customers": 0,
       "rows": [],
       "verified_customer_coverage_pct": 100.0
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-27T17:15:53Z",
+      "fetched_utc": "2026-12-27T17:30:46Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
@@ -130,8 +132,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 951,
-  "lga_totals_rows_48h": 1988,
+  "snapshot_rows_48h": 940,
+  "lga_totals_rows_48h": 1970,
   "lga_totals_latest_rows": 6,
   "lga_cumulative_rows": 66,
   "outputs": {
