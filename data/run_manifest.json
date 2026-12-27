@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-27T21:32:09Z",
-  "generated_aest": "2026-12-28T07:32:09+10:00",
+  "generated_utc": "2026-12-27T21:46:27Z",
+  "generated_aest": "2026-12-28T07:46:27+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 3,
@@ -12,15 +12,13 @@
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
   },
   "provider_fetch_error_count": 1,
-  "provider_fetch_warnings": {
-    "Ergon": "Current outages available; council breakdown unavailable. RuntimeError: Public provider returned HTTP 403. Provider council counts are stale or future-dated"
-  },
+  "provider_fetch_warnings": {},
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-27T21:25:16Z",
-      "fetched_utc": "2026-12-27T21:32:10Z",
+      "fetched_utc": "2026-12-27T21:46:27Z",
       "feature_count": 1,
       "fallback": false
     },
@@ -28,7 +26,7 @@
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-27T21:31:03Z",
-      "fetched_utc": "2026-12-27T21:32:10Z",
+      "fetched_utc": "2026-12-27T21:46:28Z",
       "feature_count": 2,
       "fallback": false
     }
@@ -39,7 +37,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-27T21:25:16Z",
-      "fetched_utc": "2026-12-27T21:32:10Z",
+      "fetched_utc": "2026-12-27T21:46:27Z",
       "event_count": 1,
       "total_customers": 67
     },
@@ -48,7 +46,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-27T21:31:03Z",
-      "fetched_utc": "2026-12-27T21:32:10Z",
+      "fetched_utc": "2026-12-27T21:46:28Z",
       "event_count": 2,
       "total_customers": 49
     }
@@ -62,8 +60,8 @@
       "published_customers": 67,
       "event_count": 1,
       "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-27T21:31:03Z",
+      "collection_attempts": 1,
+      "fetched_utc": "2026-12-27T21:45:38Z",
       "current_event_count": 1,
       "matched_event_count": 1,
       "current_customers": 67,
@@ -73,16 +71,29 @@
       "obsolete_council_event_ids": []
     },
     "Ergon": {
-      "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Provider council counts are stale or future-dated"
+      "status": "provider",
+      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+      "source_updated_utc": "2026-12-27T21:30:00Z",
+      "published_customers": 49,
+      "event_count": 2,
+      "collection_runner": "macOS",
+      "collection_attempts": 2,
+      "fetched_utc": "2026-12-27T21:45:45Z",
+      "current_event_count": 2,
+      "matched_event_count": 2,
+      "current_customers": 49,
+      "matched_customers": 49,
+      "verified_customer_coverage_pct": 100.0,
+      "unmatched_current_event_ids": [],
+      "obsolete_council_event_ids": []
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-27T21:32:09Z",
+    "snapshot_utc": "2026-12-27T21:46:27Z",
     "energex": {
       "status": "ok",
-      "fetched_utc": "2026-12-27T21:31:03Z",
+      "fetched_utc": "2026-12-27T21:45:38Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.energex.com.au/api/outages-text/v1.0.ex/",
@@ -98,9 +109,25 @@
       "verified_customer_coverage_pct": 100.0
     },
     "ergon": {
-      "status": "error",
-      "fetched_utc": "2026-12-27T21:32:11Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Provider council counts are stale or future-dated"
+      "status": "ok",
+      "fetched_utc": "2026-12-27T21:45:45Z",
+      "scope": "all_councils",
+      "outage_type": "unplanned",
+      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
+      "source_updated_utc": "2026-12-27T21:30:00Z",
+      "retained": false,
+      "total_customers": 49,
+      "rows": [
+        {
+          "lga_name": "Cassowary Coast Regional",
+          "affected_customers": 2
+        },
+        {
+          "lga_name": "Torres Strait Island Regional",
+          "affected_customers": 47
+        }
+      ],
+      "verified_customer_coverage_pct": 100.0
     }
   },
   "legacy_council_snapshot_rows": 0,
@@ -113,8 +140,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 913,
-  "lga_totals_rows_48h": 1920,
+  "snapshot_rows_48h": 916,
+  "lga_totals_rows_48h": 1926,
   "lga_totals_latest_rows": 6,
   "lga_cumulative_rows": 66,
   "outputs": {
