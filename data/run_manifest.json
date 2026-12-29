@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-29T17:47:07Z",
-  "generated_aest": "2026-12-30T03:47:07+10:00",
+  "generated_utc": "2026-12-29T18:02:17Z",
+  "generated_aest": "2026-12-30T04:02:17+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 7,
@@ -13,23 +13,23 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Update delayed; using verified provider data from 2026-12-29T17:15:19Z. Public provider returned HTTP 403"
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes",
+    "Ergon": "Current outages available; council breakdown unavailable. RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-29T17:40:14Z",
-      "fetched_utc": "2026-12-29T17:47:07Z",
+      "fetched_utc": "2026-12-29T18:02:17Z",
       "feature_count": 1,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-29T17:20:43Z",
-      "fetched_utc": "2026-12-29T17:47:08Z",
+      "source_updated_utc": "2026-12-29T18:00:46Z",
+      "fetched_utc": "2026-12-29T18:02:17Z",
       "feature_count": 6,
       "fallback": false
     }
@@ -40,7 +40,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-29T17:40:14Z",
-      "fetched_utc": "2026-12-29T17:47:07Z",
+      "fetched_utc": "2026-12-29T18:02:17Z",
       "event_count": 1,
       "total_customers": 13
     },
@@ -48,8 +48,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-29T17:20:43Z",
-      "fetched_utc": "2026-12-29T17:47:08Z",
+      "source_updated_utc": "2026-12-29T18:00:46Z",
+      "fetched_utc": "2026-12-29T18:02:17Z",
       "event_count": 6,
       "total_customers": 180
     }
@@ -57,73 +57,25 @@
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
-      "status": "provider_cache",
-      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-29T17:15:19Z",
-      "published_customers": 184,
-      "event_count": 7,
-      "collection_runner": "Windows",
-      "collection_attempts": 1,
-      "fetched_utc": "2026-12-29T17:30:55Z",
-      "collection_error": "Public provider returned HTTP 403",
-      "current_event_count": 6,
-      "matched_event_count": 6,
-      "current_customers": 180,
-      "matched_customers": 180,
-      "verified_customer_coverage_pct": 100.0,
-      "unmatched_current_event_ids": [],
-      "obsolete_council_event_ids": [
-        "26NQ16087"
-      ]
+      "status": "geometry_fallback",
+      "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-29T17:47:07Z",
+    "snapshot_utc": "2026-12-29T18:02:17Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-29T17:47:12Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-29T18:02:20Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex council totals changed during polling. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
-      "status": "ok",
-      "fetched_utc": "2026-12-29T17:30:55Z",
-      "scope": "all_councils",
-      "outage_type": "unplanned",
-      "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-29T17:15:19Z",
-      "retained": true,
-      "total_customers": 180,
-      "rows": [
-        {
-          "lga_name": "Balonne Shire",
-          "affected_customers": 7
-        },
-        {
-          "lga_name": "Carpentaria Shire",
-          "affected_customers": 8
-        },
-        {
-          "lga_name": "Cassowary Coast Regional",
-          "affected_customers": 2
-        },
-        {
-          "lga_name": "Maranoa Regional",
-          "affected_customers": 50
-        },
-        {
-          "lga_name": "Murweh Shire",
-          "affected_customers": 43
-        },
-        {
-          "lga_name": "Townsville City",
-          "affected_customers": 70
-        }
-      ],
-      "verified_customer_coverage_pct": 100.0
+      "status": "error",
+      "fetched_utc": "2026-12-29T18:02:20Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     }
   },
   "legacy_council_snapshot_rows": 0,
@@ -136,8 +88,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 1423,
-  "lga_totals_rows_48h": 2784,
+  "snapshot_rows_48h": 1430,
+  "lga_totals_rows_48h": 2798,
   "lga_totals_latest_rows": 14,
   "lga_cumulative_rows": 82,
   "outputs": {
