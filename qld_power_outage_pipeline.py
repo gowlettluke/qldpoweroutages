@@ -2448,7 +2448,9 @@ def assign_lgas(
     spatial_shapes = {}
 
     for r in records:
-        if r.provider_code == 'au.qld.energex' and not r.lga_allocations:
+        # Publish independent spatial evidence even when official allocations are
+        # present: their source timestamp can expire before the current map does.
+        if r.provider_code in ('au.qld.energex', 'au.qld.ergon'):
             r.lga_spatial = outage_polygon_lgas(r.geometry, local_boundaries, spatial_shapes)
         if r.lga_allocations:
             for allocation in r.lga_allocations:
