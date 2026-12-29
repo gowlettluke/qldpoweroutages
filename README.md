@@ -149,6 +149,8 @@ publishes a `provider_fetch_warnings` message. The dashboard shows the provider
 update as delayed and labels the original publisher time. Health history records
 `WARNING` instead of `OK`. `--strict-provider-failures` disables this recovery.
 
+For the Mapping app, Energex events without official allocations also carry `lga_spatial` in the current GeoJSON when the complete outage polygon is covered by local LGA boundaries. Positive-area intersections identify one or more LGAs; boundary touches alone do not count. Customer totals are never divided by area. Invalid, missing or incompletely covered polygons omit this metadata. The existing historical CSV aggregation is unchanged.
+
 Without a valid recent backup, an invalid or incomplete response produces an
 explicit provider error, never an empty successful result. The workflow publishes current-data failures and council-detail warnings explicitly.
 It reports failure when no verified current source is available. The final check also

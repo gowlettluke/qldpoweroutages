@@ -914,6 +914,8 @@ class OutageRecord:
     council_source_url: Optional[str] = None
     provider_data_as_of_utc: Optional[str] = None
     council_data_as_of_utc: Optional[str] = None
+    # Separate from the official allocations and legacy historical CSV fields.
+    lga_spatial: Optional[Dict[str, Any]] = None
 
     @property
     def affected_customers_known(self) -> bool:
@@ -2166,7 +2168,14 @@ def load_local_lga_boundaries_kml(path: Path) -> List[LocalLgaBoundary]:
                 if coords:
                     if coords[0] != coords[-1]:
                         coords.append(coords[0])
-                    polygons.append({"type": "Polygon", "coordinates": [coords]})
+                    holes = []
+                    for inner in poly.findall("./kml:innerBoundaryIs/kml:LinearRing/kml:coordinates", ns):
+                        hole = parse_kml_coordinates(inner.text or "")
+                        if len(hole) >= 3:
+                            if hole[0] != hole[-1]:
+                                hole.append(hole[0])
+                            holes.append(hole)
+                    polygons.append({"type": "Polygon", "coordinates": [coords, *holes]})
         if len(polygons) == 1:
             geom: Optional[Dict[str, Any]] = polygons[0]
         elif len(polygons) > 1:
@@ -2352,6 +2361,64 @@ def lookup_lga_for_point(
     return None, None
 
 
+def outage_polygon_lgas(geometry, boundaries, shape_cache=None):
+    """Positive-area LGA intersections, only when the entire outage is covered.
+
+    Never apportion customer totals by area; a boundary touch is not a second
+    affected LGA. Invalid/incomplete geometry is explicitly unresolved.
+    """
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    from shapely.errors import GEOSException
+
+    def polygonal(g):
+        if not isinstance(g, dict):
+            return False
+        if g.get("type") == "GeometryCollection":
+            return bool(g.get("geometries")) and all(polygonal(part) for part in g["geometries"])
+        return g.get("type") in ("Polygon", "MultiPolygon")
+
+    if not polygonal(geometry) or not boundaries:
+        return None
+    shape_cache = {} if shape_cache is None else shape_cache
+    try:
+        outage = shape(geometry)
+        if not outage.is_valid or outage.is_empty or outage.area <= 0:
+            return None
+        x1, y1, x2, y2 = outage.bounds
+        hits = {}
+        coverage = []
+        for boundary in boundaries:
+            a, b, c, d = boundary.bbox
+            if x2 < a or x1 > c or y2 < b or y1 > d:
+                continue
+            key = id(boundary)
+            if key not in shape_cache:
+                geom = shape(boundary.geometry)
+                # Adjacent parts of a council may be represented separately.
+                if polygonal(boundary.geometry) and geom.is_valid and not geom.is_empty:
+                    shape_cache[key] = geom
+                else:
+                    shape_cache[key] = None
+            council = shape_cache[key]
+            if council is None:
+                return None
+            intersection = outage.intersection(council)
+            if intersection.area > 0:
+                hits[council_key(boundary.lga_name)] = boundary.lga_name
+                coverage.append(intersection)
+        if not hits:
+            return None
+        # Allow only floating-point overlay noise, not real uncovered areas.
+        remainder = outage.difference(unary_union(coverage))
+        if remainder.area > outage.area * 1e-10:
+            return None
+        names = sorted(hits.values())
+        return {"method": "polygon_intersection", "lgas": names}
+    except (GEOSException, ValueError, TypeError, KeyError):
+        return None
+
+
 def assign_lgas(
     records: List[OutageRecord],
     cache_path: Path,
@@ -2378,8 +2445,11 @@ def assign_lgas(
             )
 
     local_by_name = {council_key(b.lga_name): b for b in local_boundaries}
+    spatial_shapes = {}
 
     for r in records:
+        if r.provider_code == 'au.qld.energex' and not r.lga_allocations:
+            r.lga_spatial = outage_polygon_lgas(r.geometry, local_boundaries, spatial_shapes)
         if r.lga_allocations:
             for allocation in r.lga_allocations:
                 boundary = local_by_name.get(council_key(allocation["lga_name"]))
@@ -2722,6 +2792,7 @@ def current_geojson(records: List[OutageRecord], snapshot_dt: datetime) -> Dict[
             "lga_code": r.lga_code,
             "source_url": r.source_url,
             "lga_allocations": r.lga_allocations,
+            "lga_spatial": r.lga_spatial,
             "lga_assignment_source": r.lga_assignment_source,
             "council_source_url": r.council_source_url,
             "provider_data_as_of_utc": r.provider_data_as_of_utc,
