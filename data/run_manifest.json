@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T01:47:06Z",
-  "generated_aest": "2026-12-31T11:47:06+10:00",
+  "generated_utc": "2026-12-31T02:01:57Z",
+  "generated_aest": "2026-12-31T12:01:57+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 27,
@@ -13,14 +13,14 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Moreton Bay Regional. Verified provider backup is older than 30 minutes"
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-31T01:45:21Z",
-      "fetched_utc": "2026-12-31T01:47:06Z",
+      "fetched_utc": "2026-12-31T02:01:58Z",
       "feature_count": 5,
       "fallback": false
     },
@@ -28,7 +28,7 @@
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-31T01:40:51Z",
-      "fetched_utc": "2026-12-31T01:47:06Z",
+      "fetched_utc": "2026-12-31T02:01:58Z",
       "feature_count": 22,
       "fallback": false
     }
@@ -39,7 +39,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-31T01:45:21Z",
-      "fetched_utc": "2026-12-31T01:47:06Z",
+      "fetched_utc": "2026-12-31T02:01:58Z",
       "event_count": 5,
       "total_customers": 89
     },
@@ -48,7 +48,7 @@
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
       "source_updated_utc": "2026-12-31T01:40:51Z",
-      "fetched_utc": "2026-12-31T01:47:06Z",
+      "fetched_utc": "2026-12-31T02:01:58Z",
       "event_count": 22,
       "total_customers": 443
     }
@@ -56,41 +56,43 @@
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Moreton Bay Regional. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
       "status": "provider",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-31T01:40:01Z",
-      "published_customers": 443,
-      "event_count": 22,
+      "source_updated_utc": "2026-12-31T01:55:02Z",
+      "published_customers": 445,
+      "event_count": 23,
       "collection_runner": "Windows",
-      "collection_attempts": 2,
-      "fetched_utc": "2026-12-31T01:46:16Z",
+      "collection_attempts": 3,
+      "fetched_utc": "2026-12-31T02:01:51Z",
       "current_event_count": 22,
       "matched_event_count": 22,
       "current_customers": 443,
       "matched_customers": 443,
       "verified_customer_coverage_pct": 100.0,
       "unmatched_current_event_ids": [],
-      "obsolete_council_event_ids": []
+      "obsolete_council_event_ids": [
+        "26WB13263"
+      ]
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-31T01:47:06Z",
+    "snapshot_utc": "2026-12-31T02:01:57Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-31T01:47:09Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Moreton Bay Regional. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-31T02:02:00Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "ok",
-      "fetched_utc": "2026-12-31T01:46:16Z",
+      "fetched_utc": "2026-12-31T02:01:51Z",
       "scope": "all_councils",
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
-      "source_updated_utc": "2026-12-31T01:40:01Z",
+      "source_updated_utc": "2026-12-31T01:55:02Z",
       "retained": false,
       "total_customers": 443,
       "rows": [
@@ -164,8 +166,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 3329,
-  "lga_totals_rows_48h": 4978,
+  "snapshot_rows_48h": 3348,
+  "lga_totals_rows_48h": 4994,
   "lga_totals_latest_rows": 36,
   "lga_cumulative_rows": 94,
   "outputs": {
