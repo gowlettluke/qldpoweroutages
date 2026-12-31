@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-31T01:01:52Z",
-  "generated_aest": "2026-12-31T11:01:52+10:00",
+  "generated_utc": "2026-12-31T01:17:07Z",
+  "generated_aest": "2026-12-31T11:17:07+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
   "current_outage_records": 29,
@@ -13,23 +13,23 @@
   },
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
-    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown incomplete: 22 of 23 current outages matched; 99.5% of affected customers have verified allocations. Remaining council figures use location estimates."
+    "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
+    "Ergon": "Current outages available; council breakdown incomplete: 21 of 23 current outages matched; 99.1% of affected customers have verified allocations. Remaining council figures use location estimates.; Update delayed; using verified provider data from 2026-12-31T00:55:08Z. Provider returned an older publisher snapshot"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-31T01:00:17Z",
-      "fetched_utc": "2026-12-31T01:01:53Z",
+      "source_updated_utc": "2026-12-31T01:15:17Z",
+      "fetched_utc": "2026-12-31T01:17:08Z",
       "feature_count": 6,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-31T01:00:51Z",
-      "fetched_utc": "2026-12-31T01:01:53Z",
+      "source_updated_utc": "2026-12-31T01:16:16Z",
+      "fetched_utc": "2026-12-31T01:17:08Z",
       "feature_count": 23,
       "fallback": false
     }
@@ -39,8 +39,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-31T01:00:17Z",
-      "fetched_utc": "2026-12-31T01:01:53Z",
+      "source_updated_utc": "2026-12-31T01:15:17Z",
+      "fetched_utc": "2026-12-31T01:17:08Z",
       "event_count": 6,
       "total_customers": 92
     },
@@ -48,8 +48,8 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
-      "source_updated_utc": "2026-12-31T01:00:51Z",
-      "fetched_utc": "2026-12-31T01:01:53Z",
+      "source_updated_utc": "2026-12-31T01:16:16Z",
+      "fetched_utc": "2026-12-31T01:17:08Z",
       "event_count": 23,
       "total_customers": 436
     }
@@ -57,7 +57,7 @@
   "council_allocation_status": {
     "Energex": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "Ergon": {
       "status": "partial",
@@ -68,29 +68,32 @@
       "collection_runner": "Windows",
       "collection_attempts": 2,
       "fetched_utc": "2026-12-31T01:01:17Z",
+      "collection_error": "Provider returned an older publisher snapshot",
       "current_event_count": 23,
-      "matched_event_count": 22,
+      "matched_event_count": 21,
       "current_customers": 436,
-      "matched_customers": 434,
-      "verified_customer_coverage_pct": 99.54,
+      "matched_customers": 432,
+      "verified_customer_coverage_pct": 99.08,
       "unmatched_current_event_ids": [
-        "26NQ16145"
+        "26NQ16145",
+        "26WB13260"
       ],
       "obsolete_council_event_ids": [
         "26CA16106",
+        "26CA16157",
         "26SW18781",
         "26SW18816"
       ],
-      "allocation_source": "provider"
+      "allocation_source": "provider_cache"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2026-12-31T01:01:52Z",
+    "snapshot_utc": "2026-12-31T01:17:07Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2026-12-31T01:01:57Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Energex details changed during polling for Gold Coast City. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2026-12-31T01:17:11Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "partial",
@@ -99,8 +102,8 @@
       "outage_type": "unplanned",
       "source_url": "https://www.ergon.com.au/network/outages/outage-finder/outage-finder-text-view",
       "source_updated_utc": "2026-12-31T00:55:08Z",
-      "retained": false,
-      "total_customers": 434,
+      "retained": true,
+      "total_customers": 432,
       "rows": [
         {
           "lga_name": "Banana Shire",
@@ -120,7 +123,7 @@
         },
         {
           "lga_name": "Central Highlands Regional",
-          "affected_customers": 144
+          "affected_customers": 142
         },
         {
           "lga_name": "Charters Towers Regional",
@@ -163,10 +166,10 @@
           "affected_customers": 45
         }
       ],
-      "verified_customer_coverage_pct": 99.54,
+      "verified_customer_coverage_pct": 99.08,
       "current_total_customers": 436,
-      "unallocated_customers": 2,
-      "matched_event_count": 22,
+      "unallocated_customers": 4,
+      "matched_event_count": 21,
       "current_event_count": 23
     }
   },
@@ -180,8 +183,8 @@
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 3276,
-  "lga_totals_rows_48h": 4940,
+  "snapshot_rows_48h": 3298,
+  "lga_totals_rows_48h": 4962,
   "lga_totals_latest_rows": 40,
   "lga_cumulative_rows": 94,
   "outputs": {
