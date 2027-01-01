@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2027-01-01T15:01:56Z",
-  "generated_aest": "2027-01-02T01:01:56+10:00",
+  "generated_utc": "2027-01-01T15:17:03Z",
+  "generated_aest": "2027-01-02T01:17:03+10:00",
   "window_hours": 48,
   "poll_interval_minutes": 15,
-  "current_outage_records": 8,
+  "current_outage_records": 6,
   "outage_type_filter": "unplanned_only",
-  "current_records_before_outage_type_filter": 8,
-  "current_records_after_outage_type_filter": 8,
+  "current_records_before_outage_type_filter": 6,
+  "current_records_after_outage_type_filter": 6,
   "current_records_dropped_planned_or_unknown": 0,
   "provider_fetch_errors": {
     "Essential Energy": "HTTPError: 403 Client Error: Forbidden for url: https://www.essentialenergy.com.au/api/outagedata/current"
@@ -14,25 +14,24 @@
   "provider_fetch_error_count": 1,
   "provider_fetch_warnings": {
     "Energex": "Current outages available; council breakdown unavailable. ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes",
-    "Ergon": "Current outages available; council breakdown unavailable. RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+    "Ergon": "Current outages available; council breakdown unavailable. ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
   },
   "provider_map_status": {
     "Energex": {
       "status": "ok",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2027-01-01T15:00:39Z",
-      "fetched_utc": "2027-01-01T15:01:56Z",
+      "source_updated_utc": "2027-01-01T15:05:31Z",
+      "fetched_utc": "2027-01-01T15:17:03Z",
       "feature_count": 1,
       "fallback": false
     },
     "Ergon": {
       "status": "ok",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2027-01-01T15:00:00Z",
-      "fetched_utc": "2027-01-01T15:01:57Z",
-      "feature_count": 7,
-      "fallback": true,
-      "primary_error": "ValueError: Provider council counts are stale or future-dated"
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2027-01-01T15:15:54Z",
+      "fetched_utc": "2027-01-01T15:17:03Z",
+      "feature_count": 5,
+      "fallback": false
     }
   },
   "provider_current_status": {
@@ -40,19 +39,19 @@
       "status": "ok",
       "basis": "map",
       "source_url": "https://services.arcgis.com/bfVzktoY0OhzQCDj/ArcGIS/rest/services/VwEnergexOutages/FeatureServer/0",
-      "source_updated_utc": "2027-01-01T15:00:39Z",
-      "fetched_utc": "2027-01-01T15:01:56Z",
+      "source_updated_utc": "2027-01-01T15:05:31Z",
+      "fetched_utc": "2027-01-01T15:17:03Z",
       "event_count": 1,
       "total_customers": 1085
     },
     "Ergon": {
       "status": "ok",
       "basis": "map",
-      "source_url": "https://www.ergon.com.au/static/PRD/ee_map_current_unplanned.geojson",
-      "source_updated_utc": "2027-01-01T15:00:00Z",
-      "fetched_utc": "2027-01-01T15:01:57Z",
-      "event_count": 7,
-      "total_customers": 351
+      "source_url": "https://services.arcgis.com/33eHbTVqo7gtiCE8/arcgis/rest/services/VwErgonOutages/FeatureServer/0",
+      "source_updated_utc": "2027-01-01T15:15:54Z",
+      "fetched_utc": "2027-01-01T15:17:03Z",
+      "event_count": 5,
+      "total_customers": 68
     }
   },
   "council_allocation_status": {
@@ -62,35 +61,35 @@
     },
     "Ergon": {
       "status": "geometry_fallback",
-      "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
     }
   },
   "provider_council_counts": {
     "schema_version": 1,
-    "snapshot_utc": "2027-01-01T15:01:56Z",
+    "snapshot_utc": "2027-01-01T15:17:03Z",
     "energex": {
       "status": "error",
-      "fetched_utc": "2027-01-01T15:02:00Z",
+      "fetched_utc": "2027-01-01T15:17:07Z",
       "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Energex council allocations unavailable: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
     },
     "ergon": {
       "status": "error",
-      "fetched_utc": "2027-01-01T15:02:00Z",
-      "error": "Council allocation fallback to map estimates: RuntimeError: RuntimeError: Public provider returned HTTP 403. Verified provider backup is older than 30 minutes"
+      "fetched_utc": "2027-01-01T15:17:07Z",
+      "error": "Council allocation fallback to map estimates: RuntimeError: ValueError: Provider council counts are stale or future-dated. Verified provider backup is older than 30 minutes"
     }
   },
   "legacy_council_snapshot_rows": 0,
   "current_energex_records": 1,
-  "current_ergon_records": 7,
+  "current_ergon_records": 5,
   "current_essential_records_fetched": 0,
   "current_energex_records_fetched": 1,
-  "current_ergon_records_fetched": 7,
+  "current_ergon_records_fetched": 5,
   "current_essential_records_after_qld_polygon_prefilter": 0,
   "current_essential_records_dropped_by_qld_polygon_prefilter": 0,
   "current_essential_records_included_qld": 0,
   "current_essential_records_dropped_non_qld_or_unmatched": 0,
-  "snapshot_rows_48h": 5874,
-  "lga_totals_rows_48h": 7040,
+  "snapshot_rows_48h": 5854,
+  "lga_totals_rows_48h": 7014,
   "lga_totals_latest_rows": 12,
   "lga_cumulative_rows": 98,
   "outputs": {
